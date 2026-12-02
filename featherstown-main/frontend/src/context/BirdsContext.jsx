@@ -7,6 +7,7 @@ import green from "../assets/birds/crop-green-cheek.jpg";
 import pineapple from "../assets/birds/crop-pineapple-conure.jpg";
 import cocketail from "../assets/birds/crop-cockatiel.jpg";
 import pine from "../assets/birds/crop-pineapple-conure.jpg";
+import cinnamon from "../assets/birds/crop-cinnamon-conure.webp";
 
 // Map asset paths from MongoDB seed to high-definition studio assets
 const ASSET_MAP = {
@@ -17,6 +18,9 @@ const ASSET_MAP = {
   "/assets/pineapple.jpeg": pineapple,
   "/assets/cocketail.jpg": cocketail,
   "/assets/pineapple.png": pine,
+  "/assets/birds/cinnamon-conure.webp": cinnamon,
+  "https://feathertown.online/assets/birds/cinnamon-conure.webp": cinnamon,
+  "cinnamon-conure.webp": cinnamon,
   "Sun-conure.jfif": sun,
   "african.png": grey,
   "macaw.png": macaw,

@@ -69,7 +69,7 @@ INITIAL_BIRDS = [
         "name": "Cinnamon Conure",
         "slug": "cinnamon-conure",
         "category": "Conure",
-        "image": "/assets/pineapple.jpeg",
+        "image": "/assets/birds/cinnamon-conure.webp",
         "price": "₹5,000 - ₹12,000",
         "minPrice": 5000,
         "status": "available",
