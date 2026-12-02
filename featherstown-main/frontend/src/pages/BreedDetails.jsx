@@ -410,7 +410,7 @@ export default function BreedDetails() {
       />
 
       {/* BREADCRUMB STRIP */}
-      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "24px clamp(16px, 4vw, 64px) 12px" }}>
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "24px clamp(10px, 1.4vw, 20px) 12px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: T.muted }}>
           <Link to="/" style={{ color: T.leaf, textDecoration: "none", fontWeight: 600 }}>Home</Link>
           <span>/</span>
@@ -421,7 +421,7 @@ export default function BreedDetails() {
       </div>
 
       {/* MAIN TOP SECTION: GALLERY + KEY INFO CARD */}
-      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "12px clamp(16px, 4vw, 64px) 48px" }}>
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "12px clamp(10px, 1.4vw, 20px) 48px" }}>
         <div
           style={{
             display: "grid",

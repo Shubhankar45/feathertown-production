@@ -93,7 +93,7 @@ export default function AccessoryDetails() {
         desc="Fast dispatch across India • Vet-approved quality for your pet"
       />
 
-      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(10px, 1.4vw, 20px) 80px" }}>
         <div
           className="rv-scale"
           style={{

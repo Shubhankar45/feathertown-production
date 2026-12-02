@@ -102,7 +102,7 @@ export default function BestSellers() {
   return (
     <section
       style={{
-        padding: "clamp(48px, 6vw, 80px) clamp(16px, 4.5vw, 64px)",
+        padding: "clamp(24px, 3vw, 38px) clamp(10px, 1.4vw, 20px)",
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
@@ -118,7 +118,7 @@ export default function BestSellers() {
           alignItems: "flex-end",
           flexWrap: "wrap",
           gap: 12,
-          marginBottom: "clamp(24px, 3.5vw, 36px)",
+          marginBottom: "clamp(16px, 2vw, 24px)",
         }}
       >
         <div>
@@ -160,12 +160,12 @@ export default function BestSellers() {
         </Link>
       </div>
 
-      {/* Responsive E-Com Grid (2-col mobile, 4-col desktop) */}
+      {/* Responsive E-Com Grid (2-col mobile, 4-5 col full-width desktop) */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(clamp(160px, 22vw, 275px), 1fr))",
-          gap: "clamp(12px, 2.2vw, 24px)",
+          gridTemplateColumns: "repeat(auto-fill, minmax(clamp(165px, 20vw, 255px), 1fr))",
+          gap: "clamp(10px, 1.3vw, 16px)",
         }}
       >
         {products.map((prod) => {
@@ -183,9 +183,9 @@ export default function BestSellers() {
               className="group"
               style={{
                 background: "#FAF8F5",
-                borderRadius: 20,
+                borderRadius: 16,
                 border: "1px solid #E2DDD3",
-                padding: 14,
+                padding: 12,
                 display: "flex",
                 flexDirection: "column",
                 position: "relative",
@@ -202,17 +202,17 @@ export default function BestSellers() {
                 e.currentTarget.style.transform = "translateY(0)";
               }}
             >
-              {/* 1:1 Product Image Link */}
+              {/* Product Image Link */}
               <Link
                 to={`/accessories/${prod.slug || prodId}`}
                 style={{
                   position: "relative",
                   width: "100%",
-                  aspectRatio: "1 / 1",
+                  aspectRatio: "4 / 3",
                   background: "#FFFFFF",
-                  borderRadius: 14,
+                  borderRadius: 12,
                   overflow: "hidden",
-                  marginBottom: 12,
+                  marginBottom: 10,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",

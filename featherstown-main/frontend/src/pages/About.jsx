@@ -29,7 +29,7 @@ export default function About() {
         desc="Healthy hand-tamed pets, nutritious food, spacious cages, and friendly support — all in one pet shop."
       />
 
-      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(10px, 1.4vw, 20px) 80px" }}>
         {/* Story Section */}
         <div
           className="rv"

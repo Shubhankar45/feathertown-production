@@ -30,7 +30,7 @@ export default function TrustStrip() {
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
-        padding: "clamp(36px, 5vw, 56px) clamp(16px, 4.5vw, 64px)",
+        padding: "clamp(20px, 2.5vw, 32px) clamp(10px, 1.4vw, 20px)",
         background: "#FAF8F5",
         borderTop: "1px solid #E2DDD3",
         borderBottom: "1px solid #E2DDD3",

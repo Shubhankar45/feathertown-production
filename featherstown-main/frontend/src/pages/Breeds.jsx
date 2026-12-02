@@ -62,7 +62,7 @@ export default function Breeds() {
         desc="Explore hand-tamed, captive-bred companion birds — from playful Conures to intelligent Greys with certified health guarantees."
       />
 
-      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(10px, 1.4vw, 20px) 80px" }}>
         {/* FILTERS & SEARCH BAR */}
         <div
           className="rv"

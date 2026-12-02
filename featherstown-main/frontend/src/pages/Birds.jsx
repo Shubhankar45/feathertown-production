@@ -20,7 +20,7 @@ export default function BirdsPage() {
         desc="Healthy, hand-tamed, and vet-checked pet birds ready to join loving homes across India."
       />
 
-      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(10px, 1.4vw, 20px) 80px" }}>
         <BirdsShowcase parrots={birds} standalone />
       </div>
     </div>

@@ -20,7 +20,7 @@ export default function TermsConditions() {
         desc="Our mutual commitments for ethical bird companionship, accessory orders, and service standards."
       />
 
-      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(10px, 1.4vw, 20px) 80px" }}>
         <div
           style={{
             background: "#FFFFFF",

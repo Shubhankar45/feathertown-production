@@ -61,8 +61,8 @@ export default function Footer() {
         background: "#FFFFFF",
         color: "#152B17",
         fontFamily: "Outfit, system-ui, sans-serif",
-        paddingTop: "clamp(48px, 6vw, 72px)",
-        paddingBottom: "calc(24px + env(safe-area-inset-bottom, 0px))",
+        paddingTop: "clamp(32px, 4vw, 48px)",
+        paddingBottom: "calc(20px + env(safe-area-inset-bottom, 0px))",
         borderTop: "1px solid #E2DDD3",
       }}
     >
@@ -71,7 +71,7 @@ export default function Footer() {
           width: "100%",
           maxWidth: "100%",
           margin: "0 auto",
-          padding: "0 clamp(16px, 4.5vw, 64px)",
+          padding: "0 clamp(10px, 1.4vw, 20px)",
         }}
       >
         {/* Main Columns Grid */}

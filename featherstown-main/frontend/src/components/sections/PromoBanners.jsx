@@ -41,7 +41,7 @@ export default function PromoBanners() {
   return (
     <section
       style={{
-        padding: "clamp(24px, 4vw, 44px) clamp(20px, 4.5vw, 64px)",
+        padding: "clamp(18px, 2.4vw, 30px) clamp(10px, 1.4vw, 20px)",
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
@@ -54,7 +54,7 @@ export default function PromoBanners() {
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
-          gap: "clamp(20px, 3vw, 28px)",
+          gap: "clamp(12px, 1.4vw, 18px)",
           width: "100%",
         }}
       >
@@ -64,16 +64,16 @@ export default function PromoBanners() {
             className="t-hover-lift"
             style={{
               background: "#FCEFEA",
-              borderRadius: 24,
-              padding: "clamp(26px, 4vw, 38px) clamp(20px, 3.5vw, 34px)",
+              borderRadius: 16,
+              padding: "clamp(20px, 2.5vw, 28px) clamp(18px, 2.5vw, 28px)",
               border: "1px solid #F5D0C5",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: 18,
+              gap: 16,
               position: "relative",
               overflow: "hidden",
-              minHeight: 230,
+              minHeight: 180,
             }}
           >
             <div style={{ flex: 1, zIndex: 2 }}>
@@ -167,16 +167,16 @@ export default function PromoBanners() {
             className="t-hover-lift"
             style={{
               background: "#EAF2EC",
-              borderRadius: 24,
-              padding: "clamp(26px, 4vw, 38px) clamp(20px, 3.5vw, 34px)",
+              borderRadius: 16,
+              padding: "clamp(20px, 2.5vw, 28px) clamp(18px, 2.5vw, 28px)",
               border: "1px solid #CCE0D0",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: 18,
+              gap: 16,
               position: "relative",
               overflow: "hidden",
-              minHeight: 230,
+              minHeight: 180,
             }}
           >
             <div style={{ flex: 1, zIndex: 2 }}>

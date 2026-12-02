@@ -286,7 +286,7 @@ export default function BirdQuiz({ parrots = [] }) {
       id="quiz"
       style={{
         background: "#F8FAFC",
-        padding: "clamp(52px, 7vh, 88px) clamp(16px, 4vw, 64px)",
+        padding: "clamp(24px, 3vw, 40px) clamp(10px, 1.4vw, 20px)",
         position: "relative",
         overflow: "hidden",
         width: "100%",

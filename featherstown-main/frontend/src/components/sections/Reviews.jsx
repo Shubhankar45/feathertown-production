@@ -187,7 +187,7 @@ export default function Reviews({ standalone = false }) {
     <section
       id="reviews"
       style={{
-        padding: "clamp(48px, 6vw, 84px) clamp(16px, 4.5vw, 64px)",
+        padding: "clamp(24px, 3vw, 40px) clamp(10px, 1.4vw, 20px)",
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
@@ -196,7 +196,7 @@ export default function Reviews({ standalone = false }) {
         fontFamily: "Outfit, system-ui, sans-serif",
       }}
     >
-      <div style={{ maxWidth: 1160, margin: "0 auto" }}>
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto" }}>
         {/* Header Eyebrow & Title */}
         <div style={{ textAlign: "center", marginBottom: "clamp(28px, 4vw, 44px)" }}>
           <div

@@ -67,7 +67,7 @@ export default function Newsletter() {
   return (
     <section
       style={{
-        padding: "clamp(48px, 6vw, 76px) clamp(16px, 4.5vw, 64px)",
+        padding: "clamp(28px, 3.5vw, 44px) clamp(10px, 1.4vw, 20px)",
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
@@ -81,7 +81,7 @@ export default function Newsletter() {
       <div
         style={{
           width: "100%",
-          maxWidth: 960,
+          maxWidth: 1160,
           margin: "0 auto",
           display: "flex",
           alignItems: "center",

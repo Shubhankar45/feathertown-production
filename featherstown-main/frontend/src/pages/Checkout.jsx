@@ -228,7 +228,7 @@ export default function Checkout() {
 
       <PageBanner eyebrow="Checkout" title="Secure" accent="Payment" desc="Enter your shipping address and choose your preferred payment option." />
 
-      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(10px, 1.4vw, 20px) 80px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 32, alignItems: "start" }}>
           {/* Left: Form */}
           <div

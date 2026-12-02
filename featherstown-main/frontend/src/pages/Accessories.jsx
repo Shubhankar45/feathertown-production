@@ -119,7 +119,7 @@ export default function Accessories() {
         desc="Everything your pet bird needs — nutritious seed blends, spacious cages, perches, toys & daily care."
       />
 
-      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "24px clamp(16px, 4.5vw, 64px) 80px" }}>
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "24px clamp(10px, 1.4vw, 20px) 80px" }}>
         {/* Filter, Search & Sort Bar */}
         <div
           style={{

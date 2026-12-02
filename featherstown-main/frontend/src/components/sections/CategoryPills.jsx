@@ -95,7 +95,7 @@ export default function CategoryPills() {
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
-        padding: "clamp(28px, 4vw, 44px) clamp(16px, 4.5vw, 64px)",
+        padding: "clamp(18px, 2.4vw, 28px) clamp(10px, 1.4vw, 20px)",
         background: "#FAF8F5",
         borderTop: "1px solid #E2DDD3",
         borderBottom: "1px solid #E2DDD3",

@@ -103,7 +103,7 @@ export default function ModernHero() {
 
   const slideOneSub =
     (settings?.heroSubtitle || '').trim() &&
-    !settings.heroSubtitle.toLowerCase().includes('calm')
+      !settings.heroSubtitle.toLowerCase().includes('calm')
       ? settings.heroSubtitle
       : 'Shop hand-tamed birds, flight cages, seed blends, perches & toys in India’s trusted online pet shop.';
 
@@ -252,6 +252,14 @@ export default function ModernHero() {
     const timer = window.setInterval(goNext, 5500);
     return () => window.clearInterval(timer);
   }, [isPaused, reducedMotion, goNext]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    ['/assets/hero/hero-playstand.jpg', '/assets/hero/hero-cages.jpg', '/assets/hero/hero-nutrition.jpg', heroBirdsCompanion].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
 
   const activeSlide = slides[activeIndex];
 

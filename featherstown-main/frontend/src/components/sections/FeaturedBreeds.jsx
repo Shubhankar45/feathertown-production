@@ -86,7 +86,7 @@ export default function FeaturedBreeds() {
   return (
     <section
       style={{
-        padding: "clamp(36px, 5vw, 68px) clamp(20px, 4.5vw, 64px)",
+        padding: "clamp(24px, 3vw, 38px) clamp(10px, 1.4vw, 20px)",
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
@@ -103,7 +103,7 @@ export default function FeaturedBreeds() {
           alignItems: "flex-end",
           flexWrap: "wrap",
           gap: 12,
-          marginBottom: "clamp(20px, 3vw, 32px)",
+          marginBottom: "clamp(16px, 2vw, 24px)",
         }}
       >
         <div>
@@ -150,7 +150,7 @@ export default function FeaturedBreeds() {
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
-          gap: "clamp(16px, 2.5vw, 24px)",
+          gap: "clamp(12px, 1.4vw, 18px)",
           width: "100%",
         }}
       >
@@ -168,7 +168,7 @@ export default function FeaturedBreeds() {
                 flexDirection: "column",
                 textDecoration: "none",
                 background: "#FFFFFF",
-                borderRadius: 20,
+                borderRadius: 16,
                 overflow: "hidden",
                 border: "1px solid #E2DDD3",
                 boxShadow: "0 2px 10px rgba(0, 0, 0, 0.04)",

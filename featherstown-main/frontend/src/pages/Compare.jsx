@@ -20,7 +20,7 @@ export default function ComparePage() {
         desc="Pick up to 3 pet birds to compare their noise level, talking ability, lifespan, and price side by side."
       />
 
-      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(10px, 1.4vw, 20px) 80px" }}>
         <CompareSection parrots={birds} standalone />
       </div>
     </div>
