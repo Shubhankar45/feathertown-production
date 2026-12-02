@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { RotateCcw, ShieldCheck, Feather, Truck } from "lucide-react";
+import { RotateCcw, ShieldCheck, Feather, Truck, Star, ShoppingCart } from "lucide-react";
 import PageBanner from "../components/PageBanner";
 import SEOHead from "../components/SEOHead";
 import { useCart } from "../context/CartContext";
 import { toast } from "../components/ui/Toast";
 import { trackAddToCart } from "../utils/analytics";
+import { resolveProductImage } from "../utils/productImages";
 
 export default function AccessoryDetails() {
   const { idOrSlug } = useParams();
   const [item, setItem] = useState(null);
+  const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeImg, setActiveImg] = useState(0);
   const [qty, setQty] = useState(1);
@@ -19,6 +21,8 @@ export default function AccessoryDetails() {
 
   useEffect(() => {
     setLoading(true);
+    setActiveImg(0);
+    setQty(1);
     fetch(`/api/accessories/${idOrSlug}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
@@ -28,6 +32,15 @@ export default function AccessoryDetails() {
         setItem(null);
       })
       .finally(() => setLoading(false));
+
+    fetch("/api/accessories?limit=5")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => {
+        if (Array.isArray(list)) {
+          setRelated(list.filter((p) => p.slug !== idOrSlug && p._id !== idOrSlug).slice(0, 4));
+        }
+      })
+      .catch(() => {});
   }, [idOrSlug]);
 
   if (loading) {
@@ -50,31 +63,34 @@ export default function AccessoryDetails() {
   }
 
   const handleAdd = () => {
-    addItem(item, qty);
-    trackAddToCart(item, qty);
+    const resolved = { ...item, image: resolveProductImage(item) };
+    addItem(resolved, qty);
+    trackAddToCart(resolved, qty);
     toast.success(`${qty}x ${item.name} added to cart!`);
   };
 
   const handleBuyNow = () => {
-    addItem(item, qty);
-    trackAddToCart(item, qty);
+    const resolved = { ...item, image: resolveProductImage(item) };
+    addItem(resolved, qty);
+    trackAddToCart(resolved, qty);
     navigate("/checkout");
   };
 
-  const images = item.images && item.images.length > 0 ? item.images : ["https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=700&auto=format&fit=crop&q=80"];
+  const primaryResolved = resolveProductImage(item);
+  const images = [primaryResolved];
 
   return (
     <div style={{ background: "#F7F5F0", color: "#152B17", fontFamily: "Outfit, system-ui, sans-serif", minHeight: "100vh" }}>
       <SEOHead
-        title={`${item.name} | FeatherTown Accessories`}
-        description={item.description?.slice(0, 160) || `Buy ${item.name} online at FeatherTown India.`}
+        title={`${item.name} | FeatherTown Pet Shop`}
+        description={item.description?.slice(0, 160) || `Buy ${item.name} online at FeatherTown Pet Shop.`}
       />
 
       <PageBanner
-        eyebrow="Shop / Accessories"
+        eyebrow={`Shop / ${item.category || "Pet Supplies"}`}
         title={item.name}
         accent=""
-        desc={item.category}
+        desc="Fast dispatch across India • Vet-approved quality for your pet"
       />
 
       <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
@@ -315,6 +331,56 @@ export default function AccessoryDetails() {
             </div>
           </div>
         </div>
+
+        {/* Related Pet Shop Products */}
+        {related.length > 0 && (
+          <div style={{ marginTop: 48 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+              <h2 style={{ fontSize: 22, fontWeight: 800, color: "#152B17", margin: 0 }}>
+                Customers Also Bought
+              </h2>
+              <Link to="/accessories" style={{ fontSize: 13.5, fontWeight: 700, color: "#1B3B22", textDecoration: "none" }}>
+                View All Supplies →
+              </Link>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 18 }}>
+              {related.map((rp) => {
+                const rpImg = resolveProductImage(rp);
+                return (
+                  <Link
+                    key={rp._id || rp.id}
+                    to={`/accessories/${rp.slug || rp._id}`}
+                    className="t-hover-lift"
+                    style={{
+                      background: "#FFFFFF",
+                      borderRadius: 18,
+                      border: "1px solid #E2DDD3",
+                      padding: 12,
+                      textDecoration: "none",
+                      display: "flex",
+                      flexDirection: "column",
+                    }}
+                  >
+                    <div style={{ aspectRatio: "1/1", borderRadius: 12, overflow: "hidden", background: "#FAF8F5", marginBottom: 10 }}>
+                      <img src={rpImg} alt={rp.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    </div>
+                    <div style={{ fontSize: 13.5, fontWeight: 700, color: "#152B17", marginBottom: 6, lineHeight: 1.35 }}>
+                      {rp.name}
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "auto" }}>
+                      <span style={{ fontSize: 16, fontWeight: 900, color: "#1B3B22" }}>
+                        ₹{Number(rp.price).toLocaleString("en-IN")}
+                      </span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 11.5, color: "#736B5E", fontWeight: 600 }}>
+                        <Star size={12} fill="#1B3B22" strokeWidth={0} /> {rp.rating || 4.9}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -6,9 +6,9 @@ import { useLocation } from "react-router-dom";
  * Title, Meta Description, Keywords, Canonical, Open Graph, Twitter Cards, and JSON-LD schema
  */
 export default function SEOHead({
-  title = "FeatherTown | Buy Healthy Hand-Tamed Parrots Online in India",
-  description = "FeatherTown offers certified healthy companion parrots, hand-tamed conures, macaws, cockatiels, expert care guidance, premium cages, and organic food across India.",
-  keywords = "buy parrot online India, hand-tamed parrots, sun conure, cockatiel, african grey, bird accessories, bird food, bird cages Bhubaneswar Odisha",
+  title = "FeatherTown Pet Shop | Shop Pet Birds, Food, Cages & Toys Online",
+  description = "Shop healthy hand-tamed pet birds, wholesome seed blends, spacious cages, perches, and foraging toys at FeatherTown Pet Shop India.",
+  keywords = "online pet shop India, pet bird shop, buy parrot online India, bird food, bird cages, bird toys, sun conure, cockatiel, african grey",
   ogImage = "https://www.feathertown.online/og-image.png",
   ogType = "website",
   schema = null,

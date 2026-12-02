@@ -9,15 +9,15 @@ export default function ComparePage() {
   return (
     <div style={{ background: "#F7F5F0", color: "#152B17", fontFamily: "Outfit, system-ui, sans-serif", minHeight: "100vh" }}>
       <SEOHead
-        title="Compare Parrot Breeds Side-by-Side | FeatherTown"
-        description="Compare Conures, Cockatiels, African Grey, and Macaws on noise level, talking ability, lifespan, care difficulty, and price."
+        title="Compare Pet Birds Side-by-Side | FeatherTown Pet Shop"
+        description="Compare Conures, Cockatiels, and African Greys on noise level, talking ability, lifespan, care level, and price."
       />
 
       <PageBanner
-        eyebrow="Side by Side"
+        eyebrow="Compare Pets"
         title="Compare"
-        accent="Species"
-        desc="Select up to 3 birds and evaluate their noise level, talking ability, diet, and lifespan head-to-head."
+        accent="Pet Birds"
+        desc="Pick up to 3 pet birds to compare their noise level, talking ability, lifespan, and price side by side."
       />
 
       <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>

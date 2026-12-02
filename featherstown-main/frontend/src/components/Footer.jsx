@@ -138,7 +138,7 @@ export default function Footer() {
                 margin: "0 0 20px 0",
               }}
             >
-              Premium aviary &amp; companion bird essentials for happier, healthier flocks. Because birds are family.
+              India&apos;s trusted online pet shop for hand-tamed companion birds, nutritious diets, spacious cages, and fun toys. Because pets are family.
             </p>
 
             {/* Social Icons */}
@@ -234,17 +234,17 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/birds" style={{ color: "#475569", fontSize: 13.5, textDecoration: "none" }} className="hover:text-[#1B3B22] transition-colors">
-                  Companion Birds
+                  Pet Birds
                 </Link>
               </li>
               <li>
                 <Link to="/accessories?category=toys" style={{ color: "#475569", fontSize: 13.5, textDecoration: "none" }} className="hover:text-[#1B3B22] transition-colors">
-                  Foraging &amp; Toys
+                  Toys &amp; Play
                 </Link>
               </li>
               <li>
                 <Link to="/accessories?category=cages" style={{ color: "#475569", fontSize: 13.5, textDecoration: "none" }} className="hover:text-[#1B3B22] transition-colors">
-                  Cages &amp; Aviaries
+                  Cages &amp; Homes
                 </Link>
               </li>
               <li>
@@ -325,22 +325,22 @@ export default function Footer() {
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 11 }}>
               <li>
                 <Link to="/about" style={{ color: "#475569", fontSize: 13.5, textDecoration: "none" }} className="hover:text-[#1B3B22] transition-colors">
-                  Our Aviary Story
+                  Our Pet Shop Story
                 </Link>
               </li>
               <li>
                 <Link to="/about" style={{ color: "#475569", fontSize: 13.5, textDecoration: "none" }} className="hover:text-[#1B3B22] transition-colors">
-                  Health &amp; Breeding Standards
+                  Vet Care &amp; Quality Promise
                 </Link>
               </li>
               <li>
                 <Link to="/compare" style={{ color: "#475569", fontSize: 13.5, textDecoration: "none" }} className="hover:text-[#1B3B22] transition-colors">
-                  Compare Parrot Breeds
+                  Compare Pet Birds
                 </Link>
               </li>
               <li>
                 <Link to="/quiz" style={{ color: "#475569", fontSize: 13.5, textDecoration: "none" }} className="hover:text-[#1B3B22] transition-colors">
-                  Which Bird Suits You? Quiz
+                  Pet Finder Quiz
                 </Link>
               </li>
               <li>

@@ -13,7 +13,7 @@ export default function StickyMobileCTA() {
   const handleWhatsAppClick = () => {
     trackWhatsAppClick("sticky_mobile_cta");
     const text = encodeURIComponent(
-      "Hi FeatherTown Aviary! I'm browsing on mobile and would like to inquire about available companion birds and live photos."
+      "Hi FeatherTown Pet Shop! I'm shopping on mobile and would like help choosing a pet bird or supplies."
     );
     window.open(`https://wa.me/${waNum}?text=${text}`, "_blank");
   };
@@ -97,7 +97,7 @@ export default function StickyMobileCTA() {
         }}
       >
         <MessageCircle size={16} strokeWidth={2.2} />
-        <span>Chat &amp; Adopt Birds</span>
+        <span>Chat with Pet Shop</span>
       </button>
 
       {/* 3. Floating Quick Cart Button */}

@@ -1,14 +1,3 @@
-/* ═══════════════════════════════════════════════════════════════
-   Feathers Town — Circular Category Quick-Pills
-   /components/sections/CategoryPills.jsx
-
-   Directly modeled on the reference e-commerce quick category row:
-   - 9 circular pastel pill buttons with clean icons
-   - Soft pastel alternating circular containers (#EAF2EC and #FDF2E9)
-   - Clean, minimal typography underneath
-   - 100% Lucide React line icons (zero emojis)
-   - Smooth horizontal scroll on mobile with hidden scrollbars
-═══════════════════════════════════════════════════════════════ */
 import { Link } from "react-router-dom";
 import {
   Wheat,
@@ -20,20 +9,21 @@ import {
   Droplets,
   Stethoscope,
   Compass,
+  ArrowRight,
 } from "lucide-react";
 
 const CATEGORIES = [
   {
     id: "food",
-    name: "Bird Food",
-    to: "/accessories?category=food",
+    name: "Food & Seeds",
+    to: "/accessories?category=Food",
     icon: Wheat,
     bg: "#EAF2EC",
     color: "#1B3B22",
   },
   {
     id: "birds",
-    name: "Companion Birds",
+    name: "Pet Birds",
     to: "/birds",
     icon: Feather,
     bg: "#FDF2E9",
@@ -42,23 +32,23 @@ const CATEGORIES = [
   {
     id: "treats",
     name: "Healthy Treats",
-    to: "/accessories?category=treats",
+    to: "/accessories?category=Food",
     icon: Sparkles,
     bg: "#EAF2EC",
     color: "#1B3B22",
   },
   {
     id: "toys",
-    name: "Foraging Toys",
-    to: "/accessories?category=toys",
+    name: "Toys & Play",
+    to: "/accessories?category=Toys",
     icon: Puzzle,
     bg: "#FDF2E9",
     color: "#D9381E",
   },
   {
     id: "cages",
-    name: "Cages & Aviaries",
-    to: "/accessories?category=cages",
+    name: "Cages & Homes",
+    to: "/accessories?category=Cages",
     icon: Home,
     bg: "#EAF2EC",
     color: "#1B3B22",
@@ -66,15 +56,15 @@ const CATEGORIES = [
   {
     id: "perches",
     name: "Perches & Stands",
-    to: "/accessories?category=perches",
+    to: "/accessories?category=Perches",
     icon: Layers,
     bg: "#FDF2E9",
     color: "#D9381E",
   },
   {
-    id: "grooming",
-    name: "Grooming",
-    to: "/accessories?category=grooming",
+    id: "waterers",
+    name: "Waterers & Bowls",
+    to: "/accessories?category=Waterers",
     icon: Droplets,
     bg: "#EAF2EC",
     color: "#1B3B22",
@@ -82,14 +72,14 @@ const CATEGORIES = [
   {
     id: "health",
     name: "Health & Care",
-    to: "/accessories?category=health",
+    to: "/accessories?category=Health",
     icon: Stethoscope,
     bg: "#FDF2E9",
     color: "#D9381E",
   },
   {
     id: "quiz",
-    name: "60s Bird Quiz",
+    name: "Pet Finder Quiz",
     to: "/quiz",
     icon: Compass,
     bg: "#EAF2EC",
@@ -105,7 +95,7 @@ export default function CategoryPills() {
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
-        padding: "clamp(24px, 4vw, 44px) clamp(16px, 4vw, 64px)",
+        padding: "clamp(28px, 4vw, 44px) clamp(16px, 4.5vw, 64px)",
         background: "#FAF8F5",
         borderTop: "1px solid #E2DDD3",
         borderBottom: "1px solid #E2DDD3",
@@ -113,6 +103,44 @@ export default function CategoryPills() {
       }}
       aria-label="Shop by Category"
     >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          marginBottom: "clamp(16px, 2.5vw, 24px)",
+        }}
+      >
+        <h2
+          style={{
+            fontSize: "clamp(20px, 2.2vw, 26px)",
+            fontWeight: 800,
+            color: "#152B17",
+            letterSpacing: "-0.02em",
+            margin: 0,
+          }}
+        >
+          Shop by Category
+        </h2>
+
+        <Link
+          to="/accessories"
+          className="t-btn-press"
+          style={{
+            fontSize: 13.5,
+            fontWeight: 700,
+            color: "#1B3B22",
+            textDecoration: "none",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5,
+          }}
+        >
+          <span>All Departments</span>
+          <ArrowRight size={15} strokeWidth={2.4} />
+        </Link>
+      </div>
+
       <div
         style={{
           display: "flex",
@@ -138,12 +166,11 @@ export default function CategoryPills() {
                 alignItems: "center",
                 textDecoration: "none",
                 flexShrink: 0,
-                minWidth: "clamp(72px, 9vw, 96px)",
+                minWidth: "clamp(76px, 9vw, 96px)",
                 cursor: "pointer",
                 textAlign: "center",
               }}
             >
-              {/* Circular Pastel Bubble */}
               <div
                 style={{
                   width: "clamp(60px, 6vw, 76px)",
@@ -157,23 +184,21 @@ export default function CategoryPills() {
                   color: cat.color,
                   marginBottom: 10,
                   boxShadow: "0 2px 8px rgba(0, 0, 0, 0.04)",
-                  transition: "transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease",
+                  transition: "transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease",
                 }}
                 className="group-hover:scale-108 group-hover:shadow-md"
               >
                 <Icon size={26} strokeWidth={2.2} />
               </div>
 
-              {/* Label */}
               <span
                 style={{
                   fontSize: "clamp(12px, 1vw, 13px)",
                   fontWeight: 700,
                   color: cat.highlight ? "#D9381E" : "#152B17",
                   lineHeight: 1.25,
-                  maxWidth: 90,
+                  maxWidth: 96,
                   display: "block",
-                  transition: "color 0.15s ease",
                 }}
               >
                 {cat.name}
@@ -185,4 +210,3 @@ export default function CategoryPills() {
     </section>
   );
 }
-

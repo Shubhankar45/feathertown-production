@@ -37,8 +37,8 @@ export default function Home() {
       }}
     >
       <SEOHead
-        title="FeatherTown | Premium Companion Birds, Cages & Avian Supplies in India"
-        description="FeatherTown is India's leading ethical avian marketplace. Certified healthy hand-tamed conures, macaws, cockatiels, premium cages, toys, and organic seed blends with fast nationwide delivery."
+        title="FeatherTown Pet Shop | Companion Pet Birds, Food, Cages & Toys Online"
+        description="Shop India's favorite online pet shop for hand-tamed pet birds, wholesome seed blends, spacious cages, perches, and foraging toys with fast doorstep delivery."
       />
 
       {/* 1. Hero Section (Matches Reference: "Everything Your Bird Needs", "Shop Now →", 3 Trust Chips, Badge) */}

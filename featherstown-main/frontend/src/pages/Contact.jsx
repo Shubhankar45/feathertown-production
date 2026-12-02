@@ -77,15 +77,15 @@ export default function Contact() {
   return (
     <div style={{ background: "#F7F5F0", color: "#152B17", fontFamily: "Outfit, system-ui, sans-serif", minHeight: "100vh" }}>
       <SEOHead
-        title="Contact FeatherTown | Bird Care Support & Avian Consultation"
-        description="Reach out to FeatherTown for parrot adoption inquiries, diet guidance, custom cage sizing, or order support. Quick replies via WhatsApp and email."
+        title="Contact FeatherTown Pet Shop | Order & Pet Care Support"
+        description="Contact FeatherTown Pet Shop for pet availability, diet recommendations, cage sizing, or order tracking support via WhatsApp, phone, or email."
       />
 
       <PageBanner
-        eyebrow="Get in Touch"
+        eyebrow="Customer Support"
         title="Contact"
         accent="FeatherTown"
-        desc="Have a question about bird care, new arrivals, or cage sizing? We're here to help."
+        desc="Questions about an order, pet availability, or picking the right cage and food? Message our pet shop team anytime."
       />
 
       <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
@@ -118,7 +118,7 @@ export default function Contact() {
                 <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                   <MapPin size={20} color="#1B3B22" strokeWidth={2.2} />
                   <div>
-                    <div style={{ fontSize: 12, color: "#736B5E", fontWeight: 700, textTransform: "uppercase" }}>Aviary Location</div>
+                    <div style={{ fontSize: 12, color: "#736B5E", fontWeight: 700, textTransform: "uppercase" }}>Store Location</div>
                     <div style={{ fontSize: 14, fontWeight: 600, color: "#152B17", marginTop: 2 }}>
                       {settings.address || "Sundargarh, Odisha 770001, India"}
                     </div>

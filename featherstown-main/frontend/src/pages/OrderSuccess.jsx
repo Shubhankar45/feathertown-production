@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { Phone, Truck } from "lucide-react";
+import { Phone, Truck, CheckCircle2 } from "lucide-react";
 import PageBanner from "../components/PageBanner";
 import SEOHead from "../components/SEOHead";
 
@@ -11,11 +11,11 @@ export default function OrderSuccess() {
   return (
     <div style={{ background: "#F7F5F0", color: "#152B17", fontFamily: "Outfit, system-ui, sans-serif", minHeight: "100vh" }}>
       <SEOHead
-        title="Order Confirmed! | FeatherTown"
-        description="Your order with FeatherTown has been confirmed! We are getting your bird accessories packed and ready."
+        title="Order Confirmed! | FeatherTown Pet Shop"
+        description="Your order with FeatherTown Pet Shop is confirmed! We are packing your pet supplies with care."
       />
 
-      <PageBanner eyebrow="Order Placed" title="Order" accent="Confirmed!" desc="We have received your order and started preparing your items." />
+      <PageBanner eyebrow="Order Confirmed" title="Order" accent="Confirmed!" desc="We've received your order and started packing your pet supplies." />
 
       <div style={{ maxWidth: 580, margin: "0 auto", padding: "0 clamp(16px, 3.5vw, 24px) 100px", textAlign: "center" }}>
         <div
@@ -41,11 +41,10 @@ export default function OrderSuccess() {
               alignItems: "center",
               justifyContent: "center",
               margin: "0 auto 20px",
-              fontSize: 32,
               boxShadow: "0 4px 16px rgba(27, 59, 34, 0.12)",
             }}
           >
-            
+            <CheckCircle2 size={36} strokeWidth={2.2} />
           </div>
 
           <h2 style={{ fontSize: 24, fontWeight: 900, color: "#152B17", marginBottom: 12 }}>

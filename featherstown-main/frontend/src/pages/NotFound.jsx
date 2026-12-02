@@ -154,7 +154,7 @@ export default function NotFound() {
               boxShadow: "0 4px 14px rgba(217, 56, 30, 0.3)",
             }}
           >
-            Return to Aviary
+            Return to Pet Shop
           </Link>
           <Link
             to="/birds"

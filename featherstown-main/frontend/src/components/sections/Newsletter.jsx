@@ -128,7 +128,7 @@ export default function Newsletter() {
               margin: "0 0 8px 0",
             }}
           >
-            Join Our Flock!
+            Get 10% Off Your First Pet Shop Order
           </h2>
           <p
             style={{
@@ -138,7 +138,7 @@ export default function Newsletter() {
               lineHeight: 1.5,
             }}
           >
-            Get exclusive offers, companion bird care tips, and the latest arrivals delivered to your inbox.
+            Join the FeatherTown club for exclusive member deals, pet care tips, and fresh weekly arrivals.
           </p>
 
           {done ? (

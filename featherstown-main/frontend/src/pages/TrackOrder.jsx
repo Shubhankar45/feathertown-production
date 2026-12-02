@@ -20,11 +20,11 @@ import SEOHead from "../components/SEOHead";
 import { safeFormatDate, safeFormatCurrency } from "../utils/formatters";
 
 const STATUS_STEPS = [
-  { key: "placed", label: "Order Placed", desc: "Received at FeatherTown Aviary" },
-  { key: "confirmed", label: "Confirmed & Packing", desc: "Inspection & safe protective boxing" },
-  { key: "shipped", label: "Dispatched / In Transit", desc: "With verified express courier" },
-  { key: "out_for_delivery", label: "Out for Delivery", desc: "Courier partner en route to you" },
-  { key: "delivered", label: "Delivered", desc: "Handed over safely" },
+  { key: "placed", label: "Order Placed", desc: "Confirmed at FeatherTown Pet Shop" },
+  { key: "confirmed", label: "Packed with Care", desc: "Quality checked & safely boxed" },
+  { key: "shipped", label: "Shipped", desc: "On the way with courier partner" },
+  { key: "out_for_delivery", label: "Out for Delivery", desc: "Arriving at your doorstep today" },
+  { key: "delivered", label: "Delivered", desc: "Delivered to your home" },
 ];
 
 function getActiveStepIndex(orderStatus, trackingStatus) {
@@ -85,15 +85,15 @@ export default function TrackOrder() {
   return (
     <div style={{ background: "#FAF8F5", color: "#1B3B22", fontFamily: "Outfit, system-ui, sans-serif", minHeight: "100vh" }}>
       <SEOHead
-        title="Live Order Tracking | FeatherTown"
-        description="Track your FeatherTown avian care accessories and cage orders in real time with our live logistics status system."
+        title="Track Your Order | FeatherTown Pet Shop"
+        description="Track your FeatherTown pet food, cages, toys, and accessories orders in real time."
       />
 
       <PageBanner
-        eyebrow="Real-Time Logistics"
+        eyebrow="Order Tracking"
         title="Track Your"
         accent="Order"
-        desc="Enter your Order Reference ID or registered 10-digit mobile number to view live transit progress."
+        desc="Enter your Order ID or 10-digit mobile number to check live shipping & delivery updates."
       />
 
       <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 80px" }}>
@@ -426,7 +426,7 @@ export default function TrackOrder() {
               gap: 6,
             }}
           >
-            ← Return to Aviary Store
+            ← Back to Pet Shop
           </Link>
         </div>
       </div>

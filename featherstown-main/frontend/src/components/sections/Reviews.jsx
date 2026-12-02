@@ -30,9 +30,9 @@ import AuthPromptModal from "../ui/AuthPromptModal";
 
 const CATEGORY_TABS = [
   { id: "all", label: "All Reviews" },
-  { id: "birds", label: "Companion Birds" },
-  { id: "food", label: "Food & Nutrition" },
-  { id: "cages", label: "Cages & Aviaries" },
+  { id: "birds", label: "Pet Birds" },
+  { id: "food", label: "Food & Treats" },
+  { id: "cages", label: "Cages & Homes" },
   { id: "toys", label: "Toys & Play" },
 ];
 
@@ -230,7 +230,7 @@ export default function Reviews({ standalone = false }) {
               margin: "0 0 10px 0",
             }}
           >
-            What <span style={{ color: "#1B3B22" }}>Bird Parents</span> Say
+            Loved by <span style={{ color: "#1B3B22" }}>Pet Parents</span> Across India
           </h2>
 
           <p
@@ -244,7 +244,7 @@ export default function Reviews({ standalone = false }) {
               lineHeight: 1.55,
             }}
           >
-            Authentic experiences from 5,000+ families across India who welcomed FeatherTown companion birds and habitat supplies into their homes.
+            Verified reviews from thousands of pet owners shopping FeatherTown pet birds, food, cages, and accessories.
           </p>
         </div>
 
@@ -745,7 +745,7 @@ export default function Reviews({ standalone = false }) {
                   onChange={(e) => setCategory(e.target.value)}
                   style={{ ...inputStyle, cursor: "pointer" }}
                 >
-                  <option value="birds">Companion Birds</option>
+                  <option value="birds">Pet Birds</option>
                   <option value="food">Food &amp; Nutrition</option>
                   <option value="cages">Cages &amp; Habitats</option>
                   <option value="toys">Toys &amp; Enrichment</option>

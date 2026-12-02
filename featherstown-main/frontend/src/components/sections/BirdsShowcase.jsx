@@ -77,7 +77,7 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
                 marginBottom: 10,
               }}
             >
-              Our Aviary Collection
+              Our Pet Collection
             </span>
             <h2
               style={{
@@ -87,10 +87,10 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
                 lineHeight: 1.2,
               }}
             >
-              Popular Companion Parrots
+              Popular Pet Birds
             </h2>
             <p style={{ color: "#736B5E", fontSize: 13.5, marginTop: 6 }}>
-              Select up to 3 birds to compare traits or chat with our aviary specialists.
+              Select up to 3 pet birds to compare traits or message our pet shop team on WhatsApp.
             </p>
           </div>
         )}
@@ -491,7 +491,7 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
                         gap: 4,
                       }}
                     >
-                      Care Details →
+                      View Pet Details →
                     </Link>
 
                     <a
@@ -499,23 +499,23 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
                       target="_blank"
                       rel="noreferrer"
                       style={{
-                        background: "#1B3B22",
+                        background: "#D9381E",
                         color: "#FFFFFF",
                         padding: "8px 14px",
                         borderRadius: 999,
                         fontSize: 12,
-                        fontWeight: 700,
+                        fontWeight: 800,
                         textDecoration: "none",
                         display: "inline-flex",
                         alignItems: "center",
                         gap: 5,
-                        boxShadow: "0 2px 8px rgba(27, 59, 34, 0.2)",
+                        boxShadow: "0 2px 8px rgba(217, 56, 30, 0.25)",
                         transition: "transform 0.2s",
                       }}
                       onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-1px)")}
                       onMouseLeave={(e) => (e.currentTarget.style.transform = "none")}
                     >
-                      <WAIco /> Inquire
+                      <WAIco /> Book / Inquire
                     </a>
                   </div>
                 </div>

@@ -140,7 +140,7 @@ export default function ProtectedUserRoute({ children, requiredAction = "access 
                 gap: 6,
               }}
             >
-              <ShoppingBag size={14} /> Continue Exploring Aviary Shop as Guest
+              <ShoppingBag size={14} /> Continue Shopping as Guest
             </Link>
           </div>
         </div>

@@ -115,7 +115,7 @@ export default function ChatAssistant({ parrots = [] }) {
       id: ++msgId,
       from: "bot",
       type: "text",
-      text: "Hi! I'm the Feathers Town bird advisor. Ask me anything — or tap a suggestion below!",
+      text: "Hi! Welcome to FeatherTown Pet Shop. Ask me about pet birds, cages, food, or pick a quick topic below!",
     },
   ]);
   const [typing, setTyping] = useState(false);

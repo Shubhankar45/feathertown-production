@@ -20,7 +20,7 @@ import { resolveBirdImage } from "../../context/BirdsContext";
 const getWALink = (birdName, waNum = "919556747518") => {
   const clean = (waNum || "919556747518").replace(/\D/g, "");
   const text = encodeURIComponent(
-    `Hi FeatherTown! I completed the Avian Compatibility Quiz and matched with the ${birdName}. Is this bird available for adoption?`
+    `Hi FeatherTown Pet Shop! I took the Pet Finder Quiz and matched with the ${birdName}. Is this bird available right now?`
   );
   return `https://wa.me/${clean}?text=${text}`;
 };
@@ -30,73 +30,73 @@ const STEPS = [
   {
     id: "budget",
     num: "01",
-    question: "What is your allocated budget?",
-    subtitle: "We only showcase birds within your financial stewardship zone.",
+    question: "What's your pet budget?",
+    subtitle: "We'll show healthy pet birds and starter setups within your price range.",
     type: "stacked",
     options: [
-      { label: "Under ₹3,000", desc: "Gentle entry companions (Lovebirds, Budgies)", value: 3000 },
-      { label: "₹3,000 – ₹8,000", desc: "Popular companion sweet spot (Cockatiels, Conures)", value: 8000 },
-      { label: "₹8,000 – ₹20,000", desc: "Specialty color mutations & tame exotic conures", value: 20000 },
-      { label: "₹20,000 – ₹50,000", desc: "Exotic large parrots & master talkers (African Grey)", value: 50000 },
-      { label: "No limit", desc: "Evaluate all matching birds regardless of reserve", value: 999999 },
+      { label: "Under ₹3,000", desc: "Sweet starter pet birds (Lovebirds, Budgies)", value: 3000 },
+      { label: "₹3,000 – ₹8,000", desc: "Popular family favorites (Cockatiels, Conures)", value: 8000 },
+      { label: "₹8,000 – ₹20,000", desc: "Colorful, hand-tamed exotic Conures", value: 20000 },
+      { label: "₹20,000 – ₹50,000", desc: "Talking parrots & lifelong pets (African Grey)", value: 50000 },
+      { label: "Any budget", desc: "Show me the best matches at any price", value: 999999 },
     ],
   },
   {
     id: "noise",
     num: "02",
-    question: "What vocal volume suits your home?",
-    subtitle: "Essential consideration for apartments, flats, and tranquil spaces.",
+    question: "How quiet should your pet be?",
+    subtitle: "Helpful if you live in an apartment or prefer a peaceful home.",
     type: "grid",
     options: [
-      { label: "Whisper quiet", desc: "Soft morning melodies, delicate chirps, apartment safe", value: "Low" },
-      { label: "Gentle chatter", desc: "Cheerful whistling, playful tunes, moderate vocalizing", value: "Medium" },
-      { label: "Vocal & lively", desc: "Energetic loud calls, mimicry, commanding joyful presence", value: "High" },
+      { label: "Very quiet", desc: "Soft chirps & gentle sounds — apartment friendly", value: "Low" },
+      { label: "Friendly chatter", desc: "Happy whistling, tunes & light talking", value: "Medium" },
+      { label: "Playful & vocal", desc: "Lively calls, singing & fun mimicry", value: "High" },
     ],
   },
   {
     id: "experience",
     num: "03",
-    question: "What is your experience with birds?",
-    subtitle: "Ensures we pair an easy-going temperament suited to your handling.",
+    question: "Have you owned a pet bird before?",
+    subtitle: "We'll match you with a pet that's easy to bond with and care for.",
     type: "grid",
     options: [
-      { label: "Beginner", desc: "First-time bird parent seeking a gentle, patient bird", value: "Beginner" },
-      { label: "Intermediate", desc: "Prior avian experience, confident with training & care", value: "Intermediate" },
-      { label: "Seasoned Keeper", desc: "Experienced keeper ready for complex social needs", value: "Expert" },
+      { label: "First-Time Owner", desc: "New to birds — looking for an easy, friendly pet", value: "Beginner" },
+      { label: "Some Experience", desc: "Comfortable feeding, handling & basic training", value: "Intermediate" },
+      { label: "Experienced Pet Parent", desc: "Ready for smart parrots with active care needs", value: "Expert" },
     ],
   },
   {
     id: "purpose",
     num: "04",
-    question: "What trait matters most to you?",
-    subtitle: "Select the primary bond you wish to cultivate with your bird.",
+    question: "What kind of pet personality do you want?",
+    subtitle: "Pick the main trait you'd love most in your new pet.",
     type: "grid",
     options: [
-      { label: "Vocal Artistry & Mimicry", desc: "Loves vocabulary, spoken phrases & whistle melodies", value: "Talking" },
-      { label: "Affectionate Companion", desc: "Shoulder perching, head scritches & calm companionship", value: "Friendly" },
-      { label: "Spectacular Showpiece", desc: "Breathtaking plumage, acrobatic energy & joyful charm", value: "Decorative" },
+      { label: "Talks & Mimics Words", desc: "Loves learning words, whistles & playful sounds", value: "Talking" },
+      { label: "Cuddly & Friendly", desc: "Loves sitting on your shoulder & gentle pets", value: "Friendly" },
+      { label: "Colorful & Playful", desc: "Bright feathers, playful energy & fun tricks", value: "Decorative" },
     ],
   },
   {
     id: "space",
     num: "05",
-    question: "Describe your living sanctuary.",
-    subtitle: "Larger species require ample wingspan flight space and room.",
+    question: "What kind of home do you live in?",
+    subtitle: "Helps us suggest the right pet size and cage fit for your space.",
     type: "grid",
     options: [
-      { label: "Apartment / Urban Flat", desc: "Indoor cage footprint with neighbor-conscious noise", value: "Apartment" },
-      { label: "Spacious House & Aviary", desc: "Room for large flight aviaries and active playtime", value: "House" },
+      { label: "Apartment / Flat", desc: "Compact cage footprint & apartment-friendly noise", value: "Apartment" },
+      { label: "Independent House", desc: "Extra space for large flight cages & playstands", value: "House" },
     ],
   },
   {
     id: "time",
     num: "06",
-    question: "Daily time available for interaction?",
-    subtitle: "Companion parrots are social flock creatures requiring attention.",
+    question: "How much daily playtime can you share?",
+    subtitle: "Helps us pair a pet whose social needs fit your daily schedule.",
     type: "grid",
     options: [
-      { label: "Moderate (30–60 mins/day)", desc: "Independent companion content with enrichment toys", value: "Low" },
-      { label: "Devoted (2+ hours/day)", desc: "Hands-on bonding, free-flight training & cuddling", value: "High" },
+      { label: "30–60 mins a day", desc: "Happy playing with toys in their cage between chats", value: "Low" },
+      { label: "2+ hours a day", desc: "Loves lots of out-of-cage play & bonding time", value: "High" },
     ],
   },
 ];
@@ -470,7 +470,7 @@ export default function BirdQuiz({ parrots = [] }) {
               &larr; Retake Compatibility Quiz
             </button>
             <Link to="/birds" style={{ fontSize: 13, fontWeight: 700, color: "#1B3B22", textDecoration: "none" }}>
-              Explore Full Aviary Catalog &rarr;
+              Explore All Pet Birds &rarr;
             </Link>
           </div>
         </div>
@@ -490,7 +490,7 @@ export default function BirdQuiz({ parrots = [] }) {
                   marginBottom: 10,
                 }}
               >
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 5, verticalAlign: "middle", marginRight: 4 }}><Compass size={13} /></span> 60-Second Match &bull; Question {currentStep.num} of 06
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5, verticalAlign: "middle", marginRight: 4 }}><Compass size={13} /></span> 60-Second Pet Finder &bull; Step {currentStep.num} of 06
               </div>
 
               <h2
@@ -503,12 +503,12 @@ export default function BirdQuiz({ parrots = [] }) {
                   marginBottom: 12,
                 }}
               >
-                Which Companion Is{" "}
-                <span style={{ color: "#1B3B22" }}>Right for You?</span>
+                Find Your Perfect{" "}
+                <span style={{ color: "#1B3B22" }}>Pet Match</span>
               </h2>
 
               <p style={{ fontSize: 14.5, color: "#736B5E", lineHeight: 1.65, margin: 0 }}>
-                Answer 6 lifestyle criteria. Our aviary specialists pair your space, routine, budget, and handling ease with healthy captive-bred companion birds.
+                Answer 6 quick questions about your home, budget, and daily routine — we&apos;ll recommend the happiest pet bird for your family.
               </p>
             </div>
 
@@ -523,32 +523,32 @@ export default function BirdQuiz({ parrots = [] }) {
               }}
             >
               <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#1B3B22", marginBottom: 14 }}>
-                Active Match Parameters:
+                Your Quiz Selections:
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 13 }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
                   <span style={{ color: "#736B5E" }}>Budget:</span>
                   <span style={{ fontWeight: 700, color: answers.budget ? "#152B17" : "#736B5E" }}>
-                    {answers.budget ? (answers.budget >= 999999 ? "No limit" : `Under ₹${answers.budget.toLocaleString()}`) : "Pending"}
+                    {answers.budget ? (answers.budget >= 999999 ? "Any budget" : `Under ₹${answers.budget.toLocaleString()}`) : "Not set"}
                   </span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "#736B5E" }}>Vocal Volume:</span>
+                  <span style={{ color: "#736B5E" }}>Noise Preference:</span>
                   <span style={{ fontWeight: 700, color: answers.noise ? "#152B17" : "#736B5E" }}>
-                    {answers.noise || "Pending"}
+                    {answers.noise || "Not set"}
                   </span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
                   <span style={{ color: "#736B5E" }}>Experience:</span>
                   <span style={{ fontWeight: 700, color: answers.experience ? "#152B17" : "#736B5E" }}>
-                    {answers.experience || "Pending"}
+                    {answers.experience || "Not set"}
                   </span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "#736B5E" }}>Living Space:</span>
+                  <span style={{ color: "#736B5E" }}>Home Type:</span>
                   <span style={{ fontWeight: 700, color: answers.space ? "#152B17" : "#736B5E" }}>
-                    {answers.space || "Pending"}
+                    {answers.space || "Not set"}
                   </span>
                 </div>
               </div>
@@ -560,10 +560,10 @@ export default function BirdQuiz({ parrots = [] }) {
             {loading ? (
               <div style={{ textAlign: "center", padding: "48px 16px", animation: "edFadeUp 0.3s ease both" }}>
                 <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontStyle: "italic", color: "#1B3B22", marginBottom: 8 }}>
-                  Calculating Ideal Companion Pair...
+                  Finding Your Best Pet Match...
                 </div>
                 <p style={{ fontSize: 13.5, color: "#736B5E", maxWidth: 360, margin: "0 auto" }}>
-                  Evaluating temperament profiles and nursery records across {parrots.length || "our"} companion breeds.
+                  Checking personality traits and care compatibility across {parrots.length || "our"} pet breeds.
                 </p>
               </div>
             ) : (

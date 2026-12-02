@@ -101,17 +101,17 @@ export default function BreedCard({ parrot }) {
             to={`/breed/${parrot.id}`}
             className="t-btn-press text-center py-2.5 px-3 rounded-xl border border-[#E2DDD3] text-[#152B17] font-bold text-xs bg-white hover:bg-[#FAF8F5] hover:border-[#1B3B22] hover:text-[#1B3B22] transition-all shadow-sm"
           >
-            Care Profile →
+            Pet Details →
           </Link>
 
           <a
             href={whatsappLink}
             target="_blank"
             rel="noreferrer"
-            className="t-btn-press flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#1B3B22] hover:bg-[#152B17] text-white font-bold text-xs shadow-sm hover:shadow-md transition-all"
+            className="t-btn-press flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#D9381E] hover:bg-[#B82810] text-white font-bold text-xs shadow-sm hover:shadow-md transition-all"
           >
             <MessageCircle size={13} strokeWidth={2.2} />
-            <span>Inquire</span>
+            <span>Book Now</span>
           </a>
         </div>
       </div>

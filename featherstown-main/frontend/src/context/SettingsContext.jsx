@@ -11,32 +11,32 @@ const DEFAULT_SETTINGS = {
   facebookUrl: "",
   youtubeUrl: "",
   // Announcement
-  announcementText: "Certified healthy hand-tamed companion birds & organic supplies across India. WhatsApp support 7 days a week.",
+  announcementText: "Free Pan-India Shipping on Orders Over ₹999 • Vet-Checked Pets & Fast Dispatch",
   announcementActive: true,
   // Shipping
   freeShippingThreshold: 999,
   standardShippingFee: 99,
   // Hero Section
-  heroTitle: "Everything Your Bird Needs",
-  heroSubtitle: "Premium organic nutrition, spacious habitats, and certified hand-tamed companion birds for happier, healthier flocks.",
-  heroBadgeText: "LOVE. CARE. FLOCK.",
-  heroFloatingBadge: "Birds Make Life Brighter",
+  heroTitle: "Everything Your Pet Bird Needs, Delivered.",
+  heroSubtitle: "Shop hand-tamed pet birds, wholesome seed blends, spacious cages, and fun toys — all vet-checked and shipped safely to your door.",
+  heroBadgeText: "TRUSTED PET SHOP",
+  heroFloatingBadge: "Happy Pets, Happy Homes",
   heroImage: "",
   heroFeatures: [
-    "Better Nutrition",
-    "Happier Birds",
-    "Certified Aviary",
+    "Free Delivery ₹999+",
+    "Vet-Checked Pets",
+    "Easy 7-Day Returns",
   ],
-  heroTrust1: "Better Nutrition",
-  heroTrust2: "Happier Birds",
-  heroTrust3: "Certified Aviary",
-  heroCtaText: "Shop Now",
+  heroTrust1: "Free Delivery ₹999+",
+  heroTrust2: "Vet-Checked Pets",
+  heroTrust3: "Easy 7-Day Returns",
+  heroCtaText: "Shop Pet Supplies",
   heroCtaLink: "/accessories",
-  heroSecondaryCtaText: "Browse Birds",
+  heroSecondaryCtaText: "Shop Live Pet Birds",
   heroSecondaryCtaLink: "/birds",
-  // Featured Birds (Seasonal Collection)
-  featuredBreedsTitle: "Featured Companion Birds",
-  featuredBreedsSubtitle: "Ethically hand-tamed, DNA tested, and ready for loving homes.",
+  // Featured Birds
+  featuredBreedsTitle: "Popular Pet Birds",
+  featuredBreedsSubtitle: "Hand-tamed, vet-checked pet birds ready for loving homes.",
   featuredBreeds: [
     {
       id: "sun-conure",

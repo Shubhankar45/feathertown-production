@@ -1,20 +1,6 @@
-/* ═══════════════════════════════════════════════════════════════
-   Feathers Town — Dual Promotional Split Banners
-   /components/sections/PromoBanners.jsx
-
-   Directly modeled on the reference design:
-   - Banner 1 (Left): Warm Peach/Oat (#FCEFEA), "Play More, Sing More",
-     Tomato Red pill button "Shop Toys →", toy/play imagery.
-   - Banner 2 (Right): Soft Mint/Sage (#EAF2EC), "Healthy Birds, Happier Tomorrows",
-     Forest Green pill button "Shop Wellness →", nutrition/wellness imagery.
-   - 100% responsive, equal height, rounded 24px cards.
-   - 100% customizable from Admin Panel.
-═══════════════════════════════════════════════════════════════ */
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useSettings } from "../../context/SettingsContext";
-import pineCrop from "../../assets/birds/crop-pineapple-conure.jpg";
-import cockatielCrop from "../../assets/birds/crop-cockatiel.jpg";
 
 export default function PromoBanners() {
   const { settings } = useSettings();
@@ -22,21 +8,35 @@ export default function PromoBanners() {
   const banner1 = settings?.promoBanners?.[0] || {};
   const banner2 = settings?.promoBanners?.[1] || {};
 
-  const b1Title = banner1.title || "Play More, Sing More";
+  const b1Title =
+    !banner1.title || /save more/i.test(banner1.title)
+      ? "Play More, Chirp More"
+      : banner1.title;
   const b1Subtitle =
-    banner1.subtitle ||
-    "Explore our interactive puzzle & foraging toy collection for endless fun!";
-  const b1Btn = banner1.buttonText || "Shop Toys";
-  const b1Link = banner1.link || "/accessories?category=toys";
-  const b1Img = banner1.image || pineCrop;
+    !banner1.subtitle || /up to 20% off starter cages/i.test(banner1.subtitle)
+      ? "Save up to 25% on natural wood chew toys, swings & foraging puzzles."
+      : banner1.subtitle;
+  const b1Btn = (banner1.buttonText || "Shop Toys").replace(/\s*→\s*$/, "");
+  const b1Link = banner1.link === "/accessories?category=Bundles" ? "/accessories?category=Toys" : banner1.link || "/accessories?category=Toys";
+  const b1Img =
+    banner1.image && !banner1.image.includes("crop-")
+      ? banner1.image
+      : "/assets/products/foraging-toy.jpg";
 
-  const b2Title = banner2.title || "Healthy Birds, Happier Tomorrows";
+  const b2Title =
+    !banner2.title || /treats they'll love/i.test(banner2.title)
+      ? "Healthy Food, Happy Pets"
+      : banner2.title;
   const b2Subtitle =
-    banner2.subtitle ||
-    "Save up to 30% on select organic diet blends and avian wellness products.";
-  const b2Btn = banner2.buttonText || "Shop Wellness";
-  const b2Link = banner2.link || "/accessories?category=wellness";
-  const b2Img = banner2.image || cockatielCrop;
+    !banner2.subtitle || /handmade organic foraging/i.test(banner2.subtitle)
+      ? "Shop vet-recommended fruity seed blends, calcium blocks & wellness essentials."
+      : banner2.subtitle;
+  const b2Btn = (banner2.buttonText || "Shop Food & Care").replace(/\s*→\s*$/, "");
+  const b2Link = banner2.link || "/accessories?category=Food";
+  const b2Img =
+    banner2.image && !banner2.image.includes("crop-")
+      ? banner2.image
+      : "/assets/products/seed-blend.jpg";
 
   return (
     <section
@@ -58,28 +58,42 @@ export default function PromoBanners() {
           width: "100%",
         }}
       >
-        {/* Banner 1: Play & Foraging (Warm Peach/Oat) */}
+        {/* Banner 1: Play & Toys (Warm Peach) */}
         {banner1.active !== false && (
           <div
             className="t-hover-lift"
             style={{
-              background: banner1.bgGradient || "#FCEFEA",
+              background: "#FCEFEA",
               borderRadius: 24,
-              padding: "clamp(28px, 4.5vw, 40px) clamp(20px, 3.5vw, 36px)",
+              padding: "clamp(26px, 4vw, 38px) clamp(20px, 3.5vw, 34px)",
               border: "1px solid #F5D0C5",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
+              gap: 18,
               position: "relative",
               overflow: "hidden",
-              minHeight: 240,
+              minHeight: 230,
             }}
           >
-            <div style={{ maxWidth: "60%", zIndex: 2 }}>
+            <div style={{ flex: 1, zIndex: 2 }}>
+              <span
+                style={{
+                  display: "inline-block",
+                  fontSize: 10.5,
+                  fontWeight: 800,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.08em",
+                  color: "#D9381E",
+                  marginBottom: 8,
+                }}
+              >
+                {banner1.tag || "TOYS & ENRICHMENT"}
+              </span>
               <h3
                 style={{
                   fontFamily: "Outfit, system-ui, sans-serif",
-                  fontSize: "clamp(24px, 2.6vw, 32px)",
+                  fontSize: "clamp(22px, 2.4vw, 30px)",
                   fontWeight: 900,
                   color: "#D9381E",
                   lineHeight: 1.15,
@@ -92,9 +106,10 @@ export default function PromoBanners() {
               <p
                 style={{
                   fontSize: 13.5,
-                  lineHeight: 1.5,
-                  color: "#736B5E",
+                  lineHeight: 1.55,
+                  color: "#5A5348",
                   margin: "0 0 22px 0",
+                  maxWidth: 320,
                 }}
               >
                 {b1Subtitle}
@@ -111,9 +126,9 @@ export default function PromoBanners() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 6,
-                  padding: "10px 22px",
+                  padding: "11px 22px",
                   borderRadius: 999,
-                  boxShadow: "0 4px 12px rgba(217, 56, 30, 0.25)",
+                  boxShadow: "0 4px 12px rgba(217, 56, 30, 0.24)",
                 }}
               >
                 <span>{b1Btn}</span>
@@ -121,59 +136,67 @@ export default function PromoBanners() {
               </Link>
             </div>
 
-            {/* Right Image Cutout */}
             <div
               style={{
-                position: "absolute",
-                right: 12,
-                bottom: 0,
-                width: "clamp(130px, 16vw, 190px)",
-                height: "clamp(140px, 18vw, 210px)",
-                display: "flex",
-                alignItems: "flex-end",
-                justifyContent: "center",
+                width: "clamp(110px, 14vw, 175px)",
+                aspectRatio: "1 / 1",
+                borderRadius: 18,
+                overflow: "hidden",
+                background: "#FFFFFF",
+                border: "1px solid #F5D0C5",
+                flexShrink: 0,
               }}
             >
               <img
                 src={b1Img}
                 alt={b1Title}
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = pineCrop;
-                }}
                 style={{
-                  maxHeight: "100%",
-                  maxWidth: "100%",
-                  objectFit: "contain",
-                  filter: "drop-shadow(0 10px 16px rgba(0,0,0,0.12))",
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  display: "block",
                 }}
               />
             </div>
           </div>
         )}
 
-        {/* Banner 2: Wellness & Nutrition (Soft Mint/Sage) */}
+        {/* Banner 2: Daily Food & Nutrition (Soft Mint) */}
         {banner2.active !== false && (
           <div
             className="t-hover-lift"
             style={{
-              background: banner2.bgGradient || "#EAF2EC",
+              background: "#EAF2EC",
               borderRadius: 24,
-              padding: "clamp(28px, 4.5vw, 40px) clamp(20px, 3.5vw, 36px)",
+              padding: "clamp(26px, 4vw, 38px) clamp(20px, 3.5vw, 34px)",
               border: "1px solid #CCE0D0",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
+              gap: 18,
               position: "relative",
               overflow: "hidden",
-              minHeight: 240,
+              minHeight: 230,
             }}
           >
-            <div style={{ maxWidth: "60%", zIndex: 2 }}>
+            <div style={{ flex: 1, zIndex: 2 }}>
+              <span
+                style={{
+                  display: "inline-block",
+                  fontSize: 10.5,
+                  fontWeight: 800,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.08em",
+                  color: "#1B3B22",
+                  marginBottom: 8,
+                }}
+              >
+                {banner2.tag || "FOOD & WELLNESS"}
+              </span>
               <h3
                 style={{
                   fontFamily: "Outfit, system-ui, sans-serif",
-                  fontSize: "clamp(24px, 2.6vw, 32px)",
+                  fontSize: "clamp(22px, 2.4vw, 30px)",
                   fontWeight: 900,
                   color: "#1B3B22",
                   lineHeight: 1.15,
@@ -186,9 +209,10 @@ export default function PromoBanners() {
               <p
                 style={{
                   fontSize: 13.5,
-                  lineHeight: 1.5,
-                  color: "#736B5E",
+                  lineHeight: 1.55,
+                  color: "#5A5348",
                   margin: "0 0 22px 0",
+                  maxWidth: 320,
                 }}
               >
                 {b2Subtitle}
@@ -205,7 +229,7 @@ export default function PromoBanners() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 6,
-                  padding: "10px 22px",
+                  padding: "11px 22px",
                   borderRadius: 999,
                   boxShadow: "0 4px 12px rgba(27, 59, 34, 0.2)",
                 }}
@@ -215,31 +239,25 @@ export default function PromoBanners() {
               </Link>
             </div>
 
-            {/* Right Image Cutout */}
             <div
               style={{
-                position: "absolute",
-                right: 12,
-                bottom: 0,
-                width: "clamp(130px, 16vw, 190px)",
-                height: "clamp(140px, 18vw, 210px)",
-                display: "flex",
-                alignItems: "flex-end",
-                justifyContent: "center",
+                width: "clamp(110px, 14vw, 175px)",
+                aspectRatio: "1 / 1",
+                borderRadius: 18,
+                overflow: "hidden",
+                background: "#FFFFFF",
+                border: "1px solid #CCE0D0",
+                flexShrink: 0,
               }}
             >
               <img
                 src={b2Img}
                 alt={b2Title}
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = cockatielCrop;
-                }}
                 style={{
-                  maxHeight: "100%",
-                  maxWidth: "100%",
-                  objectFit: "contain",
-                  filter: "drop-shadow(0 10px 16px rgba(0,0,0,0.12))",
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  display: "block",
                 }}
               />
             </div>

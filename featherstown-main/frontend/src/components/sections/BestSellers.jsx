@@ -1,73 +1,73 @@
-/* ═══════════════════════════════════════════════════════════════
-   Feathers Town — Best Selling Products
-   /components/sections/BestSellers.jsx
-
-   Directly modeled on the reference e-commerce product grid:
-   - Header: "Best Selling Products" + "View All →"
-   - 4-column card grid
-   - 1:1 square photo on clean surface
-   - Product title
-   - Star rating & review count: ★★★★★ (238)
-   - Price row with circular Forest Green (#1B3B22) Add-to-Cart button
-   - 1-click cart addition with toast and navbar badge bounce
-═══════════════════════════════════════════════════════════════ */
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Star, ShoppingCart, ArrowRight } from "lucide-react";
+import { Star, ShoppingCart, ArrowRight, Plus, Minus, CheckCircle2 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { toast } from "../ui/Toast";
 import { trackAddToCart } from "../../utils/analytics";
+import { resolveProductImage } from "../../utils/productImages";
 
 const FALLBACK_PRODUCTS = [
   {
     id: "prod-1",
     _id: "prod-1",
-    name: "Versele-Laga Prestige Premium Conure & Parrot Blend",
-    category: "food",
-    price: 1299,
-    originalPrice: 1599,
-    rating: 4.9,
-    reviewsCount: 238,
-    image: "https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=500&auto=format&fit=crop&q=80",
+    slug: "foraging-coconut-shell-toy",
+    name: "Foraging Bell & Coconut Shell Chew Toy",
+    category: "Toys",
+    price: 449,
+    mrp: 599,
+    stock: 22,
+    badge: "Bestseller",
+    rating: 4.8,
+    reviewsCount: 1312,
+    image: "/assets/products/foraging-toy.jpg",
   },
   {
     id: "prod-2",
     _id: "prod-2",
-    name: "Kaytee Forti-Diet Pro Health Avian Daily Nutrition",
-    category: "food",
-    price: 949,
-    originalPrice: 1199,
-    rating: 4.8,
-    reviewsCount: 176,
-    image: "https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=500&auto=format&fit=crop&q=80",
+    slug: "all-natural-conure-blend-1kg",
+    name: "All-Natural Fruity Bird Seed Blend (1 kg)",
+    category: "Food",
+    price: 649,
+    mrp: 899,
+    stock: 35,
+    badge: "Popular",
+    rating: 4.9,
+    reviewsCount: 892,
+    image: "/assets/products/seed-blend.jpg",
   },
   {
     id: "prod-3",
     _id: "prod-3",
-    name: "Super Bird Creations Natural Wooden Foraging Puzzle",
-    category: "toys",
-    price: 699,
-    originalPrice: 899,
+    slug: "deluxe-flight-cage-playtop",
+    name: "Deluxe Flight Cage with Rooftop Playtop",
+    category: "Cages",
+    price: 3499,
+    mrp: 4999,
+    stock: 12,
+    badge: "Bestseller",
     rating: 5.0,
-    reviewsCount: 320,
-    image: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=500&auto=format&fit=crop&q=80",
+    reviewsCount: 1245,
+    image: "/assets/products/flight-cage.jpg",
   },
   {
     id: "prod-4",
     _id: "prod-4",
-    name: "Yaheetech Open-Top Wrought Iron Rolling Aviary",
-    category: "cages",
-    price: 6499,
-    originalPrice: 7999,
-    rating: 4.9,
-    reviewsCount: 189,
-    image: "https://images.unsplash.com/photo-1598133894008-61f7fdb8cc3a?w=500&auto=format&fit=crop&q=80",
+    slug: "natural-java-wood-perch-30cm",
+    name: "Natural Java Wood Multi-Branch Perch (30 cm)",
+    category: "Perches",
+    price: 799,
+    mrp: 1199,
+    stock: 18,
+    badge: "Top Rated",
+    rating: 5.0,
+    reviewsCount: 734,
+    image: "/assets/products/java-perch.jpg",
   },
 ];
 
 export default function BestSellers() {
-  const { addItem } = useCart();
-  const [items, setItems] = useState(FALLBACK_PRODUCTS);
+  const { items: cartItems, addItem, updateQuantity } = useCart();
+  const [products, setProducts] = useState(FALLBACK_PRODUCTS);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -78,12 +78,13 @@ export default function BestSellers() {
           const enriched = data.map((item, idx) => ({
             ...item,
             id: item._id || item.id,
-            price: Number(item.price) || 999,
+            price: Number(item.price) || 499,
+            mrp: Number(item.mrp || item.originalPrice) || null,
             rating: item.rating || 4.9,
-            reviewsCount: item.reviewsCount || (180 + idx * 45),
-            image: item.images?.[0] || item.image || FALLBACK_PRODUCTS[idx % 4].image,
+            reviewsCount: item.reviewsCount || 180 + idx * 45,
+            image: resolveProductImage(item),
           }));
-          setItems(enriched.slice(0, 4));
+          setProducts(enriched.slice(0, 8));
         }
       })
       .catch((err) => console.error("Failed to load best sellers:", err))
@@ -93,7 +94,7 @@ export default function BestSellers() {
   const handleAddToCart = (product, e) => {
     e.preventDefault();
     e.stopPropagation();
-    addItem(product, 1);
+    addItem({ ...product, image: resolveProductImage(product) }, 1);
     trackAddToCart(product, 1);
     toast.success(`${product.name} added to cart!`);
   };
@@ -101,7 +102,7 @@ export default function BestSellers() {
   return (
     <section
       style={{
-        padding: "clamp(48px, 6vw, 84px) clamp(16px, 4.5vw, 64px)",
+        padding: "clamp(48px, 6vw, 80px) clamp(16px, 4.5vw, 64px)",
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
@@ -114,212 +115,336 @@ export default function BestSellers() {
         style={{
           display: "flex",
           justifyContent: "space-between",
-          alignItems: "center",
+          alignItems: "flex-end",
+          flexWrap: "wrap",
+          gap: 12,
           marginBottom: "clamp(24px, 3.5vw, 36px)",
         }}
       >
-        <h2
-          style={{
-            fontSize: "clamp(24px, 3vw, 32px)",
-            fontWeight: 800,
-            color: "#152B17",
-            letterSpacing: "-0.02em",
-            margin: 0,
-          }}
-        >
-          Best Selling Products
-        </h2>
+        <div>
+          <h2
+            style={{
+              fontSize: "clamp(24px, 3vw, 34px)",
+              fontWeight: 900,
+              color: "#152B17",
+              letterSpacing: "-0.02em",
+              margin: "0 0 4px 0",
+            }}
+          >
+            Best Selling Pet Supplies
+          </h2>
+          <p style={{ fontSize: 14, color: "#736B5E", margin: 0 }}>
+            Top-rated food, cages, perches &amp; toys loved by pet parents across India.
+          </p>
+        </div>
 
         <Link
           to="/accessories"
           className="t-btn-press"
           style={{
             fontSize: 13.5,
-            fontWeight: 700,
+            fontWeight: 800,
             color: "#1B3B22",
             textDecoration: "none",
             display: "inline-flex",
             alignItems: "center",
             gap: 6,
-            transition: "color 0.15s ease",
+            background: "#FAF8F5",
+            border: "1px solid #E2DDD3",
+            padding: "9px 18px",
+            borderRadius: 999,
           }}
         >
-          <span>View All</span>
+          <span>Shop All Products</span>
           <ArrowRight size={15} strokeWidth={2.4} />
         </Link>
       </div>
 
-      {/* 4-Column Product Grid */}
+      {/* Responsive E-Com Grid */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(clamp(200px, 22vw, 270px), 1fr))",
-          gap: "clamp(16px, 2.2vw, 24px)",
+          gridTemplateColumns: "repeat(auto-fill, minmax(clamp(200px, 22vw, 275px), 1fr))",
+          gap: "clamp(14px, 2.2vw, 24px)",
         }}
       >
-        {items.map((prod) => (
-          <Link
-            key={prod.id || prod._id}
-            to={`/accessories/${prod.id || prod._id}`}
-            className="group"
-            style={{
-              textDecoration: "none",
-              background: "#FAF8F5",
-              borderRadius: 20,
-              border: "1px solid #E2DDD3",
-              padding: "16px",
-              display: "flex",
-              flexDirection: "column",
-              position: "relative",
-              transition: "transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "#1B3B22";
-              e.currentTarget.style.boxShadow = "0 8px 24px rgba(27, 59, 34, 0.08)";
-              e.currentTarget.style.transform = "translateY(-4px)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "#E2DDD3";
-              e.currentTarget.style.boxShadow = "none";
-              e.currentTarget.style.transform = "translateY(0)";
-            }}
-          >
-            {/* 1:1 Product Image Container */}
+        {products.map((prod) => {
+          const prodId = prod.id || prod._id;
+          const inCart = cartItems.find((c) => c.id === prodId);
+          const mrpVal = prod.mrp || prod.originalPrice;
+          const discountPct =
+            mrpVal && mrpVal > prod.price ? Math.round(((mrpVal - prod.price) / mrpVal) * 100) : 0;
+          const imgSrc = prod.image || resolveProductImage(prod);
+          const outOfStock = prod.stock !== undefined && prod.stock <= 0;
+
+          return (
             <div
+              key={prodId}
+              className="group"
               style={{
-                width: "100%",
-                aspectRatio: "1 / 1",
-                background: "#FFFFFF",
-                borderRadius: 14,
-                overflow: "hidden",
-                marginBottom: 14,
+                background: "#FAF8F5",
+                borderRadius: 20,
+                border: "1px solid #E2DDD3",
+                padding: 14,
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                border: "1px solid #EFECE4",
+                flexDirection: "column",
+                position: "relative",
+                transition: "transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = "#1B3B22";
+                e.currentTarget.style.boxShadow = "0 10px 26px rgba(27, 59, 34, 0.08)";
+                e.currentTarget.style.transform = "translateY(-3px)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = "#E2DDD3";
+                e.currentTarget.style.boxShadow = "none";
+                e.currentTarget.style.transform = "translateY(0)";
               }}
             >
-              <img
-                src={prod.image}
-                alt={prod.name}
-                loading="lazy"
+              {/* 1:1 Product Image Link */}
+              <Link
+                to={`/accessories/${prod.slug || prodId}`}
                 style={{
+                  position: "relative",
                   width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  transition: "transform 0.35s ease",
-                }}
-                className="group-hover:scale-105"
-              />
-            </div>
-
-            {/* Title */}
-            <h3
-              style={{
-                fontSize: 14,
-                fontWeight: 700,
-                color: "#152B17",
-                lineHeight: 1.35,
-                marginBottom: 8,
-                height: 38,
-                display: "-webkit-box",
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: "vertical",
-                overflow: "hidden",
-              }}
-            >
-              {prod.name}
-            </h3>
-
-            {/* Rating Stars & Count */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 5,
-                marginBottom: 12,
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 2, color: "#1B3B22" }}>
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={13} fill="#1B3B22" strokeWidth={0} />
-                ))}
-              </div>
-              <span style={{ fontSize: 12, fontWeight: 700, color: "#152B17" }}>
-                {prod.rating}
-              </span>
-              <span style={{ fontSize: 11, color: "#736B5E" }}>
-                ({prod.reviewsCount})
-              </span>
-            </div>
-
-            {/* Price & Add to Cart Circular Button Row */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                marginTop: "auto",
-                paddingTop: 8,
-              }}
-            >
-              <div>
-                <span
-                  style={{
-                    fontSize: 18,
-                    fontWeight: 900,
-                    color: "#1B3B22",
-                    letterSpacing: "-0.015em",
-                  }}
-                >
-                  ₹{Number(prod.price).toLocaleString()}
-                </span>
-                {prod.originalPrice && (
-                  <span
-                    style={{
-                      fontSize: 12,
-                      color: "#736B5E",
-                      textDecoration: "line-through",
-                      marginLeft: 6,
-                    }}
-                  >
-                    ₹{Number(prod.originalPrice).toLocaleString()}
-                  </span>
-                )}
-              </div>
-
-              {/* Circular Forest Green Add to Cart Button */}
-              <button
-                type="button"
-                onClick={(e) => handleAddToCart(prod, e)}
-                className="t-btn-press"
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: "50%",
-                  background: "#1B3B22",
-                  color: "#FFFFFF",
-                  border: "none",
+                  aspectRatio: "1 / 1",
+                  background: "#FFFFFF",
+                  borderRadius: 14,
+                  overflow: "hidden",
+                  marginBottom: 12,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  cursor: "pointer",
-                  boxShadow: "0 2px 8px rgba(27, 59, 34, 0.2)",
-                  transition: "background 0.15s ease, transform 0.15s ease",
+                  border: "1px solid #EFECE4",
+                  textDecoration: "none",
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "#D9381E";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "#1B3B22";
-                }}
-                aria-label={`Add ${prod.name} to cart`}
               >
-                <ShoppingCart size={16} strokeWidth={2.4} />
-              </button>
+                {prod.badge && (
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: 10,
+                      left: 10,
+                      zIndex: 2,
+                      background: "#1B3B22",
+                      color: "#FFFFFF",
+                      fontSize: 10,
+                      fontWeight: 800,
+                      padding: "3px 9px",
+                      borderRadius: 999,
+                      letterSpacing: "0.02em",
+                    }}
+                  >
+                    {prod.badge}
+                  </span>
+                )}
+
+                {discountPct > 0 && (
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: 10,
+                      right: 10,
+                      zIndex: 2,
+                      background: "#D9381E",
+                      color: "#FFFFFF",
+                      fontSize: 10,
+                      fontWeight: 800,
+                      padding: "3px 8px",
+                      borderRadius: 999,
+                    }}
+                  >
+                    {discountPct}% OFF
+                  </span>
+                )}
+
+                <img
+                  src={imgSrc}
+                  alt={prod.name}
+                  loading="lazy"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    transition: "transform 0.35s ease",
+                  }}
+                  className="group-hover:scale-105"
+                />
+              </Link>
+
+              {/* Category & Stock */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  marginBottom: 5,
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: 10.5,
+                    fontWeight: 800,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.06em",
+                    color: "#1B3B22",
+                  }}
+                >
+                  {prod.category || "Pet Care"}
+                </span>
+                <span
+                  style={{
+                    fontSize: 10.5,
+                    fontWeight: 700,
+                    color: outOfStock ? "#D9381E" : "#1B3B22",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 3,
+                  }}
+                >
+                  <CheckCircle2 size={11} strokeWidth={2.4} />
+                  {outOfStock ? "Out of Stock" : "In Stock"}
+                </span>
+              </div>
+
+              {/* Title */}
+              <Link
+                to={`/accessories/${prod.slug || prodId}`}
+                style={{
+                  textDecoration: "none",
+                  fontSize: 14.5,
+                  fontWeight: 700,
+                  color: "#152B17",
+                  lineHeight: 1.35,
+                  marginBottom: 8,
+                  minHeight: 40,
+                  display: "-webkit-box",
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                }}
+              >
+                {prod.name}
+              </Link>
+
+              {/* Rating */}
+              <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 12 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 2, color: "#1B3B22" }}>
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={12.5} fill="#1B3B22" strokeWidth={0} />
+                  ))}
+                </div>
+                <span style={{ fontSize: 12, fontWeight: 700, color: "#152B17" }}>{prod.rating}</span>
+                <span style={{ fontSize: 11, color: "#736B5E" }}>({prod.reviewsCount})</span>
+              </div>
+
+              {/* Price & Add to Cart Row */}
+              <div style={{ marginTop: "auto" }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 10 }}>
+                  <span style={{ fontSize: 18, fontWeight: 900, color: "#152B17", letterSpacing: "-0.015em" }}>
+                    ₹{Number(prod.price).toLocaleString("en-IN")}
+                  </span>
+                  {mrpVal && mrpVal > prod.price && (
+                    <span style={{ fontSize: 12, color: "#736B5E", textDecoration: "line-through" }}>
+                      ₹{Number(mrpVal).toLocaleString("en-IN")}
+                    </span>
+                  )}
+                </div>
+
+                {inCart ? (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      background: "#1B3B22",
+                      color: "#FFFFFF",
+                      borderRadius: 999,
+                      padding: "4px 6px",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        updateQuantity(prodId, inCart.quantity - 1);
+                      }}
+                      aria-label="Decrease quantity"
+                      style={{
+                        width: 30,
+                        height: 30,
+                        borderRadius: "50%",
+                        background: "rgba(255,255,255,0.16)",
+                        color: "#FFFFFF",
+                        border: "none",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <Minus size={14} strokeWidth={2.4} />
+                    </button>
+                    <span style={{ fontSize: 13, fontWeight: 800 }}>
+                      {inCart.quantity} in Cart
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        updateQuantity(prodId, inCart.quantity + 1);
+                      }}
+                      aria-label="Increase quantity"
+                      style={{
+                        width: 30,
+                        height: 30,
+                        borderRadius: "50%",
+                        background: "rgba(255,255,255,0.16)",
+                        color: "#FFFFFF",
+                        border: "none",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <Plus size={14} strokeWidth={2.4} />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={outOfStock || loading && products.length === 0}
+                    onClick={(e) => handleAddToCart(prod, e)}
+                    className="t-btn-press"
+                    style={{
+                      width: "100%",
+                      background: outOfStock ? "#E2DDD3" : "#D9381E",
+                      color: outOfStock ? "#736B5E" : "#FFFFFF",
+                      border: "none",
+                      padding: "10px 14px",
+                      borderRadius: 999,
+                      fontSize: 13,
+                      fontWeight: 800,
+                      cursor: outOfStock ? "not-allowed" : "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 7,
+                      boxShadow: outOfStock ? "none" : "0 3px 10px rgba(217, 56, 30, 0.24)",
+                    }}
+                  >
+                    <ShoppingCart size={15} strokeWidth={2.3} />
+                    <span>{outOfStock ? "Out of Stock" : "Add to Cart"}</span>
+                  </button>
+                )}
+              </div>
             </div>
-          </Link>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

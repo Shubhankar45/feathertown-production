@@ -1,35 +1,25 @@
-/* ═══════════════════════════════════════════════════════════════
-   Feathers Town — Value Proposition Trust Strip
-   /components/sections/TrustStrip.jsx
-
-   Directly modeled on the reference design:
-   - 4 horizontal trust badges on clean Oat Milk canvas
-   - Minimal Lucide line icons
-   - 100% responsive grid (4 columns on desktop, 2x2 on tablet/mobile)
-   - Zero old dark classes, completely clean styling
-═══════════════════════════════════════════════════════════════ */
 import { Truck, ShieldCheck, RotateCcw, Heart } from "lucide-react";
 
 const VALUE_PROPS = [
   {
     icon: Truck,
-    title: "Free Shipping",
-    subtitle: "On all orders over ₹999",
+    title: "Free Pan-India Delivery",
+    subtitle: "On all pet supply orders over ₹999",
   },
   {
     icon: ShieldCheck,
-    title: "Secure Payments",
-    subtitle: "100% safe & encrypted checkout",
+    title: "100% Secure Checkout",
+    subtitle: "UPI, Cards, NetBanking & Cash on Delivery",
   },
   {
     icon: RotateCcw,
-    title: "Health Guarantee",
-    subtitle: "48-hour veterinary backed check",
+    title: "Easy 7-Day Returns",
+    subtitle: "Plus 48-hour vet health guarantee on pets",
   },
   {
     icon: Heart,
-    title: "Trusted by Bird Parents",
-    subtitle: "10,000+ happy companion flocks",
+    title: "10,000+ Happy Pet Parents",
+    subtitle: "Trusted online pet shop across India",
   },
 ];
 
@@ -46,7 +36,7 @@ export default function TrustStrip() {
         borderBottom: "1px solid #E2DDD3",
         fontFamily: "Outfit, system-ui, sans-serif",
       }}
-      aria-label="Store Guarantees"
+      aria-label="Pet Shop Guarantees"
     >
       <div
         style={{
@@ -69,8 +59,8 @@ export default function TrustStrip() {
             >
               <div
                 style={{
-                  width: 44,
-                  height: 44,
+                  width: 46,
+                  height: 46,
                   borderRadius: "50%",
                   background: "#EAF2EC",
                   border: "1px solid #CCE0D0",

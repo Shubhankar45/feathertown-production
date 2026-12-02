@@ -25,12 +25,14 @@ export function CartProvider({ children }) {
   }, [items]);
 
   const addItem = useCallback((accessory, quantity = 1) => {
+    const itemId = accessory._id || accessory.id;
+    if (!itemId) return;
     setItems((prev) => {
-      const existing = prev.find((i) => i.id === accessory._id);
+      const existing = prev.find((i) => i.id === itemId);
       const maxQty = Math.max(1, accessory.stock ?? 99);
       if (existing) {
         return prev.map((i) =>
-          i.id === accessory._id
+          i.id === itemId
             ? { ...i, quantity: Math.min(i.quantity + quantity, maxQty) }
             : i
         );
@@ -38,12 +40,13 @@ export function CartProvider({ children }) {
       return [
         ...prev,
         {
-          id: accessory._id,
+          id: itemId,
           name: accessory.name,
-          price: accessory.price,
-          image: accessory.images?.[0] || "",
-          slug: accessory.slug,
-          stock: accessory.stock,
+          price: Number(accessory.price) || 0,
+          image: accessory.image || accessory.images?.[0] || "",
+          slug: accessory.slug || itemId,
+          category: accessory.category || "Pet Supplies",
+          stock: accessory.stock ?? 99,
           quantity: Math.min(quantity, maxQty),
         },
       ];
@@ -51,11 +54,12 @@ export function CartProvider({ children }) {
   }, []);
 
   const updateQuantity = useCallback((id, quantity) => {
-    setItems((prev) =>
-      prev
-        .map((i) => (i.id === id ? { ...i, quantity: Math.max(1, Math.min(quantity, i.stock ?? 99)) } : i))
-        .filter((i) => i.quantity > 0)
-    );
+    setItems((prev) => {
+      if (quantity <= 0) return prev.filter((i) => i.id !== id);
+      return prev.map((i) =>
+        i.id === id ? { ...i, quantity: Math.min(quantity, i.stock ?? 99) } : i
+      );
+    });
   }, []);
 
   const removeItem = useCallback((id) => {
@@ -67,7 +71,16 @@ export function CartProvider({ children }) {
   const value = useMemo(() => {
     const count = items.reduce((sum, i) => sum + i.quantity, 0);
     const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
-    return { items, addItem, updateQuantity, removeItem, clearCart, count, subtotal };
+    return {
+      items,
+      addItem,
+      updateQuantity,
+      removeItem,
+      clearCart,
+      count,
+      cartCount: count,
+      subtotal,
+    };
   }, [items, addItem, updateQuantity, removeItem, clearCart]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

@@ -8,6 +8,7 @@ import { toast } from "../components/ui/Toast";
 import { isValidEmail, isValidPhone, isValidPincode, checkBotSubmission } from "../utils/validation";
 import { sanitizeText } from "../utils/security";
 import { trackEvent } from "../utils/analytics";
+import { resolveProductImage } from "../utils/productImages";
 
 const EMPTY_FORM = {
   name: "",
@@ -407,7 +408,7 @@ export default function Checkout() {
               {items.map((it) => (
                 <div key={it.id} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 13.5 }}>
                   <img
-                    src={it.image || it.images?.[0] || "https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=120&auto=format&fit=crop&q=80"}
+                    src={resolveProductImage(it)}
                     alt={it.name}
                     style={{ width: 44, height: 44, borderRadius: 10, objectFit: "cover", border: "1px solid #E2DDD3" }}
                   />

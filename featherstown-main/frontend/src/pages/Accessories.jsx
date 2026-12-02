@@ -1,18 +1,19 @@
 import { useEffect, useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ShoppingBag, Search, Star } from "lucide-react";
+import { ShoppingBag, Search, Star, CheckCircle2, Plus, Minus } from "lucide-react";
 import PageBanner from "../components/PageBanner";
 import SEOHead from "../components/SEOHead";
 import { useCart } from "../context/CartContext";
 import { useSettings } from "../context/SettingsContext";
 import { toast } from "../components/ui/Toast";
 import { trackAddToCart } from "../utils/analytics";
-import SpotlightCard from "../components/react-bits/SpotlightCard";
+import { resolveProductImage } from "../utils/productImages";
 
 export default function Accessories() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get("category") || "All";
   const initialSearch = searchParams.get("search") || "";
+  const badgeFilter = searchParams.get("badge") || "";
 
   const [items, setItems] = useState([]);
   const [category, setCategory] = useState(initialCategory);
@@ -20,14 +21,20 @@ export default function Accessories() {
   const [sort, setSort] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const { addItem } = useCart();
+  const { items: cartItems, addItem, updateQuantity } = useCart();
   const { settings } = useSettings();
+
+  // Keep category & search synced when user clicks navbar links while on /accessories
+  useEffect(() => {
+    setCategory(searchParams.get("category") || "All");
+    setSearch(searchParams.get("search") || "");
+  }, [searchParams]);
 
   const categories = useMemo(() => {
     const configured = settings?.accessoryCategories || [];
     const fromItems = items.map((i) => i.category).filter(Boolean);
     const combined = Array.from(new Set([...configured, ...fromItems]));
-    return ["All", ...(combined.length > 0 ? combined : ["Cages", "Food", "Toys", "Perches", "Waterers", "Bedding"])];
+    return ["All", ...(combined.length > 0 ? combined : ["Cages", "Food", "Toys", "Perches", "Waterers", "Health"])];
   }, [settings?.accessoryCategories, items]);
 
   useEffect(() => {
@@ -40,11 +47,10 @@ export default function Accessories() {
             data.map((d) => ({
               ...d,
               id: d._id || d.id,
-              badge: d.badge || (d.isBestSeller ? "Bestseller" : (d.stock > 0 ? "In Stock" : "Out of Stock")),
-              badgeColor: d.badge ? "#D9381E" : (d.isBestSeller ? "#D9381E" : "#1B3B22"),
+              badge: d.badge || (d.isBestSeller ? "Bestseller" : d.stock > 0 ? "Popular" : "Sold Out"),
               rating: d.rating || 4.9,
               reviewsCount: d.reviewsCount || 120,
-              image: d.images?.[0] || "",
+              image: resolveProductImage(d),
             }))
           );
         }
@@ -60,50 +66,71 @@ export default function Accessories() {
         return item.category?.toLowerCase() === category.toLowerCase();
       })
       .filter((item) => {
+        if (!badgeFilter) return true;
+        if (badgeFilter.toLowerCase() === "sale") {
+          return (item.mrp && item.mrp > item.price) || /sale|bestseller|popular/i.test(item.badge || "");
+        }
+        return (item.badge || "").toLowerCase() === badgeFilter.toLowerCase();
+      })
+      .filter((item) => {
         if (!search.trim()) return true;
         const q = search.toLowerCase();
-        return item.name?.toLowerCase().includes(q) || item.category?.toLowerCase().includes(q);
+        return (
+          item.name?.toLowerCase().includes(q) ||
+          item.category?.toLowerCase().includes(q) ||
+          item.description?.toLowerCase().includes(q)
+        );
       })
       .sort((a, b) => {
         if (sort === "price_asc") return a.price - b.price;
         if (sort === "price_desc") return b.price - a.price;
         return 0;
       });
-  }, [items, category, search, sort]);
+  }, [items, category, badgeFilter, search, sort]);
+
+  const handleSelectCategory = (c) => {
+    setCategory(c);
+    const next = new URLSearchParams(searchParams);
+    if (c === "All") {
+      next.delete("category");
+    } else {
+      next.set("category", c);
+    }
+    setSearchParams(next);
+  };
 
   const handleAddToCart = (product) => {
-    addItem(product, 1);
+    addItem({ ...product, image: resolveProductImage(product) }, 1);
     trackAddToCart(product, 1);
     toast.success(`${product.name} added to cart!`);
   };
 
   return (
-    <div style={{ background: "#F7F5F0", color: "#152B17", fontFamily: "Outfit, system-ui, sans-serif", minHeight: "100vh" }}>
+    <div style={{ background: "#FAF8F5", color: "#152B17", fontFamily: "Outfit, system-ui, sans-serif", minHeight: "100vh" }}>
       <SEOHead
-        title="Bird Accessories, Cages & Healthy Diets | FeatherTown"
-        description="Shop certified bird accessories, spacious flight cages, natural perches, enrichment toys, and wholesome seed blends with fast delivery across India."
+        title="Shop Pet Food, Cages, Toys & Accessories | FeatherTown Pet Shop"
+        description="Shop quality pet bird food, spacious cages, natural wood perches, foraging toys, and care essentials with fast delivery across India."
       />
 
       <PageBanner
-        eyebrow="Shop Supplies"
-        title="Bird Care &amp;"
-        accent="Accessories"
-        desc="Premium cages, organic feed, foraging toys, and grooming essentials picked by avian experts."
+        eyebrow="Pet Supplies Shop"
+        title="Shop Pet Food,"
+        accent="Cages & Accessories"
+        desc="Everything your pet bird needs — nutritious seed blends, spacious cages, perches, toys & daily care."
       />
 
-      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
-        {/* Controls: Category Pills, Search, and Sort */}
+      <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "24px clamp(16px, 4.5vw, 64px) 80px" }}>
+        {/* Filter, Search & Sort Bar */}
         <div
-          className="rv"
           style={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
             flexWrap: "wrap",
             gap: 16,
-            marginBottom: 32,
+            marginBottom: 28,
             background: "#FFFFFF",
-            padding: "16px clamp(12px, 3vw, 20px)",
+            padding: "16px clamp(14px, 3vw, 22px)",
             borderRadius: 20,
             boxShadow: "0 2px 10px rgba(21, 43, 23, 0.04)",
             border: "1px solid #E2DDD3",
@@ -116,10 +143,10 @@ export default function Accessories() {
               return (
                 <button
                   key={c}
-                  onClick={() => setCategory(c)}
+                  onClick={() => handleSelectCategory(c)}
                   className="t-btn-press"
                   style={{
-                    padding: "8px 18px",
+                    padding: "8px 16px",
                     borderRadius: 999,
                     fontSize: 13,
                     fontWeight: active ? 800 : 600,
@@ -135,23 +162,26 @@ export default function Accessories() {
             })}
           </div>
 
-          {/* Search & Sort Controls */}
-          <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", width: "auto" }}>
+          {/* Search, Item Count & Sort */}
+          <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+            <span style={{ fontSize: 12.5, fontWeight: 700, color: "#736B5E", marginRight: 4 }}>
+              {filteredItems.length} {filteredItems.length === 1 ? "item" : "items"}
+            </span>
+
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search in accessories..."
+              placeholder="Search products..."
               style={{
-                padding: "8px 16px",
-                borderRadius: 10,
+                padding: "9px 14px",
+                borderRadius: 12,
                 border: "1.5px solid #E2DDD3",
                 fontSize: 13,
                 outline: "none",
                 background: "#FAF8F5",
                 color: "#152B17",
-                minWidth: "min(100%, 180px)",
-                transition: "border-color 0.2s, background 0.2s",
+                minWidth: "min(100%, 190px)",
               }}
               onFocus={(e) => {
                 e.target.style.borderColor = "#1B3B22";
@@ -167,17 +197,18 @@ export default function Accessories() {
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               style={{
-                padding: "8px 14px",
-                borderRadius: 10,
+                padding: "9px 14px",
+                borderRadius: 12,
                 border: "1.5px solid #E2DDD3",
                 fontSize: 13,
+                fontWeight: 600,
                 outline: "none",
                 background: "#FAF8F5",
                 color: "#152B17",
                 cursor: "pointer",
               }}
             >
-              <option value="">Featured</option>
+              <option value="">Sort: Featured</option>
               <option value="price_asc">Price: Low to High</option>
               <option value="price_desc">Price: High to Low</option>
             </select>
@@ -189,7 +220,7 @@ export default function Accessories() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(clamp(160px, 44vw, 240px), 1fr))",
+              gridTemplateColumns: "repeat(auto-fill, minmax(clamp(180px, 24vw, 270px), 1fr))",
               gap: "clamp(14px, 2.5vw, 22px)",
             }}
           >
@@ -198,19 +229,19 @@ export default function Accessories() {
                 key={i}
                 style={{
                   background: "#FFFFFF",
-                  borderRadius: 24,
+                  borderRadius: 20,
                   border: "1px solid #E2DDD3",
                   overflow: "hidden",
-                  height: 340,
+                  height: 360,
                   display: "flex",
                   flexDirection: "column",
                 }}
               >
-                <div className="ft-shimmer" style={{ height: 180, width: "100%", background: "#FAF8F5" }} />
+                <div className="ft-shimmer" style={{ height: 200, width: "100%", background: "#FAF8F5" }} />
                 <div style={{ padding: 16, flex: 1, display: "flex", flexDirection: "column", gap: 10 }}>
-                  <div className="ft-shimmer" style={{ height: 16, width: "80%", borderRadius: 6, background: "#FAF8F5" }} />
-                  <div className="ft-shimmer" style={{ height: 14, width: "40%", borderRadius: 6, background: "#FAF8F5" }} />
-                  <div className="ft-shimmer" style={{ height: 38, width: "100%", borderRadius: 12, marginTop: "auto", background: "#FAF8F5" }} />
+                  <div className="ft-shimmer" style={{ height: 16, width: "80%", borderRadius: 6 }} />
+                  <div className="ft-shimmer" style={{ height: 14, width: "45%", borderRadius: 6 }} />
+                  <div className="ft-shimmer" style={{ height: 38, width: "100%", borderRadius: 999, marginTop: "auto" }} />
                 </div>
               </div>
             ))}
@@ -223,121 +254,165 @@ export default function Accessories() {
               border: "1px solid #E2DDD3",
               padding: "60px 24px",
               textAlign: "center",
-              boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
             }}
           >
-            <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><Search size={44} color="#736B5E" strokeWidth={1.8} /></div>
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}>
+              <Search size={44} color="#736B5E" strokeWidth={1.8} />
+            </div>
             <h3 style={{ fontSize: 18, fontWeight: 800, color: "#152B17", marginBottom: 6 }}>
-              No accessories found
+              No matching products found
             </h3>
             <p style={{ fontSize: 14, color: "#736B5E", marginBottom: 20 }}>
-              Try searching for different keywords or clear your active category filter.
+              Try another search term or view all products in our pet shop.
             </p>
             <button
               onClick={() => {
-                setCategory("All");
                 setSearch("");
+                setSearchParams({});
               }}
               style={{
                 background: "#1B3B22",
                 color: "#FFFFFF",
                 border: "none",
-                padding: "9px 20px",
+                padding: "10px 22px",
                 borderRadius: 999,
                 fontSize: 13,
                 fontWeight: 800,
                 cursor: "pointer",
               }}
             >
-              Reset Filters
+              Show All Products
             </button>
           </div>
         ) : (
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(clamp(160px, 44vw, 240px), 1fr))",
-              gap: "clamp(14px, 2.5vw, 22px)",
+              gridTemplateColumns: "repeat(auto-fill, minmax(clamp(190px, 24vw, 275px), 1fr))",
+              gap: "clamp(14px, 2.2vw, 24px)",
             }}
           >
-            {filteredItems.map((prod) => (
-              <SpotlightCard
-                key={prod._id || prod.id}
-                spotlightColor="rgba(27, 59, 34, 0.08)"
-                borderColor="#E2DDD3"
-                className="t-hover-lift group flex flex-col h-full"
-                style={{
-                  borderRadius: 24,
-                  boxShadow: "0 4px 18px rgba(21, 43, 23, 0.04)",
-                  background: "#FFFFFF",
-                }}
-              >
-                {/* Badge Overlay */}
-                {prod.badge && (
-                  <span
-                    style={{
-                      position: "absolute",
-                      top: 12,
-                      left: 12,
-                      zIndex: 20,
-                      background: prod.badgeColor || "#D9381E",
-                      color: "#FFFFFF",
-                      fontSize: 10.5,
-                      fontWeight: 800,
-                      letterSpacing: 0.5,
-                      padding: "4px 10px",
-                      borderRadius: 999,
-                      boxShadow: "0 2px 8px rgba(0,0,0,0.14)",
-                    }}
-                  >
-                    {prod.badge}
-                  </span>
-                )}
+            {filteredItems.map((prod) => {
+              const prodId = prod._id || prod.id;
+              const inCart = cartItems.find((c) => c.id === prodId);
+              const mrpVal = prod.mrp || prod.originalPrice;
+              const discountPct =
+                mrpVal && mrpVal > prod.price ? Math.round(((mrpVal - prod.price) / mrpVal) * 100) : 0;
+              const outOfStock = prod.stock !== undefined && prod.stock <= 0;
+              const imgSrc = resolveProductImage(prod);
 
-                {/* Product Image */}
-                <Link
-                  to={prod.slug ? `/accessories/${prod.slug}` : `/accessories/${prod._id}`}
-                  className="t-img-zoom block relative"
+              return (
+                <div
+                  key={prodId}
+                  className="t-hover-lift group"
                   style={{
-                    aspectRatio: "1/1",
-                    background: "#FAF8F5",
-                    overflow: "hidden",
-                    borderBottom: "1px solid #E2DDD3",
+                    borderRadius: 20,
+                    background: "#FFFFFF",
+                    border: "1px solid #E2DDD3",
+                    padding: 14,
+                    display: "flex",
+                    flexDirection: "column",
+                    position: "relative",
+                    boxShadow: "0 2px 10px rgba(21, 43, 23, 0.03)",
                   }}
                 >
-                  <img
-                    src={prod.images?.[0] || prod.image}
-                    alt={prod.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-108"
-                  />
-                </Link>
-
-                {/* Details */}
-                <div style={{ padding: "clamp(14px, 2.5vw, 18px)", display: "flex", flexDirection: "column", flex: 1, zIndex: 10 }}>
-                  <span
+                  {/* Image */}
+                  <Link
+                    to={`/accessories/${prod.slug || prodId}`}
+                    className="t-img-zoom block relative"
                     style={{
-                      fontSize: 10.5,
-                      fontWeight: 800,
-                      textTransform: "uppercase",
-                      color: "#1B3B22",
-                      letterSpacing: 0.8,
-                      marginBottom: 4,
+                      aspectRatio: "1/1",
+                      background: "#FAF8F5",
+                      borderRadius: 14,
+                      overflow: "hidden",
+                      border: "1px solid #EFECE4",
+                      marginBottom: 12,
                     }}
                   >
-                    {prod.category}
-                  </span>
+                    {prod.badge && (
+                      <span
+                        style={{
+                          position: "absolute",
+                          top: 10,
+                          left: 10,
+                          zIndex: 10,
+                          background: "#1B3B22",
+                          color: "#FFFFFF",
+                          fontSize: 10,
+                          fontWeight: 800,
+                          padding: "3px 9px",
+                          borderRadius: 999,
+                        }}
+                      >
+                        {prod.badge}
+                      </span>
+                    )}
+                    {discountPct > 0 && (
+                      <span
+                        style={{
+                          position: "absolute",
+                          top: 10,
+                          right: 10,
+                          zIndex: 10,
+                          background: "#D9381E",
+                          color: "#FFFFFF",
+                          fontSize: 10,
+                          fontWeight: 800,
+                          padding: "3px 8px",
+                          borderRadius: 999,
+                        }}
+                      >
+                        {discountPct}% OFF
+                      </span>
+                    )}
+                    <img
+                      src={imgSrc}
+                      alt={prod.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  </Link>
 
+                  {/* Category & Stock */}
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
+                    <span
+                      style={{
+                        fontSize: 10.5,
+                        fontWeight: 800,
+                        textTransform: "uppercase",
+                        color: "#1B3B22",
+                        letterSpacing: 0.6,
+                      }}
+                    >
+                      {prod.category}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: 10.5,
+                        fontWeight: 700,
+                        color: outOfStock ? "#D9381E" : "#1B3B22",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 3,
+                      }}
+                    >
+                      <CheckCircle2 size={11} strokeWidth={2.4} />
+                      {outOfStock ? "Out of Stock" : "In Stock"}
+                    </span>
+                  </div>
+
+                  {/* Product Title */}
                   <Link
-                    to={prod.slug ? `/accessories/${prod.slug}` : `/accessories/${prod._id}`}
+                    to={`/accessories/${prod.slug || prodId}`}
                     style={{
-                      fontSize: "clamp(13.5px, 2vw, 15px)",
-                      fontWeight: 800,
+                      fontSize: 14.5,
+                      fontWeight: 700,
                       color: "#152B17",
                       textDecoration: "none",
                       lineHeight: 1.35,
                       marginBottom: 8,
+                      minHeight: 40,
                       display: "-webkit-box",
                       WebkitLineClamp: 2,
                       WebkitBoxOrient: "vertical",
@@ -347,51 +422,113 @@ export default function Accessories() {
                     {prod.name}
                   </Link>
 
-                  {/* Price & Rating */}
-                  <div style={{ marginTop: "auto", paddingTop: 8 }}>
-                    <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 4, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: "clamp(15px, 2.2vw, 17px)", fontWeight: 900, color: "#1B3B22" }}>
-                        ₹{prod.price?.toLocaleString("en-IN")}
+                  {/* Rating */}
+                  <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 11.5, marginBottom: 10 }}>
+                    <span style={{ display: "inline-flex", gap: 2, color: "#1B3B22" }}>
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} size={12} fill="#1B3B22" strokeWidth={0} />
+                      ))}
+                    </span>
+                    <span style={{ fontWeight: 700, color: "#152B17" }}>{prod.rating}</span>
+                    <span style={{ color: "#736B5E" }}>({prod.reviewsCount || 120})</span>
+                  </div>
+
+                  {/* Price & Add to Cart */}
+                  <div style={{ marginTop: "auto" }}>
+                    <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 10 }}>
+                      <span style={{ fontSize: 18, fontWeight: 900, color: "#152B17" }}>
+                        ₹{Number(prod.price).toLocaleString("en-IN")}
                       </span>
-                      {prod.mrp && prod.mrp > prod.price && (
-                        <span style={{ fontSize: 11.5, color: "#736B5E", textDecoration: "line-through" }}>
-                          ₹{prod.mrp?.toLocaleString("en-IN")}
+                      {mrpVal && mrpVal > prod.price && (
+                        <span style={{ fontSize: 12, color: "#736B5E", textDecoration: "line-through" }}>
+                          ₹{Number(mrpVal).toLocaleString("en-IN")}
                         </span>
                       )}
                     </div>
 
-                    <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 11, color: "#1B3B22", marginBottom: 12 }}>
-                      <span style={{ display: "inline-flex", gap: 2, color: "#1B3B22" }}>{[...Array(5)].map((_, i) => <Star key={i} size={12} fill="#1B3B22" strokeWidth={0} />)}</span>
-                      <span style={{ color: "#736B5E", fontWeight: 600 }}>({prod.reviewsCount || 120})</span>
-                    </div>
-
-                    <button
-                      onClick={() => handleAddToCart(prod)}
-                      className="t-btn-press"
-                      style={{
-                        width: "100%",
-                        background: "#D9381E",
-                        color: "#FFFFFF",
-                        border: "none",
-                        padding: "9px 12px",
-                        borderRadius: 999,
-                        fontSize: "clamp(12px, 1.8vw, 13px)",
-                        fontWeight: 800,
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        gap: 6,
-                        boxShadow: "0 3px 10px rgba(217, 56, 30, 0.25)",
-                      }}
-                    >
-                      <ShoppingBag size={14} strokeWidth={2.2} />
-                      <span>Add to Cart</span>
-                    </button>
+                    {inCart ? (
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          background: "#1B3B22",
+                          color: "#FFFFFF",
+                          borderRadius: 999,
+                          padding: "4px 6px",
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(prodId, inCart.quantity - 1)}
+                          aria-label="Decrease quantity"
+                          style={{
+                            width: 30,
+                            height: 30,
+                            borderRadius: "50%",
+                            background: "rgba(255,255,255,0.16)",
+                            color: "#FFFFFF",
+                            border: "none",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            cursor: "pointer",
+                          }}
+                        >
+                          <Minus size={14} strokeWidth={2.4} />
+                        </button>
+                        <span style={{ fontSize: 13, fontWeight: 800 }}>{inCart.quantity} in Cart</span>
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(prodId, inCart.quantity + 1)}
+                          aria-label="Increase quantity"
+                          style={{
+                            width: 30,
+                            height: 30,
+                            borderRadius: "50%",
+                            background: "rgba(255,255,255,0.16)",
+                            color: "#FFFFFF",
+                            border: "none",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            cursor: "pointer",
+                          }}
+                        >
+                          <Plus size={14} strokeWidth={2.4} />
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={outOfStock}
+                        onClick={() => handleAddToCart(prod)}
+                        className="t-btn-press"
+                        style={{
+                          width: "100%",
+                          background: outOfStock ? "#E2DDD3" : "#D9381E",
+                          color: outOfStock ? "#736B5E" : "#FFFFFF",
+                          border: "none",
+                          padding: "10px 12px",
+                          borderRadius: 999,
+                          fontSize: 13,
+                          fontWeight: 800,
+                          cursor: outOfStock ? "not-allowed" : "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: 6,
+                          boxShadow: outOfStock ? "none" : "0 3px 10px rgba(217, 56, 30, 0.25)",
+                        }}
+                      >
+                        <ShoppingBag size={14} strokeWidth={2.2} />
+                        <span>{outOfStock ? "Out of Stock" : "Add to Cart"}</span>
+                      </button>
+                    )}
                   </div>
                 </div>
-              </SpotlightCard>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

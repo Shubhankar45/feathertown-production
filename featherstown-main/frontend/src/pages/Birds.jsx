@@ -9,15 +9,15 @@ export default function BirdsPage() {
   return (
     <div style={{ background: "#F7F5F0", color: "#152B17", fontFamily: "Outfit, system-ui, sans-serif", minHeight: "100vh" }}>
       <SEOHead
-        title="Companion Birds &amp; Parrots for Sale in India | FeatherTown"
-        description="Browse certified healthy, hand-tamed companion parrots including Sun Conures, Cockatiels, African Grey, and Macaws with nationwide doorstep delivery."
+        title="Shop Live Pet Birds & Parrots | FeatherTown Pet Shop"
+        description="Shop healthy, hand-tamed pet birds including Sun Conures, Cockatiels, Green-Cheek Conures, and African Greys with vet checks and safe delivery."
       />
 
       <PageBanner
-        eyebrow="Our Aviary Collection"
-        title="Companion"
-        accent="Birds &amp; Parrots"
-        desc="Hand-fed, human-socialized, and vet-screened companion birds ready for loving families."
+        eyebrow="Live Pets"
+        title="Shop Pet"
+        accent="Birds & Parrots"
+        desc="Healthy, hand-tamed, and vet-checked pet birds ready to join loving homes across India."
       />
 
       <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>

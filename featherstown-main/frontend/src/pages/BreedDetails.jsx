@@ -688,7 +688,7 @@ export default function BreedDetails() {
               }}
             >
               <MessageCircle size={18} strokeWidth={2.2} />
-              Inquire via WhatsApp ({phoneDisplay})
+              Book / Inquire on WhatsApp ({phoneDisplay})
             </a>
 
             {/* Secondary Action: Download Care PDF */}
@@ -892,7 +892,7 @@ export default function BreedDetails() {
         <div style={{ marginTop: 48 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
             <div>
-              <h3 style={{ fontSize: 20, fontWeight: 800, color: "#152B17" }}>Other Companion Birds You Might Love</h3>
+              <h3 style={{ fontSize: 20, fontWeight: 800, color: "#152B17" }}>More Pet Birds You Might Love</h3>
               <p style={{ fontSize: 13, color: T.muted }}>Hand-tamed and available with nationwide delivery.</p>
             </div>
             <Link
@@ -904,7 +904,7 @@ export default function BreedDetails() {
                 textDecoration: "none",
               }}
             >
-              View Aviary →
+              View All Pets →
             </Link>
           </div>
 

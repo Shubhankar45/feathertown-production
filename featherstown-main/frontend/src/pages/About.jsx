@@ -1,36 +1,32 @@
 import { Link } from "react-router-dom";
-import { ShieldCheck, HeartHandshake, MessageCircle } from "lucide-react";
+import { ShieldCheck, HeartHandshake, MessageCircle, Stethoscope } from "lucide-react";
 import PageBanner from "../components/PageBanner";
 import SEOHead from "../components/SEOHead";
 import { useSettings } from "../context/SettingsContext";
 import heroImg from "../assets/hero.png";
-import sunImg from "../assets/Sun-conure.jfif";
-import cockatielImg from "../assets/cocketail.jpg";
 
 export default function About() {
   const { settings } = useSettings();
 
-  const tagline = settings?.aboutTagline || "Small Pets, Big Love";
-  const title = settings?.aboutTitle || "Redefining Companion Bird Care Across India";
+  const tagline = settings?.aboutTagline || "Happy Pets, Happy Homes";
+  const title = "India's Trusted Online Pet Shop for Birds & Supplies";
   const story =
-    settings?.aboutStory ||
-    "FeatherTown was founded in Sundargarh, Odisha, out of a profound passion for intelligent, emotionally rich companion birds. Too often, birds are misunderstood, fed inappropriate seed diets, or housed in undersized cages.";
+    "FeatherTown started with a simple goal: to build an honest, caring pet shop where families can find healthy, hand-tamed pet birds alongside vet-recommended food, cages, perches, and enrichment toys.";
   const mission =
-    settings?.aboutMission ||
-    "We set out to create a sanctuary where every conure, cockatiel, and macaw receives proper hand-feeding, human bonding, natural flight exercise, and certified avian veterinary checks before joining a family.";
+    "Every pet at FeatherTown is vet-checked, gently socialized, and paired with clear care guides and lifetime WhatsApp support so pet parenting feels joyful from day one.";
 
   return (
     <div style={{ background: "#F7F5F0", color: "#152B17", fontFamily: "Outfit, system-ui, sans-serif", minHeight: "100vh" }}>
       <SEOHead
-        title="About FeatherTown | Ethical Avian Breeding & Lifetime Care in India"
-        description="Learn about FeatherTown's mission: ethical hand-tamed companion birds, certified veterinarian inspections, lifetime nutrition advice, and safe habitats across India."
+        title="About FeatherTown Pet Shop | Healthy Pets & Supplies in India"
+        description="Learn about FeatherTown Pet Shop: healthy hand-tamed companion birds, vet health checks, nutritious diets, spacious cages, and lifetime support across India."
       />
 
       <PageBanner
-        eyebrow="Our Story &amp; Values"
+        eyebrow="Our Story"
         title="About"
-        accent="FeatherTown"
-        desc="We go beyond selling birds. Every parrot is raised with family love, socialized with patience, and supported with lifetime care."
+        accent="FeatherTown Pet Shop"
+        desc="Healthy hand-tamed pets, nutritious food, spacious cages, and friendly support — all in one pet shop."
       />
 
       <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
@@ -104,7 +100,7 @@ export default function About() {
                   boxShadow: "0 4px 14px rgba(27, 59, 34, 0.25)",
                 }}
               >
-                Browse Companion Birds →
+                Shop Pet Birds →
               </Link>
               <Link
                 to="/contact"
@@ -160,34 +156,34 @@ export default function About() {
             }}
           >
             <div style={pillarCard}>
-              <div style={pillarIcon}>🩺</div>
-              <div style={pillarTitle}>1. Certified Avian Health</div>
+              <div style={pillarIcon}><Stethoscope size={26} color="#1B3B22" strokeWidth={2.2} /></div>
+              <div style={pillarTitle}>1. Vet-Checked Pets</div>
               <div style={pillarText}>
-                Every bird is examined by certified avian specialists, free from psittacine beak and feather disease (PBFD), parasites, and respiratory issues before adoption.
+                Every pet bird receives a full health screening and wellness check before joining your home.
               </div>
             </div>
 
             <div style={pillarCard}>
               <div style={pillarIcon}><ShieldCheck size={26} color="#1B3B22" strokeWidth={2.2} /></div>
-              <div style={pillarTitle}>2. DNA Sex Certification</div>
+              <div style={pillarTitle}>2. DNA &amp; Care Records</div>
               <div style={pillarText}>
-                Monomorphic parrots receive lab-verified DNA feather/blood testing so you know your companion's biological gender with 99.9% certainty.
+                Verified DNA records and clear health documentation included so you shop with complete peace of mind.
               </div>
             </div>
 
             <div style={pillarCard}>
               <div style={pillarIcon}><HeartHandshake size={26} color="#1B3B22" strokeWidth={2.2} /></div>
-              <div style={pillarTitle}>3. Hand-Fed Socialization</div>
+              <div style={pillarTitle}>3. Hand-Tamed &amp; Friendly</div>
               <div style={pillarText}>
-                We do not sell wild-caught birds. Every hatchling is spoon or syringe raised with warm hand-feeding formula and gentle human touch from day 14 onwards.
+                Our birds are gently hand-fed and socialized with people so they bond easily with families and kids.
               </div>
             </div>
 
             <div style={pillarCard}>
               <div style={pillarIcon}><MessageCircle size={26} color="#1B3B22" strokeWidth={2.2} /></div>
-              <div style={pillarTitle}>4. Lifetime Mentor WhatsApp</div>
+              <div style={pillarTitle}>4. Lifetime Pet Care Help</div>
               <div style={pillarText}>
-                Adopting is just day one. Our avian care line stays open for weaning, cage setup questions, behavioral guidance, and diet adjustments for the bird's entire lifespan.
+                Questions about feeding, cage setup, or taming? Message our pet specialists on WhatsApp anytime.
               </div>
             </div>
           </div>

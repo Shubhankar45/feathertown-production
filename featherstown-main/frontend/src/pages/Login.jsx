@@ -364,8 +364,8 @@ export default function Login({ defaultTab = "login" }) {
       }}
     >
       <SEOHead
-        title={mode === "register" ? "Create Account | FeatherTown" : "Sign In | FeatherTown"}
-        description="Access India's premier companion bird aviary, track orders, and connect with healthy hand-tamed birds."
+        title={mode === "register" ? "Create Account | FeatherTown Pet Shop" : "Sign In | FeatherTown Pet Shop"}
+        description="Sign in to FeatherTown Pet Shop to track orders, save favorites, and speed up checkout."
       />
 
       {/* Floating Top-Left "Continue as Guest" pill */}
@@ -456,8 +456,8 @@ export default function Login({ defaultTab = "login" }) {
               fontWeight: 500,
             }}
           >
-            {mode === "login" && "Sign in to manage companion bird bookings & orders"}
-            {mode === "register" && "Join FeatherTown for certified aviary care & member perks"}
+            {mode === "login" && "Sign in to manage your pet shop orders & account"}
+            {mode === "register" && "Join FeatherTown Pet Shop for fast checkout & order tracking"}
             {mode === "verify" && "Enter the 6-digit verification code sent to your inbox"}
             {mode === "forgot" && "Reset your password with secure email verification"}
           </p>

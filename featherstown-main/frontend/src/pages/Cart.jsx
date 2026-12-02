@@ -3,6 +3,7 @@ import { ShoppingBag, X, ShieldCheck, Truck, Sparkles } from "lucide-react";
 import PageBanner from "../components/PageBanner";
 import SEOHead from "../components/SEOHead";
 import { useCart } from "../context/CartContext";
+import { resolveProductImage } from "../utils/productImages";
 
 const FREE_SHIPPING_THRESHOLD = 999;
 
@@ -17,11 +18,11 @@ export default function Cart() {
   return (
     <div style={{ background: "#F7F5F0", color: "#152B17", fontFamily: "Outfit, system-ui, sans-serif", minHeight: "100vh" }}>
       <SEOHead
-        title="Shopping Cart | FeatherTown"
-        description="Review your bird cages, organic food, and companion accessories before proceeding to secure checkout."
+        title="Shopping Cart | FeatherTown Pet Shop"
+        description="Review your pet food, cages, perches, and toys before fast checkout."
       />
 
-      <PageBanner eyebrow="Your Order" title="Shopping" accent="Cart" desc="Review your items and proceed to secure checkout." />
+      <PageBanner eyebrow="Shopping Cart" title="Your" accent="Cart" desc="Review your pet supplies and proceed to fast, secure checkout." />
 
       <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: "0 clamp(16px, 4vw, 64px) 80px" }}>
         {items.length === 0 ? (
@@ -58,7 +59,7 @@ export default function Cart() {
                 boxShadow: "0 4px 14px rgba(27, 59, 34, 0.25)",
               }}
             >
-              Browse Accessories →
+              Shop Pet Supplies →
             </Link>
           </div>
         ) : (
@@ -111,7 +112,7 @@ export default function Cart() {
                       border: "1px solid #E2DDD3",
                       boxShadow: "0 2px 8px rgba(27, 59, 34, 0.04)",
                       flexWrap: "wrap",
-                      transition: "transform 0.28s cubic-bezier(.34,1.56,.64,1), border-color 0.2s, box-shadow 0.28s",
+                      transition: "transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.28s",
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.borderColor = "#1B3B22";
@@ -132,7 +133,7 @@ export default function Cart() {
                       }}
                     >
                       <img
-                        src={item.image || item.images?.[0] || "https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=200&auto=format&fit=crop&q=80"}
+                        src={resolveProductImage(item)}
                         alt={item.name}
                         style={{ width: "100%", height: "100%", objectFit: "cover" }}
                       />
@@ -200,21 +201,14 @@ export default function Cart() {
                         color: "#736B5E",
                         cursor: "pointer",
                         padding: 6,
-                        fontSize: 16,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
                         transition: "color 0.2s",
                       }}
                       onMouseEnter={(e) => (e.currentTarget.style.color = "#D9381E")}
                       onMouseLeave={(e) => (e.currentTarget.style.color = "#736B5E")}
                       title="Remove Item"
-                      style={{
-                        background: "none",
-                        border: "none",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        padding: 4,
-                      }}
                     >
                       <X size={15} strokeWidth={2.2} />
                     </button>
