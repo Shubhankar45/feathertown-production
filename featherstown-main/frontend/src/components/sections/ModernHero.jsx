@@ -132,7 +132,7 @@ export default function ModernHero() {
       image: slideOneImage,
       imageAlt: 'Cockatiel and conure enjoying a wooden playstand and foraging toys',
       bg: '#F7F3EC',
-      imgPos: 'right center',
+      imgPos: 'right 28%',
     },
     {
       id: 'cages-deal',
@@ -153,7 +153,7 @@ export default function ModernHero() {
       image: '/assets/hero/hero-cages.jpg',
       imageAlt: 'Dark charcoal playtop bird flight cage with green cheek conure on top',
       bg: '#F5F2EB',
-      imgPos: 'right center',
+      imgPos: 'right 12%',
     },
     {
       id: 'nutrition-deals',
@@ -174,7 +174,7 @@ export default function ModernHero() {
       image: '/assets/hero/hero-nutrition.jpg',
       imageAlt: 'Bright green parrot beside natural fruity seed blend and wooden perch toys',
       bg: '#F7F5F0',
-      imgPos: 'right center',
+      imgPos: 'right 16%',
     },
     {
       id: 'pet-birds',
@@ -195,7 +195,7 @@ export default function ModernHero() {
       image: heroBirdsCompanion,
       imageAlt: 'Sun conure and cockatiel perched together',
       bg: '#F3EEE4',
-      imgPos: '78% 35%',
+      imgPos: '78% 26%',
     },
   ];
 
@@ -369,6 +369,16 @@ export default function ModernHero() {
           color: #364538;
           font-weight: 600;
         }
+        @media (max-width: 1380px) {
+          .ft-store-thumb {
+            width: 50px;
+            height: 50px;
+          }
+          .ft-store-card {
+            padding: 8px;
+            gap: 8px;
+          }
+        }
         @media (max-width: 1180px) {
           .ft-store-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -385,9 +395,9 @@ export default function ModernHero() {
           }
           .ft-banner-bg {
             position: relative;
-            height: 175px;
+            height: 185px;
             order: 1;
-            object-position: right center !important;
+            object-position: 86% 18% !important;
           }
           .ft-banner-scrim {
             display: none;
