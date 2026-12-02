@@ -298,6 +298,7 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
                       width: "100%",
                       height: "100%",
                       objectFit: "cover",
+                      objectPosition: "center top",
                       display: "block",
                       cursor: "zoom-in",
                       transition: "transform 0.4s ease",
