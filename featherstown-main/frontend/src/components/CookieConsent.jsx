@@ -59,23 +59,21 @@ export default function CookieConsent() {
 
   return (
     <>
-      {/* Floating Consent Banner */}
+      {/* Compact Non-Obstructive Privacy Notice */}
       {visible && !modalOpen && (
         <div
           role="dialog"
           aria-label="Cookie consent banner"
           style={{
             position: "fixed",
-            bottom: "clamp(12px, 3vw, 24px)",
-            left: "clamp(12px, 3vw, 24px)",
-            right: "clamp(12px, 3vw, 24px)",
-            maxWidth: 580,
-            margin: "0 auto",
-            zIndex: 99998,
-            background: "#FAF8F5",
-            borderRadius: 20,
-            padding: "clamp(14px, 3vw, 20px) clamp(14px, 3vw, 24px)",
-            boxShadow: "0 16px 40px rgba(27, 59, 34, 0.12)",
+            bottom: "clamp(76px, 3vw, 20px)",
+            left: "clamp(12px, 2.5vw, 24px)",
+            maxWidth: "min(380px, calc(100vw - 24px))",
+            zIndex: 9998,
+            background: "#FFFFFF",
+            borderRadius: 18,
+            padding: "16px 18px",
+            boxShadow: "0 14px 36px rgba(27, 59, 34, 0.14)",
             border: "1px solid #E2DDD3",
             animation: "fadeUp .4s cubic-bezier(.16,1,.3,1)",
             fontFamily: "Outfit, system-ui, sans-serif",

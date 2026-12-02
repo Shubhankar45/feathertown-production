@@ -288,8 +288,8 @@ export default function Accessories() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(clamp(190px, 24vw, 275px), 1fr))",
-              gap: "clamp(14px, 2.2vw, 24px)",
+              gridTemplateColumns: "repeat(auto-fill, minmax(clamp(160px, 22vw, 275px), 1fr))",
+              gap: "clamp(12px, 2.2vw, 24px)",
             }}
           >
             {filteredItems.map((prod) => {

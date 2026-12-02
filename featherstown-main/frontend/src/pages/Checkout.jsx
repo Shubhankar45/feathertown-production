@@ -51,7 +51,7 @@ export default function Checkout() {
           if (!cfg.paymentsEnabled) setPaymentMethod("cod");
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   if (items.length === 0) {

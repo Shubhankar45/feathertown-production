@@ -160,12 +160,12 @@ export default function BestSellers() {
         </Link>
       </div>
 
-      {/* Responsive E-Com Grid */}
+      {/* Responsive E-Com Grid (2-col mobile, 4-col desktop) */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(clamp(200px, 22vw, 275px), 1fr))",
-          gap: "clamp(14px, 2.2vw, 24px)",
+          gridTemplateColumns: "repeat(auto-fill, minmax(clamp(160px, 22vw, 275px), 1fr))",
+          gap: "clamp(12px, 2.2vw, 24px)",
         }}
       >
         {products.map((prod) => {
