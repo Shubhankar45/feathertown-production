@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ChevronLeft,
@@ -202,6 +202,33 @@ export default function ModernHero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [navHeight, setNavHeight] = useState(118);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const measureNav = () => {
+      const headerEl = document.querySelector('header');
+      if (headerEl) {
+        const h = Math.round(headerEl.getBoundingClientRect().height);
+        if (h > 40 && h < 260) {
+          setNavHeight(h);
+        }
+      }
+    };
+    measureNav();
+    const headerEl = document.querySelector('header');
+    let ro;
+    if (headerEl && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(measureNav);
+      ro.observe(headerEl);
+    }
+    window.addEventListener('resize', measureNav);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', measureNav);
+    };
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
@@ -230,19 +257,30 @@ export default function ModernHero() {
 
   return (
     <section
+      ref={sectionRef}
+      className="ft-hero-section"
       aria-label="Featured pet shop deals and categories"
       style={{
+        '--ft-nav-h': `${navHeight}px`,
         width: '100%',
         backgroundColor: '#FAF8F5',
         borderBottom: '1px solid #E5E0D8',
-        paddingBottom: '12px',
       }}
     >
       <style>{`
+        .ft-hero-section {
+          display: flex;
+          flex-direction: column;
+          height: calc(100dvh - var(--ft-nav-h, 118px));
+          min-height: 520px;
+          padding-bottom: 12px;
+          box-sizing: border-box;
+        }
         .ft-full-banner {
           position: relative;
           width: 100%;
-          height: clamp(275px, 41vh, 390px);
+          flex: 1 1 0%;
+          min-height: 260px;
           overflow: hidden;
           border-bottom: 1px solid #E5E0D8;
           display: flex;
@@ -274,14 +312,14 @@ export default function ModernHero() {
           position: relative;
           z-index: 3;
           width: 100%;
-          padding: 18px clamp(52px, 4.8vw, 72px) 34px;
+          padding: clamp(18px, 2.8vh, 36px) clamp(52px, 4.8vw, 76px) clamp(36px, 4.4vh, 52px);
           box-sizing: border-box;
         }
         .ft-banner-copy {
-          max-width: clamp(420px, 45vw, 600px);
+          max-width: clamp(430px, 45vw, 620px);
         }
         .ft-banner-title {
-          font-size: clamp(1.45rem, 2.55vw, 2.45rem);
+          font-size: clamp(1.5rem, 2.75vw, 2.7rem);
           font-weight: 800;
           line-height: 1.07;
           letter-spacing: -0.025em;
@@ -289,10 +327,10 @@ export default function ModernHero() {
           margin: 8px 0 8px;
         }
         .ft-banner-sub {
-          font-size: clamp(0.84rem, 0.98vw, 0.96rem);
-          line-height: 1.42;
+          font-size: clamp(0.85rem, 1.04vw, 1rem);
+          line-height: 1.44;
           color: #364538;
-          margin: 0 0 11px;
+          margin: 0 0 12px;
         }
         .ft-banner-arrow {
           position: absolute;
@@ -319,7 +357,8 @@ export default function ModernHero() {
         }
         .ft-store-dock {
           width: 100%;
-          padding: 10px clamp(10px, 1.4vw, 20px) 0;
+          flex: 0 0 auto;
+          padding: 12px clamp(10px, 1.4vw, 20px) 0;
           box-sizing: border-box;
         }
         .ft-store-grid {
@@ -361,7 +400,7 @@ export default function ModernHero() {
           justify-content: space-between;
           align-items: center;
           gap: 8px 18px;
-          padding: 7px 14px;
+          padding: 8px 14px;
           background-color: #FFFFFF;
           border: 1px solid #E5E0D8;
           border-radius: 10px;
@@ -380,22 +419,34 @@ export default function ModernHero() {
           }
         }
         @media (max-width: 1180px) {
+          .ft-hero-section {
+            height: auto;
+            min-height: calc(100dvh - var(--ft-nav-h, 118px));
+          }
           .ft-store-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
           }
           .ft-full-banner {
-            height: clamp(255px, 36vh, 330px);
+            min-height: clamp(270px, 38dvh, 380px);
           }
         }
         @media (max-width: 720px) {
+          .ft-hero-section {
+            height: auto;
+            min-height: calc(100dvh - var(--ft-nav-h, 82px));
+            padding-bottom: 10px;
+          }
           .ft-full-banner {
             height: auto;
+            min-height: 0;
+            flex: 1 1 auto;
             flex-direction: column;
             align-items: stretch;
           }
           .ft-banner-bg {
             position: relative;
-            height: 185px;
+            height: clamp(190px, 30dvh, 260px);
+            flex: 1 1 auto;
             order: 1;
             object-position: 86% 18% !important;
           }
@@ -404,6 +455,7 @@ export default function ModernHero() {
           }
           .ft-banner-inner {
             order: 2;
+            flex: 0 0 auto;
             padding: 12px 14px 36px;
             background-color: #FAF8F5;
           }
@@ -419,9 +471,12 @@ export default function ModernHero() {
             margin-bottom: 9px;
           }
           .ft-banner-arrow {
-            top: 88px;
+            top: 95px;
             width: 32px;
             height: 32px;
+          }
+          .ft-store-dock {
+            padding-top: 8px;
           }
           .ft-store-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -432,13 +487,14 @@ export default function ModernHero() {
             gap: 8px;
           }
           .ft-store-thumb {
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
           }
           .ft-trust-bar {
             justify-content: flex-start;
             font-size: 0.72rem;
             padding: 7px 10px;
+            margin-top: 8px;
           }
         }
       `}</style>
