@@ -15,7 +15,6 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import PageChrome from "./components/PageChrome";
 import CookieConsent from "./components/CookieConsent";
-import StickyMobileCTA from "./components/StickyMobileCTA";
 import ErrorBoundary from "./components/ErrorBoundary";
 
 import Accessories from "./pages/Accessories";
@@ -91,7 +90,7 @@ function RootGateway() {
   return <Home />;
 }
 
-/* Public site — normal chrome (navbar/footer/cookies/sticky mobile CTA). */
+/* Public site — normal chrome (navbar/footer/cookies). */
 function SiteLayout({ children }) {
   return (
     <div style={{ minHeight: "100dvh", display: "flex", flexDirection: "column", background: "#FAF8F5", margin: 0, padding: 0 }}>
@@ -101,7 +100,6 @@ function SiteLayout({ children }) {
       <main style={{ flex: "1 0 auto", background: "#FAF8F5", display: "flex", flexDirection: "column", margin: 0, padding: 0 }}>{children}</main>
       <Footer />
       <CookieConsent />
-      <StickyMobileCTA />
     </div>
   );
 }

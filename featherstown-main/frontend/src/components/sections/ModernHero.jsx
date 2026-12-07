@@ -1,8 +1,6 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ChevronLeft,
-  ChevronRight,
   ArrowRight,
   Tag,
   Truck,
@@ -253,10 +251,6 @@ export default function ModernHero() {
     setActiveIndex((prev) => (prev + 1) % slides.length);
   }, [slides.length]);
 
-  const goPrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
-  }, [slides.length]);
-
   useEffect(() => {
     if (isPaused || reducedMotion) return undefined;
     const timer = window.setInterval(goNext, 5500);
@@ -318,7 +312,7 @@ export default function ModernHero() {
           position: relative;
           z-index: 3;
           width: 100%;
-          padding: 14px clamp(46px, 4.2vw, 64px) 28px;
+          padding: 14px clamp(16px, 2vw, 28px) 28px;
           box-sizing: border-box;
         }
         .ft-banner-copy {
@@ -413,30 +407,6 @@ export default function ModernHero() {
         }
         .ft-banner-cta-secondary:hover {
           background: rgba(255, 255, 255, 0.24);
-          border-color: rgba(255, 255, 255, 0.55);
-        }
-        .ft-banner-arrow {
-          position: absolute;
-          top: 50%;
-          transform: translateY(-50%);
-          z-index: 4;
-          width: 36px;
-          height: 36px;
-          border-radius: 999px;
-          border: 1px solid rgba(255, 255, 255, 0.32);
-          background: rgba(14, 30, 17, 0.45);
-          backdrop-filter: blur(14px);
-          -webkit-backdrop-filter: blur(14px);
-          color: #FFFFFF;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          box-shadow: 0 4px 14px rgba(8, 20, 10, 0.22);
-          transition: background-color 0.2s ease, border-color 0.2s ease;
-        }
-        .ft-banner-arrow:hover {
-          background: rgba(27, 59, 34, 0.85);
           border-color: rgba(255, 255, 255, 0.55);
         }
         .ft-banner-dots {
@@ -596,11 +566,6 @@ export default function ModernHero() {
             color: #152B17;
             border-color: #D8D1C5;
           }
-          .ft-banner-arrow {
-            top: 95px;
-            width: 32px;
-            height: 32px;
-          }
           .ft-store-dock {
             padding-top: 8px;
           }
@@ -705,26 +670,6 @@ export default function ModernHero() {
             </div>
           </div>
         </div>
-
-        {/* Edge Prev / Next Buttons */}
-        <button
-          type="button"
-          className="ft-banner-arrow"
-          style={{ left: '10px' }}
-          onClick={goPrev}
-          aria-label="Previous hero banner"
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <button
-          type="button"
-          className="ft-banner-arrow"
-          style={{ right: '10px' }}
-          onClick={goNext}
-          aria-label="Next hero banner"
-        >
-          <ChevronRight size={18} />
-        </button>
 
         {/* Bottom Centered Slide Pills + Pause */}
         <div className="ft-banner-dots">
