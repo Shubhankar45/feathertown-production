@@ -124,16 +124,16 @@ export default function BestSellers() {
         <div>
           <h2
             style={{
-              fontSize: "clamp(24px, 3vw, 34px)",
-              fontWeight: 900,
+              fontSize: "clamp(19px, 1.9vw, 24px)",
+              fontWeight: 800,
               color: "#152B17",
               letterSpacing: "-0.02em",
-              margin: "0 0 4px 0",
+              margin: "0 0 3px 0",
             }}
           >
             Best Selling Pet Supplies
           </h2>
-          <p style={{ fontSize: 14, color: "#736B5E", margin: 0 }}>
+          <p style={{ fontSize: 13, color: "#736B5E", margin: 0 }}>
             Top-rated food, cages, perches &amp; toys loved by pet parents across India.
           </p>
         </div>
@@ -313,12 +313,12 @@ export default function BestSellers() {
                 to={`/accessories/${prod.slug || prodId}`}
                 style={{
                   textDecoration: "none",
-                  fontSize: 14.5,
+                  fontSize: 13.5,
                   fontWeight: 700,
                   color: "#152B17",
-                  lineHeight: 1.35,
-                  marginBottom: 8,
-                  minHeight: 40,
+                  lineHeight: 1.32,
+                  marginBottom: 6,
+                  minHeight: 36,
                   display: "-webkit-box",
                   WebkitLineClamp: 2,
                   WebkitBoxOrient: "vertical",
@@ -329,24 +329,24 @@ export default function BestSellers() {
               </Link>
 
               {/* Rating */}
-              <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 12 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 10 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 2, color: "#1B3B22" }}>
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={12.5} fill="#1B3B22" strokeWidth={0} />
+                    <Star key={i} size={11.5} fill="#1B3B22" strokeWidth={0} />
                   ))}
                 </div>
-                <span style={{ fontSize: 12, fontWeight: 700, color: "#152B17" }}>{prod.rating}</span>
-                <span style={{ fontSize: 11, color: "#736B5E" }}>({prod.reviewsCount})</span>
+                <span style={{ fontSize: 11.5, fontWeight: 700, color: "#152B17" }}>{prod.rating}</span>
+                <span style={{ fontSize: 10.5, color: "#736B5E" }}>({prod.reviewsCount})</span>
               </div>
 
               {/* Price & Add to Cart Row */}
               <div style={{ marginTop: "auto" }}>
-                <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 10 }}>
-                  <span style={{ fontSize: 18, fontWeight: 900, color: "#152B17", letterSpacing: "-0.015em" }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 8 }}>
+                  <span style={{ fontSize: 16, fontWeight: 800, color: "#152B17", letterSpacing: "-0.015em" }}>
                     ₹{Number(prod.price).toLocaleString("en-IN")}
                   </span>
                   {mrpVal && mrpVal > prod.price && (
-                    <span style={{ fontSize: 12, color: "#736B5E", textDecoration: "line-through" }}>
+                    <span style={{ fontSize: 11.5, color: "#736B5E", textDecoration: "line-through" }}>
                       ₹{Number(mrpVal).toLocaleString("en-IN")}
                     </span>
                   )}

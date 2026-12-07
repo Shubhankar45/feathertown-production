@@ -109,16 +109,16 @@ export default function FeaturedBreeds() {
         <div>
           <h2
             style={{
-              fontSize: "clamp(24px, 3vw, 32px)",
-              fontWeight: 900,
+              fontSize: "clamp(19px, 1.9vw, 24px)",
+              fontWeight: 800,
               color: "#152B17",
               letterSpacing: "-0.02em",
-              margin: "0 0 4px 0",
+              margin: "0 0 3px 0",
             }}
           >
             {title}
           </h2>
-          <p style={{ fontSize: 14, color: "#736B5E", margin: 0 }}>
+          <p style={{ fontSize: 13, color: "#736B5E", margin: 0 }}>
             Hand-tamed, vet-checked pet birds ready to join loving homes.
           </p>
         </div>
@@ -243,7 +243,7 @@ export default function FeaturedBreeds() {
               {/* Bottom Card Strip */}
               <div
                 style={{
-                  padding: "16px 18px",
+                  padding: "12px 14px",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
@@ -255,7 +255,7 @@ export default function FeaturedBreeds() {
                 <div style={{ minWidth: 0 }}>
                   <div
                     style={{
-                      fontSize: 16,
+                      fontSize: 14.5,
                       fontWeight: 800,
                       color: "#152B17",
                       marginBottom: 2,
@@ -265,7 +265,7 @@ export default function FeaturedBreeds() {
                   </div>
                   <div
                     style={{
-                      fontSize: 12.5,
+                      fontSize: 12,
                       fontWeight: 500,
                       color: "#736B5E",
                       whiteSpace: "nowrap",

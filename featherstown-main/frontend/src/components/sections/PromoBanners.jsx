@@ -93,11 +93,11 @@ export default function PromoBanners() {
               <h3
                 style={{
                   fontFamily: "Outfit, system-ui, sans-serif",
-                  fontSize: "clamp(22px, 2.4vw, 30px)",
-                  fontWeight: 900,
+                  fontSize: "clamp(18px, 1.8vw, 23px)",
+                  fontWeight: 800,
                   color: "#D9381E",
                   lineHeight: 1.15,
-                  margin: "0 0 10px 0",
+                  margin: "0 0 6px 0",
                   letterSpacing: "-0.02em",
                 }}
               >
@@ -105,10 +105,10 @@ export default function PromoBanners() {
               </h3>
               <p
                 style={{
-                  fontSize: 13.5,
-                  lineHeight: 1.55,
+                  fontSize: 12.5,
+                  lineHeight: 1.48,
                   color: "#5A5348",
-                  margin: "0 0 22px 0",
+                  margin: "0 0 14px 0",
                   maxWidth: 320,
                 }}
               >
@@ -120,13 +120,13 @@ export default function PromoBanners() {
                 style={{
                   background: "#D9381E",
                   color: "#FFFFFF",
-                  fontSize: 13,
-                  fontWeight: 800,
+                  fontSize: 12,
+                  fontWeight: 700,
                   textDecoration: "none",
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 6,
-                  padding: "11px 22px",
+                  padding: "9px 18px",
                   borderRadius: 999,
                   boxShadow: "0 4px 12px rgba(217, 56, 30, 0.24)",
                 }}
@@ -196,11 +196,11 @@ export default function PromoBanners() {
               <h3
                 style={{
                   fontFamily: "Outfit, system-ui, sans-serif",
-                  fontSize: "clamp(22px, 2.4vw, 30px)",
-                  fontWeight: 900,
+                  fontSize: "clamp(18px, 1.8vw, 23px)",
+                  fontWeight: 800,
                   color: "#1B3B22",
                   lineHeight: 1.15,
-                  margin: "0 0 10px 0",
+                  margin: "0 0 6px 0",
                   letterSpacing: "-0.02em",
                 }}
               >
@@ -208,10 +208,10 @@ export default function PromoBanners() {
               </h3>
               <p
                 style={{
-                  fontSize: 13.5,
-                  lineHeight: 1.55,
+                  fontSize: 12.5,
+                  lineHeight: 1.48,
                   color: "#5A5348",
-                  margin: "0 0 22px 0",
+                  margin: "0 0 14px 0",
                   maxWidth: 320,
                 }}
               >
@@ -223,13 +223,13 @@ export default function PromoBanners() {
                 style={{
                   background: "#1B3B22",
                   color: "#FFFFFF",
-                  fontSize: 13,
-                  fontWeight: 800,
+                  fontSize: 12,
+                  fontWeight: 700,
                   textDecoration: "none",
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 6,
-                  padding: "11px 22px",
+                  padding: "9px 18px",
                   borderRadius: 999,
                   boxShadow: "0 4px 12px rgba(27, 59, 34, 0.2)",
                 }}

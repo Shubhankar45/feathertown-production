@@ -222,12 +222,12 @@ export default function Reviews({ standalone = false }) {
 
           <h2
             style={{
-              fontSize: "clamp(26px, 3.4vw, 40px)",
-              fontWeight: 900,
+              fontSize: "clamp(20px, 2.2vw, 27px)",
+              fontWeight: 800,
               color: "#152B17",
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.15,
-              margin: "0 0 10px 0",
+              margin: "0 0 8px 0",
             }}
           >
             Loved by <span style={{ color: "#1B3B22" }}>Pet Parents</span> Across India

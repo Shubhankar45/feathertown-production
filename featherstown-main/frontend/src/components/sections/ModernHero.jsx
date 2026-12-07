@@ -130,11 +130,11 @@ export default function ModernHero() {
         to: settings?.heroSecondaryCtaLink || '/birds',
       },
       image: slideOneImage,
-      video: '/assets/videos/hero-parrots.mp4',
-      videoType: 'video/mp4',
-      imageAlt: 'Cockatiel and conure enjoying a wooden playstand and foraging toys',
+      video: '/assets/videos/hero-parakeet-4k.webm',
+      videoType: 'video/webm',
+      imageAlt: 'Vibrant 4K Alexandrine parakeet perched in sunlit foliage',
       bg: '#F7F3EC',
-      imgPos: 'right 28%',
+      imgPos: 'center 25%',
     },
     {
       id: 'cages-deal',
@@ -176,7 +176,7 @@ export default function ModernHero() {
       image: '/assets/hero/hero-nutrition.jpg',
       video: '/assets/videos/hero-cockatiel.webm',
       videoType: 'video/webm',
-      imageAlt: 'Cockatiel enjoying fresh seed blends and natural perches',
+      imageAlt: '4K cockatiels perched in daylight',
       bg: '#F7F5F0',
       imgPos: 'right 22%',
     },
@@ -197,11 +197,11 @@ export default function ModernHero() {
         to: '/quiz',
       },
       image: heroBirdsCompanion,
-      video: '/assets/videos/hero-macaw.webm',
+      video: '/assets/videos/hero-budgies-4k.webm',
       videoType: 'video/webm',
-      imageAlt: 'Macaw and companion birds in natural light',
+      imageAlt: '4K budgerigar pair preening on natural branch',
       bg: '#F3EEE4',
-      imgPos: 'right 24%',
+      imgPos: 'center 25%',
     },
   ];
 
@@ -331,28 +331,37 @@ export default function ModernHero() {
           box-sizing: border-box;
         }
         .ft-banner-copy {
-          max-width: clamp(330px, 31vw, 415px);
-          background: rgba(250, 248, 245, 0.92);
-          backdrop-filter: blur(10px);
-          -webkit-backdrop-filter: blur(10px);
-          border: 1px solid rgba(229, 224, 216, 0.95);
+          max-width: clamp(295px, 27vw, 370px);
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.44) 0%,
+            rgba(250, 248, 245, 0.22) 100%
+          );
+          backdrop-filter: blur(20px) saturate(185%);
+          -webkit-backdrop-filter: blur(20px) saturate(185%);
+          border: 1px solid rgba(255, 255, 255, 0.58);
           border-radius: 16px;
-          padding: clamp(14px, 1.8vh, 22px) clamp(16px, 1.8vw, 24px);
-          box-shadow: 0 12px 32px rgba(21, 43, 23, 0.14);
+          padding: clamp(13px, 1.5vh, 18px) clamp(14px, 1.5vw, 20px);
+          box-shadow:
+            0 12px 34px rgba(15, 32, 18, 0.16),
+            inset 0 1px 0 rgba(255, 255, 255, 0.78);
         }
         .ft-banner-title {
-          font-size: clamp(1.32rem, 2.05vw, 1.95rem);
+          font-size: clamp(1.18rem, 1.65vw, 1.58rem);
           font-weight: 800;
-          line-height: 1.09;
+          line-height: 1.1;
           letter-spacing: -0.025em;
-          color: #152B17;
-          margin: 7px 0 6px;
+          color: #0D2010;
+          text-shadow: 0 1px 10px rgba(255, 255, 255, 0.72);
+          margin: 6px 0 5px;
         }
         .ft-banner-sub {
-          font-size: clamp(0.79rem, 0.92vw, 0.89rem);
+          font-size: clamp(0.75rem, 0.85vw, 0.83rem);
           line-height: 1.4;
-          color: #364538;
-          margin: 0 0 10px;
+          color: #1A2F1D;
+          font-weight: 500;
+          text-shadow: 0 1px 8px rgba(255, 255, 255, 0.65);
+          margin: 0 0 9px;
         }
         .ft-banner-arrow {
           position: absolute;
@@ -574,17 +583,17 @@ export default function ModernHero() {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '5px',
+                gap: '4px',
                 backgroundColor: activeSlide.badgeTone,
                 color: '#FFFFFF',
-                padding: '4px 10px',
+                padding: '3px 9px',
                 borderRadius: '999px',
-                fontSize: '0.67rem',
+                fontSize: '0.62rem',
                 fontWeight: 700,
                 letterSpacing: '0.05em',
               }}
             >
-              <Tag size={11} />
+              <Tag size={10} />
               {activeSlide.badge}
             </span>
 
@@ -595,18 +604,18 @@ export default function ModernHero() {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '6px',
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #DFD9CE',
+                gap: '5px',
+                backgroundColor: 'rgba(255, 255, 255, 0.72)',
+                border: '1px solid rgba(255, 255, 255, 0.85)',
                 borderRadius: '999px',
-                padding: '4px 11px',
-                marginBottom: '12px',
-                fontSize: '0.75rem',
+                padding: '3px 9px',
+                marginBottom: '10px',
+                fontSize: '0.7rem',
                 fontWeight: 600,
-                color: '#1B3B22',
+                color: '#142D18',
               }}
             >
-              <Sparkles size={12} color="#D9381E" />
+              <Sparkles size={11} color="#D9381E" />
               {activeSlide.highlight}
             </div>
 
@@ -614,7 +623,7 @@ export default function ModernHero() {
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
-                gap: '8px',
+                gap: '7px',
                 alignItems: 'center',
               }}
             >
@@ -623,19 +632,19 @@ export default function ModernHero() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '6px',
+                  gap: '5px',
                   backgroundColor: '#D9381E',
                   color: '#FFFFFF',
-                  padding: '10px 18px',
+                  padding: '8px 14px',
                   borderRadius: '999px',
                   fontWeight: 700,
-                  fontSize: '0.86rem',
+                  fontSize: '0.78rem',
                   textDecoration: 'none',
                   boxShadow: '0 6px 14px rgba(217, 56, 30, 0.25)',
                 }}
               >
                 {activeSlide.primaryCta.text}
-                <ArrowRight size={15} />
+                <ArrowRight size={13} />
               </Link>
 
               <Link
@@ -643,14 +652,14 @@ export default function ModernHero() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '6px',
-                  backgroundColor: '#FFFFFF',
+                  gap: '5px',
+                  backgroundColor: 'rgba(255, 255, 255, 0.78)',
                   color: '#152B17',
-                  border: '1px solid #C9C2B6',
-                  padding: '9px 15px',
+                  border: '1px solid rgba(255, 255, 255, 0.9)',
+                  padding: '7px 12px',
                   borderRadius: '999px',
                   fontWeight: 600,
-                  fontSize: '0.83rem',
+                  fontSize: '0.76rem',
                   textDecoration: 'none',
                 }}
               >
@@ -769,20 +778,20 @@ export default function ModernHero() {
                     display: 'inline-block',
                     backgroundColor: card.badgeBg,
                     color: '#FFFFFF',
-                    fontSize: '0.6rem',
+                    fontSize: '0.56rem',
                     fontWeight: 800,
                     letterSpacing: '0.04em',
                     padding: '2px 6px',
                     borderRadius: '999px',
-                    marginBottom: '3px',
+                    marginBottom: '2px',
                   }}
                 >
                   {card.badge}
                 </span>
                 <div
                   style={{
-                    fontSize: '0.83rem',
-                    fontWeight: 800,
+                    fontSize: '0.77rem',
+                    fontWeight: 700,
                     color: '#152B17',
                     lineHeight: 1.2,
                     whiteSpace: 'nowrap',
@@ -794,7 +803,7 @@ export default function ModernHero() {
                 </div>
                 <div
                   style={{
-                    fontSize: '0.7rem',
+                    fontSize: '0.67rem',
                     color: '#5C695E',
                     lineHeight: 1.25,
                     whiteSpace: 'nowrap',
@@ -809,14 +818,14 @@ export default function ModernHero() {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '3px',
-                    fontSize: '0.71rem',
+                    fontSize: '0.68rem',
                     fontWeight: 700,
                     color: '#1B3B22',
                     marginTop: '2px',
                   }}
                 >
                   {card.priceLine}
-                  <ArrowRight size={11} />
+                  <ArrowRight size={10} />
                 </div>
               </div>
             </Link>

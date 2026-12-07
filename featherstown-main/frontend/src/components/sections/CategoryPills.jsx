@@ -95,7 +95,7 @@ export default function CategoryPills() {
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
-        padding: "clamp(18px, 2.4vw, 28px) clamp(10px, 1.4vw, 20px)",
+        padding: "clamp(16px, 2vw, 24px) clamp(10px, 1.4vw, 20px)",
         background: "#FAF8F5",
         borderTop: "1px solid #E2DDD3",
         borderBottom: "1px solid #E2DDD3",
@@ -103,17 +103,55 @@ export default function CategoryPills() {
       }}
       aria-label="Shop by Category"
     >
+      <style>{`
+        .ft-cat-grid {
+          display: grid;
+          grid-template-columns: repeat(9, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .ft-cat-card {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          background: #FFFFFF;
+          border: 1px solid #E5E0D8;
+          border-radius: 12px;
+          padding: 8px 10px;
+          text-decoration: none;
+          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+          min-width: 0;
+        }
+        .ft-cat-card:hover {
+          transform: translateY(-2px);
+          border-color: #1B3B22;
+          box-shadow: 0 6px 16px rgba(21, 43, 23, 0.07);
+        }
+        @media (max-width: 1240px) {
+          .ft-cat-grid {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+          }
+          .ft-cat-card {
+            flex-shrink: 0;
+            min-width: 145px;
+          }
+        }
+      `}</style>
+
       <div
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          marginBottom: "clamp(16px, 2.5vw, 24px)",
+          marginBottom: "12px",
         }}
       >
         <h2
           style={{
-            fontSize: "clamp(20px, 2.2vw, 26px)",
+            fontSize: "clamp(17px, 1.7vw, 21px)",
             fontWeight: 800,
             color: "#152B17",
             letterSpacing: "-0.02em",
@@ -127,78 +165,51 @@ export default function CategoryPills() {
           to="/accessories"
           className="t-btn-press"
           style={{
-            fontSize: 13.5,
+            fontSize: 12.5,
             fontWeight: 700,
             color: "#1B3B22",
             textDecoration: "none",
             display: "inline-flex",
             alignItems: "center",
-            gap: 5,
+            gap: 4,
           }}
         >
           <span>All Departments</span>
-          <ArrowRight size={15} strokeWidth={2.4} />
+          <ArrowRight size={14} strokeWidth={2.4} />
         </Link>
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          alignItems: "flex-start",
-          justifyContent: "space-between",
-          gap: "clamp(12px, 2.2vw, 28px)",
-          overflowX: "auto",
-          scrollbarWidth: "none",
-          WebkitOverflowScrolling: "touch",
-          paddingBottom: 4,
-        }}
-      >
+      <div className="ft-cat-grid">
         {CATEGORIES.map((cat) => {
           const Icon = cat.icon;
           return (
-            <Link
-              key={cat.id}
-              to={cat.to}
-              className="t-btn-press group"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                textDecoration: "none",
-                flexShrink: 0,
-                minWidth: "clamp(76px, 9vw, 96px)",
-                cursor: "pointer",
-                textAlign: "center",
-              }}
-            >
+            <Link key={cat.id} to={cat.to} className="ft-cat-card t-btn-press">
               <div
                 style={{
-                  width: "clamp(60px, 6vw, 76px)",
-                  height: "clamp(60px, 6vw, 76px)",
-                  borderRadius: "50%",
+                  width: 36,
+                  height: 36,
+                  borderRadius: 9,
                   background: cat.bg,
-                  border: `1.5px solid ${cat.color === "#D9381E" ? "#F5D0C5" : "#CCE0D0"}`,
+                  border: `1px solid ${cat.color === "#D9381E" ? "#F5D0C5" : "#CCE0D0"}`,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   color: cat.color,
-                  marginBottom: 10,
-                  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.04)",
-                  transition: "transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease",
+                  flexShrink: 0,
                 }}
-                className="group-hover:scale-108 group-hover:shadow-md"
               >
-                <Icon size={26} strokeWidth={2.2} />
+                <Icon size={17} strokeWidth={2.2} />
               </div>
 
               <span
                 style={{
-                  fontSize: "clamp(12px, 1vw, 13px)",
+                  fontSize: "12.5px",
                   fontWeight: 700,
                   color: cat.highlight ? "#D9381E" : "#152B17",
-                  lineHeight: 1.25,
-                  maxWidth: 96,
-                  display: "block",
+                  lineHeight: 1.2,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
                 }}
               >
                 {cat.name}
