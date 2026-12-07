@@ -104,7 +104,7 @@ export default function ModernHero() {
     (settings?.heroSubtitle || '').trim() &&
       !settings.heroSubtitle.toLowerCase().includes('calm')
       ? settings.heroSubtitle
-      : 'Shop hand-tamed birds, flight cages, seed blends, perches & toys in India’s trusted online pet shop.';
+      : 'Hand-tamed companion birds, flight cages & organic seed blends delivered across India.';
 
   const customHeroImg = (settings?.heroImage || '').trim();
   const slideOneImage =
@@ -139,7 +139,7 @@ export default function ModernHero() {
       badgeTone: '#D9381E',
       title: 'Playtop Flight Cages & Habitat Kits',
       subtitle:
-        'Heavy-duty matte wrought-iron bird homes with slide-out cleaning trays, steel bowls & playtops — save up to ₹1,500 today.',
+        'Wrought-iron bird homes with slide-out trays, steel bowls & playtops — save up to ₹1,500.',
       highlight: 'Includes 2 wooden perches & 4 stainless bowls',
       primaryCta: {
         text: 'Shop Cages & Homes',
@@ -160,8 +160,8 @@ export default function ModernHero() {
       badgeTone: '#D9381E',
       title: 'Up to 28% Off Daily Seed Blends & Treats',
       subtitle:
-        'Clean dust-free millet sprays, sprouted seeds, fortified pellets, and mineral blocks sealed fresh for bright plumage.',
-      highlight: 'Bundle 2+ nutrition packs for extra store savings',
+        'Dust-free millet sprays, sprouted seeds, fortified pellets & mineral blocks sealed fresh.',
+      highlight: 'Bundle 2+ nutrition packs for extra savings',
       primaryCta: {
         text: 'Shop Food & Treats',
         to: '/accessories?category=Food',
@@ -177,11 +177,11 @@ export default function ModernHero() {
     },
     {
       id: 'pet-birds',
-      badge: 'VET-CHECKED PETS • SAFE DELIVERY',
+      badge: 'HAND-TAMED COMPANIONS',
       badgeTone: '#1B3B22',
       title: 'Hand-Tamed Pet Birds Starting ₹4,500',
       subtitle:
-        'Socialized budgies, cockatiels, cinnamon & green cheek conures weaned on pellets & fresh chop with vet health records.',
+        'Socialized budgies, cockatiels & conures raised on organic pellets and fresh chop.',
       highlight: '100% Vet-checked • 7-day post-arrival support',
       primaryCta: {
         text: 'Shop Pet Birds',
@@ -322,60 +322,139 @@ export default function ModernHero() {
           box-sizing: border-box;
         }
         .ft-banner-copy {
-          max-width: clamp(295px, 27vw, 370px);
+          max-width: clamp(300px, 26.5vw, 368px);
           background: linear-gradient(
             135deg,
-            rgba(255, 255, 255, 0.44) 0%,
-            rgba(250, 248, 245, 0.22) 100%
+            rgba(12, 27, 15, 0.56) 0%,
+            rgba(16, 36, 20, 0.34) 55%,
+            rgba(10, 24, 13, 0.48) 100%
           );
-          backdrop-filter: blur(20px) saturate(185%);
-          -webkit-backdrop-filter: blur(20px) saturate(185%);
-          border: 1px solid rgba(255, 255, 255, 0.58);
-          border-radius: 16px;
-          padding: clamp(13px, 1.5vh, 18px) clamp(14px, 1.5vw, 20px);
+          backdrop-filter: blur(22px) saturate(165%);
+          -webkit-backdrop-filter: blur(22px) saturate(165%);
+          border: 1px solid rgba(255, 255, 255, 0.28);
+          border-radius: 18px;
+          padding: clamp(14px, 1.8vh, 20px) clamp(16px, 1.6vw, 22px);
           box-shadow:
-            0 12px 34px rgba(15, 32, 18, 0.16),
-            inset 0 1px 0 rgba(255, 255, 255, 0.78);
+            0 18px 42px rgba(8, 20, 10, 0.32),
+            inset 0 1px 0 rgba(255, 255, 255, 0.38),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+        }
+        .ft-banner-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          background: rgba(255, 255, 255, 0.14);
+          border: 1px solid rgba(255, 255, 255, 0.26);
+          color: #FFFFFF;
+          padding: 3px 9px;
+          border-radius: 999px;
+          font-size: 0.62rem;
+          font-weight: 700;
+          letter-spacing: 0.06em;
         }
         .ft-banner-title {
-          font-size: clamp(1.18rem, 1.65vw, 1.58rem);
+          font-size: clamp(1.18rem, 1.62vw, 1.54rem);
           font-weight: 800;
-          line-height: 1.1;
+          line-height: 1.12;
           letter-spacing: -0.025em;
-          color: #0D2010;
-          text-shadow: 0 1px 10px rgba(255, 255, 255, 0.72);
-          margin: 6px 0 5px;
+          color: #FFFFFF;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+          margin: 9px 0 6px;
         }
         .ft-banner-sub {
-          font-size: clamp(0.75rem, 0.85vw, 0.83rem);
-          line-height: 1.4;
-          color: #1A2F1D;
-          font-weight: 500;
-          text-shadow: 0 1px 8px rgba(255, 255, 255, 0.65);
-          margin: 0 0 9px;
+          font-size: clamp(0.75rem, 0.84vw, 0.82rem);
+          line-height: 1.45;
+          color: rgba(242, 247, 242, 0.90);
+          font-weight: 400;
+          margin: 0 0 10px;
+        }
+        .ft-banner-perk {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          padding: 7px 0 11px;
+          border-top: 1px solid rgba(255, 255, 255, 0.16);
+          font-size: 0.72rem;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.92);
+        }
+        .ft-banner-cta-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background-color: #D9381E;
+          color: #FFFFFF;
+          padding: 8px 15px;
+          border-radius: 999px;
+          font-weight: 700;
+          font-size: 0.78rem;
+          text-decoration: none;
+          box-shadow: 0 6px 16px rgba(217, 56, 30, 0.34);
+          transition: transform 0.18s ease, background-color 0.18s ease;
+        }
+        .ft-banner-cta-primary:hover {
+          background-color: #C22F17;
+          transform: translateY(-1px);
+        }
+        .ft-banner-cta-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          background: rgba(255, 255, 255, 0.14);
+          backdrop-filter: blur(10px);
+          color: #FFFFFF;
+          border: 1px solid rgba(255, 255, 255, 0.34);
+          padding: 7px 13px;
+          border-radius: 999px;
+          font-weight: 600;
+          font-size: 0.76rem;
+          text-decoration: none;
+          transition: background-color 0.18s ease, border-color 0.18s ease;
+        }
+        .ft-banner-cta-secondary:hover {
+          background: rgba(255, 255, 255, 0.24);
+          border-color: rgba(255, 255, 255, 0.55);
         }
         .ft-banner-arrow {
           position: absolute;
           top: 50%;
           transform: translateY(-50%);
           z-index: 4;
-          width: 38px;
-          height: 38px;
+          width: 36px;
+          height: 36px;
           border-radius: 999px;
-          border: 1px solid #DFD9CE;
-          background: rgba(255, 255, 255, 0.94);
-          color: #152B17;
+          border: 1px solid rgba(255, 255, 255, 0.32);
+          background: rgba(14, 30, 17, 0.45);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          color: #FFFFFF;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          box-shadow: 0 4px 12px rgba(21, 43, 23, 0.12);
-          transition: background-color 0.2s ease, color 0.2s ease;
+          box-shadow: 0 4px 14px rgba(8, 20, 10, 0.22);
+          transition: background-color 0.2s ease, border-color 0.2s ease;
         }
         .ft-banner-arrow:hover {
-          background: #1B3B22;
-          color: #FFFFFF;
-          border-color: #1B3B22;
+          background: rgba(27, 59, 34, 0.85);
+          border-color: rgba(255, 255, 255, 0.55);
+        }
+        .ft-banner-dots {
+          position: absolute;
+          left: 50%;
+          bottom: 10px;
+          transform: translateX(-50%);
+          z-index: 4;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(14, 30, 17, 0.48);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          border: 1px solid rgba(255, 255, 255, 0.28);
+          padding: 5px 11px;
+          border-radius: 999px;
+          box-shadow: 0 4px 14px rgba(8, 20, 10, 0.22);
         }
         .ft-store-dock {
           width: 100%;
@@ -491,13 +570,31 @@ export default function ModernHero() {
             padding: 0;
             box-shadow: none;
           }
+          .ft-banner-badge {
+            background: rgba(27, 59, 34, 0.08);
+            border-color: rgba(27, 59, 34, 0.18);
+            color: #1B3B22;
+          }
           .ft-banner-title {
-            font-size: 1.32rem;
-            margin: 6px 0 5px;
+            font-size: 1.3rem;
+            color: #152B17;
+            text-shadow: none;
+            margin: 7px 0 5px;
           }
           .ft-banner-sub {
             font-size: 0.81rem;
+            color: #4A594C;
             margin-bottom: 9px;
+          }
+          .ft-banner-perk {
+            border-top-color: #E5E0D8;
+            color: #152B17;
+          }
+          .ft-banner-cta-secondary {
+            background: #FFFFFF;
+            backdrop-filter: none;
+            color: #152B17;
+            border-color: #D8D1C5;
           }
           .ft-banner-arrow {
             top: 95px;
@@ -568,90 +665,41 @@ export default function ModernHero() {
 
         <div className="ft-banner-inner">
           <div className="ft-banner-copy">
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                backgroundColor: activeSlide.badgeTone,
-                color: '#FFFFFF',
-                padding: '3px 9px',
-                borderRadius: '999px',
-                fontSize: '0.62rem',
-                fontWeight: 700,
-                letterSpacing: '0.05em',
-              }}
-            >
-              <Tag size={10} />
+            <span className="ft-banner-badge">
+              <span
+                aria-hidden="true"
+                style={{
+                  width: '6px',
+                  height: '6px',
+                  borderRadius: '999px',
+                  backgroundColor: activeSlide.badgeTone === '#D9381E' ? '#FF6B52' : '#6CE689',
+                }}
+              />
               {activeSlide.badge}
             </span>
 
             <h1 className="ft-banner-title">{activeSlide.title}</h1>
             <p className="ft-banner-sub">{activeSlide.subtitle}</p>
 
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                backgroundColor: 'rgba(255, 255, 255, 0.72)',
-                border: '1px solid rgba(255, 255, 255, 0.85)',
-                borderRadius: '999px',
-                padding: '3px 9px',
-                marginBottom: '10px',
-                fontSize: '0.7rem',
-                fontWeight: 600,
-                color: '#142D18',
-              }}
-            >
-              <Sparkles size={11} color="#D9381E" />
-              {activeSlide.highlight}
+            <div className="ft-banner-perk">
+              <Sparkles size={12} color="#FF7A63" style={{ flexShrink: 0 }} />
+              <span>{activeSlide.highlight}</span>
             </div>
 
             <div
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
-                gap: '7px',
+                gap: '8px',
                 alignItems: 'center',
               }}
             >
-              <Link
-                to={activeSlide.primaryCta.to}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  backgroundColor: '#D9381E',
-                  color: '#FFFFFF',
-                  padding: '8px 14px',
-                  borderRadius: '999px',
-                  fontWeight: 700,
-                  fontSize: '0.78rem',
-                  textDecoration: 'none',
-                  boxShadow: '0 6px 14px rgba(217, 56, 30, 0.25)',
-                }}
-              >
+              <Link to={activeSlide.primaryCta.to} className="ft-banner-cta-primary">
                 {activeSlide.primaryCta.text}
                 <ArrowRight size={13} />
               </Link>
 
-              <Link
-                to={activeSlide.secondaryCta.to}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.78)',
-                  color: '#152B17',
-                  border: '1px solid rgba(255, 255, 255, 0.9)',
-                  padding: '7px 12px',
-                  borderRadius: '999px',
-                  fontWeight: 600,
-                  fontSize: '0.76rem',
-                  textDecoration: 'none',
-                }}
-              >
+              <Link to={activeSlide.secondaryCta.to} className="ft-banner-cta-secondary">
                 {activeSlide.secondaryCta.text}
               </Link>
             </div>
@@ -679,23 +727,7 @@ export default function ModernHero() {
         </button>
 
         {/* Bottom Centered Slide Pills + Pause */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '50%',
-            bottom: '8px',
-            transform: 'translateX(-50%)',
-            zIndex: 4,
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            backgroundColor: 'rgba(255,255,255,0.94)',
-            border: '1px solid #E5E0D8',
-            padding: '4px 10px',
-            borderRadius: '999px',
-            boxShadow: '0 4px 10px rgba(21, 43, 23, 0.08)',
-          }}
-        >
+        <div className="ft-banner-dots">
           {slides.map((s, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -712,7 +744,7 @@ export default function ModernHero() {
                   border: 'none',
                   padding: 0,
                   cursor: 'pointer',
-                  backgroundColor: isActive ? '#D9381E' : '#C7C0B4',
+                  backgroundColor: isActive ? '#FF6247' : 'rgba(255, 255, 255, 0.45)',
                   transition:
                     'width 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease',
                 }}
@@ -726,12 +758,12 @@ export default function ModernHero() {
             style={{
               border: 'none',
               background: 'transparent',
-              color: '#364538',
+              color: 'rgba(255, 255, 255, 0.9)',
               display: 'inline-flex',
               alignItems: 'center',
               padding: '0 2px 0 6px',
               cursor: 'pointer',
-              borderLeft: '1px solid #E5E0D8',
+              borderLeft: '1px solid rgba(255, 255, 255, 0.25)',
               marginLeft: '3px',
             }}
           >
