@@ -167,8 +167,8 @@ export default function ChatAssistant({ parrots = [] }) {
         onClick={() => { setOpen(o => !o); setUnread(0); }}
         aria-label="Open bird advisor chat"
         style={{
-          position: "fixed", bottom: "clamp(60px, 8vh, 68px)", right: "clamp(12px, 3vw, 28px)", zIndex: 490,
-          width: 50, height: 50, borderRadius: "50%",
+          position: "fixed", bottom: "clamp(14px, 2vh, 20px)", right: "clamp(12px, 2.5vw, 24px)", zIndex: 490,
+          width: 46, height: 46, borderRadius: "50%",
           background: open ? "#D9381E" : "#1B3B22",
           border: "none", cursor: "pointer",
           display: "flex", alignItems: "center", justifyContent: "center",
@@ -197,7 +197,7 @@ export default function ChatAssistant({ parrots = [] }) {
       {/* Chat window */}
       {open && (
         <div style={{
-          position: "fixed", bottom: "clamp(115px, 15vh, 130px)", right: "clamp(12px, 3vw, 28px)", zIndex: 490,
+          position: "fixed", bottom: "clamp(68px, 10vh, 78px)", right: "clamp(12px, 2.5vw, 24px)", zIndex: 490,
           width: "min(380px, calc(100vw - 24px))",
           background: "#FFFFFF",
           border: "1px solid #E2DDD3",

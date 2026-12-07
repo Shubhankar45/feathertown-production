@@ -112,11 +112,6 @@ h1,h2,h3{color:var(--forest);}
   align-items: center;
   gap: 5px;
 }
-@media (max-width: 768px) {
-  body {
-    padding-bottom: 68px;
-  }
-}
 
 @keyframes toastSlide{from{opacity:0;transform:translateX(28px) scale(.94);}to{opacity:1;transform:none;}}
 @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
@@ -251,7 +246,7 @@ h1,h2,h3{color:var(--forest);}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease-in-out;}.faq-item.open .faq-a{max-height:220px;}
 .faq-ai{padding:0 22px 18px;color:var(--oat-muted);font-size:13.5px;line-height:1.85;}
 
-.btt{position:fixed;bottom:clamp(10px, 2vw, 18px);right:clamp(12px, 3vw, 28px);z-index:500;width:42px;height:42px;border-radius:50%;background:#FFFFFF;border:1.5px solid var(--oat-border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--forest);box-shadow:var(--shadow-md);transition:opacity .3s,transform .3s var(--ease-spring);}
+.btt{position:fixed;bottom:clamp(70px, 10vh, 78px);right:clamp(12px, 2.5vw, 24px);z-index:500;width:42px;height:42px;border-radius:50%;background:#FFFFFF;border:1.5px solid var(--oat-border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--forest);box-shadow:var(--shadow-md);transition:opacity .3s,transform .3s var(--ease-spring);}
 .btt:hover{transform:translateY(-3px) scale(1.05);border-color:var(--forest);}.btt.hide{opacity:0;pointer-events:none;}
 .lf{position:absolute;pointer-events:none;opacity:.05;}
 .ig-btn{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:#fff;padding:10px 20px;border-radius:var(--r);font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(27,59,34,.2);transition:transform .25s var(--ease-spring),box-shadow .25s;}
@@ -385,14 +380,15 @@ h1,h2,h3{color:var(--forest);}
   overflow: hidden;
   text-overflow: ellipsis;
 }
-@media (min-width: 768px) {
+@media (min-width: 1080px) {
   .ft-announcement-desktop {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 500;
+    white-space: nowrap;
   }
   .ft-announcement-mobile {
     display: none;

@@ -316,7 +316,7 @@ export default function ModernHero() {
           box-sizing: border-box;
         }
         .ft-banner-copy {
-          max-width: clamp(300px, 26.5vw, 368px);
+          max-width: clamp(300px, 26.5vw, 410px);
           background: linear-gradient(
             135deg,
             rgba(12, 27, 15, 0.56) 0%,
@@ -492,19 +492,22 @@ export default function ModernHero() {
         @media (max-width: 1180px) {
           .ft-hero-section {
             height: auto;
-            min-height: calc(100dvh - var(--ft-nav-h, 118px));
+            min-height: 0;
+            padding-bottom: 12px;
           }
           .ft-store-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
           }
           .ft-full-banner {
-            min-height: clamp(270px, 38dvh, 380px);
+            flex: 0 0 auto;
+            height: clamp(290px, 41vw, 440px);
+            min-height: 290px;
           }
         }
         @media (max-width: 720px) {
           .ft-hero-section {
             height: auto;
-            min-height: calc(100dvh - var(--ft-nav-h, 82px));
+            min-height: 0;
             padding-bottom: 10px;
           }
           .ft-full-banner {
@@ -516,7 +519,7 @@ export default function ModernHero() {
           }
           .ft-banner-bg {
             position: relative;
-            height: clamp(190px, 30dvh, 260px);
+            height: clamp(185px, 29dvh, 250px);
             flex: 1 1 auto;
             order: 1;
             object-position: center center !important;
@@ -527,7 +530,7 @@ export default function ModernHero() {
           .ft-banner-inner {
             order: 2;
             flex: 0 0 auto;
-            padding: 12px 14px 36px;
+            padding: 12px 14px 44px;
             background-color: #FAF8F5;
           }
           .ft-banner-copy {
@@ -586,6 +589,21 @@ export default function ModernHero() {
             font-size: 0.72rem;
             padding: 7px 10px;
             margin-top: 8px;
+          }
+        }
+        @media (max-width: 480px) {
+          .ft-banner-inner {
+            padding: 12px 12px 44px;
+          }
+          .ft-banner-cta-primary,
+          .ft-banner-cta-secondary {
+            padding: 7px 12px;
+            font-size: 0.74rem;
+          }
+        }
+        @media (max-width: 359px) {
+          .ft-store-grid {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>

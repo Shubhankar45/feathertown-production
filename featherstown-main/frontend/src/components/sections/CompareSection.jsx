@@ -225,9 +225,9 @@ export default function CompareSection({ parrots = [], standalone = false }) {
           display: "grid",
           gridTemplateColumns:
             selected.length === 0
-              ? "repeat(auto-fill, minmax(280px, 1fr))"
-              : `repeat(${Math.min(selected.length + (selected.length < 3 ? 1 : 0), 3)}, 1fr)`,
-          gap: 20,
+              ? "repeat(auto-fill, minmax(min(100%, 280px), 1fr))"
+              : "repeat(auto-fit, minmax(min(100%, 250px), 1fr))",
+          gap: "clamp(14px, 2vw, 20px)",
           marginBottom: 24,
         }}
       >
@@ -432,6 +432,7 @@ export default function CompareSection({ parrots = [], standalone = false }) {
             style={{
               display: "flex",
               alignItems: "center",
+              flexWrap: "wrap",
               gap: 8,
               borderBottom: "1px solid #E2DDD3",
               paddingBottom: 14,
@@ -468,7 +469,7 @@ export default function CompareSection({ parrots = [], standalone = false }) {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: `repeat(${selected.length}, 1fr)`,
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))",
                 gap: 16,
               }}
             >

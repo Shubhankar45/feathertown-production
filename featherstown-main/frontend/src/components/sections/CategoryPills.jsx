@@ -128,15 +128,26 @@ export default function CategoryPills() {
         }
         @media (max-width: 1240px) {
           .ft-cat-grid {
-            display: flex;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            scrollbar-width: none;
-            padding-bottom: 4px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
           }
+        }
+        @media (max-width: 639px) {
+          .ft-cat-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+          }
+        }
+        @media (max-width: 420px) {
           .ft-cat-card {
-            flex-shrink: 0;
-            min-width: 145px;
+            padding: 7px 8px;
+            gap: 7px;
+          }
+          .ft-cat-icon {
+            width: 30px !important;
+            height: 30px !important;
+          }
+          .ft-cat-label {
+            font-size: 11.5px !important;
           }
         }
       `}</style>
@@ -185,6 +196,7 @@ export default function CategoryPills() {
           return (
             <Link key={cat.id} to={cat.to} className="ft-cat-card t-btn-press">
               <div
+                className="ft-cat-icon"
                 style={{
                   width: 36,
                   height: 36,
@@ -202,6 +214,7 @@ export default function CategoryPills() {
               </div>
 
               <span
+                className="ft-cat-label"
                 style={{
                   fontSize: "12.5px",
                   fontWeight: 700,

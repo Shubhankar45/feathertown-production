@@ -164,8 +164,8 @@ export default function BestSellers() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(clamp(165px, 20vw, 255px), 1fr))",
-          gap: "clamp(10px, 1.3vw, 16px)",
+          gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, clamp(138px, 20vw, 255px)), 1fr))",
+          gap: "clamp(8px, 1.3vw, 16px)",
         }}
       >
         {products.map((prod) => {

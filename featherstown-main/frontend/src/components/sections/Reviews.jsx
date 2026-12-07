@@ -396,10 +396,8 @@ export default function Reviews({ standalone = false }) {
           style={{
             display: "flex",
             alignItems: "center",
+            flexWrap: "wrap",
             gap: 8,
-            overflowX: "auto",
-            scrollbarWidth: "none",
-            paddingBottom: 4,
             marginBottom: 24,
           }}
         >
@@ -414,9 +412,9 @@ export default function Reviews({ standalone = false }) {
                   background: active ? "#1B3B22" : "#FFFFFF",
                   color: active ? "#FAF8F5" : "#152B17",
                   border: `1.5px solid ${active ? "#1B3B22" : "#E2DDD3"}`,
-                  padding: "8px 18px",
+                  padding: "7px 14px",
                   borderRadius: 999,
-                  fontSize: 13,
+                  fontSize: 12.5,
                   fontWeight: 700,
                   cursor: "pointer",
                   whiteSpace: "nowrap",
@@ -434,8 +432,8 @@ export default function Reviews({ standalone = false }) {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))",
-            gap: "clamp(16px, 2.5vw, 24px)",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))",
+            gap: "clamp(14px, 2vw, 22px)",
             marginBottom: 36,
           }}
         >

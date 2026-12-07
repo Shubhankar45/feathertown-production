@@ -563,7 +563,7 @@ export default function Navbar() {
             padding: "0 clamp(10px, 1.4vw, 20px)",
             display: "flex",
             alignItems: "center",
-            gap: "clamp(18px, 2.2vw, 30px)",
+            gap: "clamp(12px, 1.45vw, 28px)",
           }}
         >
           {NAV_LINKS.map((link) => {
