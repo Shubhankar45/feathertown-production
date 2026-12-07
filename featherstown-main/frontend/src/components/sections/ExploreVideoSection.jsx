@@ -136,18 +136,20 @@ export default function ExploreVideoSection() {
         >
           {playing ? (
             <div style={{ position: "relative", paddingTop: "56.25%", background: "#152B17" }}>
-              <iframe
-                title="FeatherTown Aviary Tour"
-                src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
+              <video
+                src="/assets/videos/hero-parrots.mp4"
+                poster={natureImg}
+                controls
+                autoPlay
+                loop
+                playsInline
                 style={{
                   position: "absolute",
                   top: 0,
                   left: 0,
                   width: "100%",
                   height: "100%",
-                  border: "none",
+                  objectFit: "cover",
                 }}
               />
             </div>

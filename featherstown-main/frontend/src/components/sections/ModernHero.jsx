@@ -130,6 +130,8 @@ export default function ModernHero() {
         to: settings?.heroSecondaryCtaLink || '/birds',
       },
       image: slideOneImage,
+      video: '/assets/videos/hero-parrots.mp4',
+      videoType: 'video/mp4',
       imageAlt: 'Cockatiel and conure enjoying a wooden playstand and foraging toys',
       bg: '#F7F3EC',
       imgPos: 'right 28%',
@@ -172,9 +174,11 @@ export default function ModernHero() {
         to: '/accessories?category=Waterers',
       },
       image: '/assets/hero/hero-nutrition.jpg',
-      imageAlt: 'Bright green parrot beside natural fruity seed blend and wooden perch toys',
+      video: '/assets/videos/hero-cockatiel.webm',
+      videoType: 'video/webm',
+      imageAlt: 'Cockatiel enjoying fresh seed blends and natural perches',
       bg: '#F7F5F0',
-      imgPos: 'right 16%',
+      imgPos: 'right 22%',
     },
     {
       id: 'pet-birds',
@@ -193,9 +197,11 @@ export default function ModernHero() {
         to: '/quiz',
       },
       image: heroBirdsCompanion,
-      imageAlt: 'Sun conure and cockatiel perched together',
+      video: '/assets/videos/hero-macaw.webm',
+      videoType: 'video/webm',
+      imageAlt: 'Macaw and companion birds in natural light',
       bg: '#F3EEE4',
-      imgPos: '78% 26%',
+      imgPos: 'right 24%',
     },
   ];
 
@@ -204,6 +210,17 @@ export default function ModernHero() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [navHeight, setNavHeight] = useState(118);
   const sectionRef = useRef(null);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (reducedMotion) {
+      vid.pause();
+    } else {
+      vid.play?.().catch(() => {});
+    }
+  }, [activeIndex, reducedMotion]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -519,13 +536,31 @@ export default function ModernHero() {
         onFocus={() => setIsPaused(true)}
         onBlur={() => setIsPaused(false)}
       >
-        <img
-          key={activeSlide.id}
-          src={activeSlide.image}
-          alt={activeSlide.imageAlt}
-          className="ft-banner-bg"
-          style={{ objectPosition: activeSlide.imgPos }}
-        />
+        {activeSlide.video && !reducedMotion ? (
+          <video
+            key={activeSlide.id}
+            ref={videoRef}
+            poster={activeSlide.image}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={activeSlide.imageAlt}
+            className="ft-banner-bg"
+            style={{ objectPosition: activeSlide.imgPos }}
+          >
+            <source src={activeSlide.video} type={activeSlide.videoType || 'video/mp4'} />
+          </video>
+        ) : (
+          <img
+            key={activeSlide.id}
+            src={activeSlide.image}
+            alt={activeSlide.imageAlt}
+            className="ft-banner-bg"
+            style={{ objectPosition: activeSlide.imgPos }}
+          />
+        )}
 
         <div aria-hidden="true" className="ft-banner-scrim" />
 
