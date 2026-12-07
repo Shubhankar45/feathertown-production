@@ -81,7 +81,7 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
             </span>
             <h2
               style={{
-                fontSize: "clamp(24px, 3.5vw, 34px)",
+                fontSize: "clamp(19px, 1.9vw, 24px)",
                 fontWeight: 800,
                 color: "#152B17",
                 lineHeight: 1.2,

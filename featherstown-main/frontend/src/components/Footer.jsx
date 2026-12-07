@@ -381,8 +381,8 @@ export default function Footer() {
             <div
               style={{
                 fontFamily: "Outfit, system-ui, sans-serif",
-                fontSize: "clamp(22px, 2.2vw, 28px)",
-                fontWeight: 900,
+                fontSize: "clamp(17px, 1.6vw, 21px)",
+                fontWeight: 800,
                 lineHeight: 1.25,
                 color: "#1B3B22",
                 letterSpacing: "-0.015em",

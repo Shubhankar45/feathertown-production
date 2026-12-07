@@ -65,7 +65,7 @@ export default function Home() {
         style={{
           background: "#FAF8F5",
           borderTop: "1px solid #E2DDD3",
-          padding: "clamp(24px, 3vw, 40px) clamp(10px, 1.4vw, 20px)",
+          padding: "clamp(20px, 2.6vw, 32px) clamp(10px, 1.4vw, 20px)",
         }}
       >
         <BirdQuiz parrots={birds} />

@@ -67,11 +67,11 @@ export default function About() {
 
             <h2
               style={{
-                fontSize: "clamp(24px, 3.5vw, 36px)",
+                fontSize: "clamp(20px, 2vw, 26px)",
                 fontWeight: 800,
                 color: "#152B17",
                 lineHeight: 1.2,
-                marginBottom: 16,
+                marginBottom: 12,
               }}
             >
               {title}

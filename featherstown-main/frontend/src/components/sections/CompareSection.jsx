@@ -204,11 +204,11 @@ export default function CompareSection({ parrots = [], standalone = false }) {
           </div>
           <h2
             style={{
-              fontSize: "clamp(26px, 3.4vw, 38px)",
-              fontWeight: 900,
+              fontSize: "clamp(19px, 1.9vw, 24px)",
+              fontWeight: 800,
               color: "#152B17",
-              letterSpacing: "-0.025em",
-              margin: "0 0 8px 0",
+              letterSpacing: "-0.02em",
+              margin: "0 0 6px 0",
             }}
           >
             Compare Parrot Breeds

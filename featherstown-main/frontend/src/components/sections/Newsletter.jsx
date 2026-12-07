@@ -94,11 +94,11 @@ export default function Newsletter() {
         <div
           className="hidden md:flex"
           style={{
-            width: 110,
-            height: 110,
+            width: 84,
+            height: 84,
             borderRadius: "50%",
             overflow: "hidden",
-            border: "3px solid #FFFFFF",
+            border: "2.5px solid #FFFFFF",
             boxShadow: "0 6px 18px rgba(0,0,0,0.06)",
             flexShrink: 0,
           }}
@@ -115,27 +115,27 @@ export default function Newsletter() {
           style={{
             flex: 1,
             textAlign: "center",
-            maxWidth: 580,
+            maxWidth: 540,
             margin: "0 auto",
           }}
         >
           <h2
             style={{
-              fontSize: "clamp(26px, 3.4vw, 38px)",
-              fontWeight: 900,
+              fontSize: "clamp(19px, 1.9vw, 24px)",
+              fontWeight: 800,
               color: "#152B17",
-              letterSpacing: "-0.025em",
-              margin: "0 0 8px 0",
+              letterSpacing: "-0.02em",
+              margin: "0 0 6px 0",
             }}
           >
             Get 10% Off Your First Pet Shop Order
           </h2>
           <p
             style={{
-              fontSize: "clamp(13.5px, 1.1vw, 15px)",
+              fontSize: 13,
               color: "#736B5E",
-              margin: "0 0 24px 0",
-              lineHeight: 1.5,
+              margin: "0 0 16px 0",
+              lineHeight: 1.45,
             }}
           >
             Join the FeatherTown club for exclusive member deals, pet care tips, and fresh weekly arrivals.
@@ -235,11 +235,11 @@ export default function Newsletter() {
         >
           <div
             style={{
-              width: 110,
-              height: 110,
+              width: 84,
+              height: 84,
               borderRadius: "50%",
               overflow: "hidden",
-              border: "3px solid #FFFFFF",
+              border: "2.5px solid #FFFFFF",
               boxShadow: "0 6px 18px rgba(0,0,0,0.06)",
             }}
           >

@@ -267,7 +267,7 @@ export default function Reviews({ standalone = false }) {
           <div style={{ textAlign: "center", paddingRight: "clamp(0px, 2vw, 24px)" }}>
             <div
               style={{
-                fontSize: "clamp(44px, 5vw, 56px)",
+                fontSize: "clamp(32px, 3.4vw, 40px)",
                 fontWeight: 900,
                 color: "#1B3B22",
                 lineHeight: 1,

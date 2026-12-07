@@ -173,19 +173,19 @@ export default function AccessoryDetails() {
 
             <h1
               style={{
-                fontSize: "clamp(22px, 3.2vw, 32px)",
+                fontSize: "clamp(20px, 2.1vw, 26px)",
                 fontWeight: 800,
                 color: "#152B17",
-                lineHeight: 1.25,
-                marginBottom: 12,
+                lineHeight: 1.2,
+                marginBottom: 10,
               }}
             >
               {item.name}
             </h1>
 
             {/* Price Box */}
-            <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 16 }}>
-              <span style={{ fontSize: 30, fontWeight: 900, color: "#1B3B22" }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 14 }}>
+              <span style={{ fontSize: 22, fontWeight: 800, color: "#1B3B22" }}>
                 ₹{item.price?.toLocaleString("en-IN")}
               </span>
               {item.mrp && item.mrp > item.price && (

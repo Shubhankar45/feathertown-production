@@ -115,14 +115,14 @@ const quizEditorialStyles = `
 .ed-quiz-layout {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 20px;
   width: 100%;
 }
 @media (min-width: 960px) {
   .ed-quiz-layout {
     display: grid;
-    grid-template-columns: minmax(320px, 420px) 1fr;
-    gap: 48px;
+    grid-template-columns: minmax(270px, 340px) 1fr;
+    gap: 24px;
     align-items: start;
   }
 }
@@ -130,9 +130,9 @@ const quizEditorialStyles = `
 .ed-quiz-box {
   background: #FFFFFF;
   border: 1px solid #E2DDD3;
-  border-radius: 24px;
-  box-shadow: 0 10px 32px rgba(21, 43, 23, 0.05);
-  padding: clamp(24px, 4vw, 40px);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(21, 43, 23, 0.04);
+  padding: clamp(16px, 2vw, 24px);
   width: 100%;
   position: relative;
 }
@@ -141,34 +141,34 @@ const quizEditorialStyles = `
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   width: 100%;
-  padding: 16px 20px;
-  border-radius: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
   background: #FAF8F5;
-  border: 1.5px solid #E2DDD3;
+  border: 1px solid #E2DDD3;
   cursor: pointer;
   text-align: left;
   font-family: 'Outfit', sans-serif;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
 }
 .ed-quiz-opt:hover {
   border-color: #1B3B22;
   background: #E7EFE8;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 .ed-quiz-opt.active {
   background: #E7EFE8;
   border-color: #1B3B22;
-  box-shadow: 0 4px 16px rgba(27, 59, 34, 0.12);
+  box-shadow: 0 4px 12px rgba(27, 59, 34, 0.1);
 }
 
 .ed-radio-mark {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  border: 1.5px solid #E2DDD3;
+  border: 1.5px solid #D5CFC4;
   background: #FFFFFF;
   display: flex;
   align-items: center;
@@ -185,26 +185,26 @@ const quizEditorialStyles = `
   background: #D9381E;
   color: #FFFFFF;
   border: none;
-  padding: 12px 26px;
+  padding: 10px 20px;
   border-radius: 999px;
   font-family: 'Outfit', sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: all 0.22s ease;
+  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  box-shadow: 0 4px 14px rgba(217, 56, 30, 0.3);
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(217, 56, 30, 0.24);
 }
 .ed-btn-next:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(217, 56, 30, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(217, 56, 30, 0.32);
 }
 .ed-btn-next:disabled {
-  background: #FAF8F5;
+  background: #F4F1EC;
   color: #736B5E;
   cursor: not-allowed;
   box-shadow: none;
@@ -213,11 +213,11 @@ const quizEditorialStyles = `
 .ed-btn-back {
   background: #FFFFFF;
   color: #152B17;
-  border: 1.5px solid #E2DDD3;
-  padding: 13px 22px;
+  border: 1px solid #E2DDD3;
+  padding: 9px 18px;
   border-radius: 999px;
   font-family: 'Outfit', sans-serif;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -283,15 +283,13 @@ export default function BirdQuiz({ parrots = [] }) {
 
   return (
     <section
-      id="quiz"
+      id="quiz-inner"
       style={{
-        background: "#F8FAFC",
-        padding: "clamp(24px, 3vw, 40px) clamp(10px, 1.4vw, 20px)",
+        background: "transparent",
+        padding: 0,
         position: "relative",
-        overflow: "hidden",
         width: "100%",
-        fontFamily: "'Outfit', sans-serif",
-        borderBottom: "1px solid #E2E8F0",
+        fontFamily: "Outfit, system-ui, sans-serif",
       }}
     >
       <style>{quizEditorialStyles}</style>
@@ -477,38 +475,39 @@ export default function BirdQuiz({ parrots = [] }) {
       ) : (
         /* Full-Width 2-Column Split Question Stepper */
         <div className="ed-quiz-layout">
-          {/* Left Column: Editorial Guidance & Live Spec Tracker */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          {/* Left Column: Guidance & Live Spec Tracker */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div>
               <div
                 style={{
-                  fontSize: 11.5,
+                  fontSize: 10.5,
                   fontWeight: 800,
-                  letterSpacing: "0.14em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
                   color: "#1B3B22",
-                  marginBottom: 10,
+                  marginBottom: 6,
                 }}
               >
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 5, verticalAlign: "middle", marginRight: 4 }}><Compass size={13} /></span> 60-Second Pet Finder &bull; Step {currentStep.num} of 06
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 4, verticalAlign: "middle", marginRight: 4 }}><Compass size={12} /></span> 60-Second Pet Finder &bull; Step {currentStep.num} of 06
               </div>
 
               <h2
                 style={{
                   fontFamily: "Outfit, system-ui, sans-serif",
-                  fontSize: "clamp(28px, 4vw, 44px)",
+                  fontSize: "clamp(19px, 1.9vw, 24px)",
                   fontWeight: 800,
                   color: "#152B17",
                   lineHeight: 1.15,
-                  marginBottom: 12,
+                  letterSpacing: "-0.02em",
+                  margin: "0 0 6px 0",
                 }}
               >
                 Find Your Perfect{" "}
                 <span style={{ color: "#1B3B22" }}>Pet Match</span>
               </h2>
 
-              <p style={{ fontSize: 14.5, color: "#736B5E", lineHeight: 1.65, margin: 0 }}>
-                Answer 6 quick questions about your home, budget, and daily routine — we&apos;ll recommend the happiest pet bird for your family.
+              <p style={{ fontSize: 13, color: "#736B5E", lineHeight: 1.5, margin: 0 }}>
+                Answer 6 quick questions about your home, budget, and routine to match your ideal bird.
               </p>
             </div>
 
@@ -517,16 +516,16 @@ export default function BirdQuiz({ parrots = [] }) {
               style={{
                 background: "#FFFFFF",
                 border: "1px solid #E2DDD3",
-                borderRadius: "20px",
-                padding: "20px 22px",
-                boxShadow: "0 4px 16px rgba(21, 43, 23, 0.04)",
+                borderRadius: 14,
+                padding: "14px 16px",
+                boxShadow: "0 2px 10px rgba(21, 43, 23, 0.03)",
               }}
             >
-              <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#1B3B22", marginBottom: 14 }}>
-                Your Quiz Selections:
+              <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase", color: "#1B3B22", marginBottom: 10 }}>
+                Your Quiz Selections
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 13 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 7, fontSize: 12 }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
                   <span style={{ color: "#736B5E" }}>Budget:</span>
                   <span style={{ fontWeight: 700, color: answers.budget ? "#152B17" : "#736B5E" }}>
@@ -558,35 +557,35 @@ export default function BirdQuiz({ parrots = [] }) {
           {/* Right Column: Question Card */}
           <div className="ed-quiz-box">
             {loading ? (
-              <div style={{ textAlign: "center", padding: "48px 16px", animation: "edFadeUp 0.3s ease both" }}>
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontStyle: "italic", color: "#1B3B22", marginBottom: 8 }}>
+              <div style={{ textAlign: "center", padding: "32px 16px", animation: "edFadeUp 0.3s ease both" }}>
+                <div style={{ fontFamily: "Outfit, system-ui, sans-serif", fontSize: 20, fontWeight: 800, color: "#1B3B22", marginBottom: 6 }}>
                   Finding Your Best Pet Match...
                 </div>
-                <p style={{ fontSize: 13.5, color: "#736B5E", maxWidth: 360, margin: "0 auto" }}>
+                <p style={{ fontSize: 13, color: "#736B5E", maxWidth: 360, margin: "0 auto" }}>
                   Checking personality traits and care compatibility across {parrots.length || "our"} pet breeds.
                 </p>
               </div>
             ) : (
               <div key={step} style={{ animation: "edScaleIn 0.3s ease both" }}>
                 {/* Stepper Header */}
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
                   <span
                     style={{
-                      fontFamily: "'Cormorant Garamond', serif",
-                      fontSize: 18,
-                      fontWeight: 700,
+                      fontFamily: "Outfit, system-ui, sans-serif",
+                      fontSize: 12.5,
+                      fontWeight: 800,
                       color: "#1B3B22",
                     }}
                   >
-                    Criteria {currentStep.num} / 06
+                    Step {currentStep.num} / 06
                   </span>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: "#736B5E" }}>
+                  <span style={{ fontSize: 11.5, fontWeight: 600, color: "#736B5E" }}>
                     {pct}% Completed
                   </span>
                 </div>
 
                 {/* Progress Line */}
-                <div style={{ height: 3, background: "#E2DDD3", borderRadius: 999, overflow: "hidden", marginBottom: 24, position: "relative" }}>
+                <div style={{ height: 3, background: "#E2DDD3", borderRadius: 999, overflow: "hidden", marginBottom: 14, position: "relative" }}>
                   <div
                     style={{
                       position: "absolute",
@@ -601,26 +600,34 @@ export default function BirdQuiz({ parrots = [] }) {
                 </div>
 
                 {/* Question */}
-                <div style={{ marginBottom: 24 }}>
+                <div style={{ marginBottom: 14 }}>
                   <h3
                     style={{
-                      fontFamily: "'Cormorant Garamond', Georgia, serif",
-                      fontSize: "clamp(24px, 3.2vw, 32px)",
-                      fontWeight: 600,
+                      fontFamily: "Outfit, system-ui, sans-serif",
+                      fontSize: "clamp(17px, 1.6vw, 21px)",
+                      fontWeight: 800,
                       color: "#152B17",
-                      lineHeight: 1.15,
-                      marginBottom: 6,
+                      lineHeight: 1.2,
+                      marginBottom: 4,
+                      marginTop: 0,
                     }}
                   >
                     {currentStep.question}
                   </h3>
-                  <p style={{ fontSize: 13.5, color: "#736B5E", margin: 0 }}>
+                  <p style={{ fontSize: 12.5, color: "#736B5E", margin: 0 }}>
                     {currentStep.subtitle}
                   </p>
                 </div>
 
-                {/* Options List */}
-                <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 28 }}>
+                {/* Options Grid */}
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                    gap: 8,
+                    marginBottom: 18,
+                  }}
+                >
                   {currentStep.options.map((opt) => {
                     const isSelected = answers[currentStep.id] === opt.value;
                     return (
@@ -631,11 +638,11 @@ export default function BirdQuiz({ parrots = [] }) {
                         onClick={() => selectOption(currentStep.id, opt.value)}
                       >
                         <div>
-                          <div style={{ fontSize: 14.5, fontWeight: 700, color: isSelected ? "#1B3B22" : "#152B17" }}>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: isSelected ? "#1B3B22" : "#152B17" }}>
                             {opt.label}
                           </div>
                           {opt.desc && (
-                            <div style={{ fontSize: 12, color: "#736B5E", marginTop: 2 }}>
+                            <div style={{ fontSize: 11.5, color: "#736B5E", marginTop: 1 }}>
                               {opt.desc}
                             </div>
                           )}

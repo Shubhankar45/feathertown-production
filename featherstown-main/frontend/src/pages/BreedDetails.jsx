@@ -581,7 +581,7 @@ export default function BreedDetails() {
             {/* Name */}
             <h1
               style={{
-                fontSize: "clamp(28px, 4vw, 38px)",
+                fontSize: "clamp(20px, 2.2vw, 26px)",
                 fontWeight: 800,
                 color: T.dark,
                 lineHeight: 1.15,
