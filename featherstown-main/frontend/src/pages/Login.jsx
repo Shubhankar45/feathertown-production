@@ -403,21 +403,21 @@ export default function Login({ defaultTab = "login" }) {
           width: "100%",
           maxWidth: 440,
           background: "#FFFFFF",
-          borderRadius: 22,
+          borderRadius: 16,
           border: "1px solid #E2DDD3",
           boxShadow: "0 12px 36px rgba(27, 59, 34, 0.06), 0 1px 3px rgba(0,0,0,0.02)",
-          padding: "clamp(22px, 3vh, 32px) clamp(20px, 4vw, 32px)",
+          padding: "clamp(18px, 2.5vh, 26px) clamp(18px, 3vw, 26px)",
           boxSizing: "border-box",
           position: "relative",
         }}
       >
         {/* Brand Header */}
-        <div style={{ textAlign: "center", marginBottom: 18 }}>
-          <div style={{ display: "inline-flex", alignItems: "baseline", lineHeight: 1, marginBottom: 6 }}>
+        <div style={{ textAlign: "center", marginBottom: 14 }}>
+          <div style={{ display: "inline-flex", alignItems: "baseline", lineHeight: 1, marginBottom: 4 }}>
             <span
               style={{
                 fontFamily: "Outfit, system-ui, sans-serif",
-                fontSize: 27,
+                fontSize: 22,
                 fontWeight: 900,
                 color: "#1B3B22",
                 letterSpacing: "-0.025em",
@@ -428,7 +428,7 @@ export default function Login({ defaultTab = "login" }) {
             <span
               style={{
                 fontFamily: "Outfit, system-ui, sans-serif",
-                fontSize: 27,
+                fontSize: 22,
                 fontWeight: 900,
                 color: "#D9381E",
                 letterSpacing: "-0.025em",
@@ -439,7 +439,7 @@ export default function Login({ defaultTab = "login" }) {
             <span
               style={{
                 fontFamily: "Outfit, system-ui, sans-serif",
-                fontSize: 27,
+                fontSize: 22,
                 fontWeight: 900,
                 color: "#D9381E",
               }}

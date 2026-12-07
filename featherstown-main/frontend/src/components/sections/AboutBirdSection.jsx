@@ -10,7 +10,7 @@ export default function AboutBirdSection() {
       id="about"
       style={{
         background: "#FAF8F5",
-        padding: "clamp(56px, 7vw, 96px) clamp(16px, 4vw, 64px)",
+        padding: "clamp(24px, 3vw, 40px) clamp(10px, 1.4vw, 20px)",
         position: "relative",
         overflow: "hidden",
         borderTop: "1px solid #E2DDD3",
@@ -114,12 +114,12 @@ export default function AboutBirdSection() {
           {/* Headline */}
           <h2
             style={{
-              fontSize: "clamp(30px, 4vw, 48px)",
-              fontWeight: 900,
-              lineHeight: 1.08,
-              letterSpacing: "-0.025em",
+              fontSize: "clamp(19px, 1.9vw, 24px)",
+              fontWeight: 800,
+              lineHeight: 1.15,
+              letterSpacing: "-0.02em",
               color: "#152B17",
-              margin: "0 0 16px 0",
+              margin: "0 0 12px 0",
             }}
           >
             Know more <br />

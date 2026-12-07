@@ -22,8 +22,8 @@ export default function OrderSuccess() {
           className="rv-scale ft-card-lift"
           style={{
             background: "#FFFFFF",
-            borderRadius: 28,
-            padding: "clamp(24px, 4vw, 44px) clamp(16px, 4vw, 32px)",
+            borderRadius: 16,
+            padding: "clamp(20px, 3vw, 32px)",
             border: "1px solid #E2DDD3",
             boxShadow: "0 12px 32px rgba(27, 59, 34, 0.06)",
           }}
@@ -31,8 +31,8 @@ export default function OrderSuccess() {
           <div
             className="ft-animate-float"
             style={{
-              width: 72,
-              height: 72,
+              width: 56,
+              height: 56,
               borderRadius: "50%",
               background: "#E7EFE8",
               border: "1px solid #B8D4BA",
@@ -40,14 +40,14 @@ export default function OrderSuccess() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              margin: "0 auto 20px",
+              margin: "0 auto 14px",
               boxShadow: "0 4px 16px rgba(27, 59, 34, 0.12)",
             }}
           >
-            <CheckCircle2 size={36} strokeWidth={2.2} />
+            <CheckCircle2 size={28} strokeWidth={2.2} />
           </div>
 
-          <h2 style={{ fontSize: 24, fontWeight: 900, color: "#152B17", marginBottom: 12 }}>
+          <h2 style={{ fontSize: 20, fontWeight: 800, color: "#152B17", marginBottom: 10 }}>
             Thank You for Your Order!
           </h2>
 

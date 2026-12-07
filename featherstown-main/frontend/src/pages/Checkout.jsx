@@ -235,13 +235,13 @@ export default function Checkout() {
             className="rv-left ft-card-lift"
             style={{
               background: "#FFFFFF",
-              borderRadius: 28,
-              padding: "clamp(20px, 4vw, 36px) clamp(16px, 4vw, 32px)",
+              borderRadius: 16,
+              padding: "clamp(18px, 2.5vw, 26px)",
               border: "1px solid #E2E8F0",
               boxShadow: "0 2px 10px rgba(15, 23, 42, 0.04)",
             }}
           >
-            <h3 style={{ fontSize: 20, fontWeight: 800, color: "#0F172A", marginBottom: 20 }}>
+            <h3 style={{ fontSize: 17, fontWeight: 800, color: "#0F172A", marginBottom: 14 }}>
               1. Shipping Address
             </h3>
 
@@ -294,7 +294,7 @@ export default function Checkout() {
               </div>
 
               {/* Payment Method Selector */}
-              <h3 style={{ fontSize: 20, fontWeight: 800, color: "#0F172A", marginBottom: 16 }}>
+              <h3 style={{ fontSize: 17, fontWeight: 800, color: "#0F172A", marginBottom: 12 }}>
                 2. Payment Method
               </h3>
 

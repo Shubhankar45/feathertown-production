@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { CheckCircle2, MessageCircle, MapPin, Mail, Phone } from "lucide-react";
+import { CheckCircle2, MessageCircle, MapPin, Mail, Phone, Clock } from "lucide-react";
 import PageBanner from "../components/PageBanner";
 import SEOHead from "../components/SEOHead";
 import { toast } from "../components/ui/Toast";
@@ -104,13 +104,13 @@ export default function Contact() {
               className="ft-card-lift"
               style={{
                 background: "#FFFFFF",
-                borderRadius: 24,
-                padding: "clamp(20px, 4vw, 32px) clamp(16px, 4vw, 28px)",
+                borderRadius: 16,
+                padding: "clamp(18px, 2.5vw, 24px)",
                 border: "1px solid #E2DDD3",
                 boxShadow: "0 2px 10px rgba(27, 59, 34, 0.04)",
               }}
             >
-              <h3 style={{ fontSize: 20, fontWeight: 700, color: "#152B17", marginBottom: 20 }}>
+              <h3 style={{ fontSize: 17, fontWeight: 800, color: "#152B17", marginBottom: 16 }}>
                 Avian Consultation &amp; Care
               </h3>
 
@@ -152,7 +152,7 @@ export default function Contact() {
                 </div>
 
                 <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                  <span style={{ fontSize: 20 }}>⏰</span>
+                  <Clock size={20} color="#1B3B22" strokeWidth={2.2} />
                   <div>
                     <div style={{ fontSize: 12, color: "#736B5E", fontWeight: 700, textTransform: "uppercase" }}>Hours</div>
                     <div style={{ fontSize: 14, fontWeight: 600, color: "#152B17", marginTop: 2 }}>
@@ -198,13 +198,13 @@ export default function Contact() {
             className="rv-right ft-card-lift"
             style={{
               background: "#FFFFFF",
-              borderRadius: 24,
-              padding: "clamp(20px, 4vw, 32px) clamp(16px, 4vw, 32px)",
+              borderRadius: 16,
+              padding: "clamp(18px, 2.5vw, 24px)",
               border: "1px solid #E2DDD3",
               boxShadow: "0 2px 10px rgba(27, 59, 34, 0.04)",
             }}
           >
-            <h3 style={{ fontSize: 20, fontWeight: 700, color: "#152B17", marginBottom: 6 }}>
+            <h3 style={{ fontSize: 17, fontWeight: 800, color: "#152B17", marginBottom: 4 }}>
               Send an Avian Query
             </h3>
             <p style={{ fontSize: 13.5, color: "#736B5E", marginBottom: 24 }}>

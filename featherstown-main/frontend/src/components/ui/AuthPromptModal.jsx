@@ -90,11 +90,11 @@ export default function AuthPromptModal({
 
         <h3
           style={{
-            fontFamily: "Cormorant Garamond, serif",
-            fontSize: 24,
-            fontWeight: 700,
+            fontFamily: "Outfit, system-ui, sans-serif",
+            fontSize: 20,
+            fontWeight: 800,
             color: "#1B3B22",
-            margin: "0 0 10px",
+            margin: "0 0 8px",
             lineHeight: 1.2,
           }}
         >

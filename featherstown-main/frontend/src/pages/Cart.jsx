@@ -30,15 +30,15 @@ export default function Cart() {
             className="rv-scale"
             style={{
               textAlign: "center",
-              padding: "60px 24px",
+              padding: "40px 20px",
               background: "#FFFFFF",
-              borderRadius: 28,
+              borderRadius: 16,
               border: "1px solid #E2DDD3",
               boxShadow: "0 2px 10px rgba(27, 59, 34, 0.04)",
             }}
           >
-            <div className="ft-animate-float" style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}><ShoppingBag size={52} color="#1B3B22" strokeWidth={1.8} /></div>
-            <h3 style={{ fontSize: 22, fontWeight: 800, color: "#152B17", marginBottom: 8 }}>
+            <div className="ft-animate-float" style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><ShoppingBag size={42} color="#1B3B22" strokeWidth={1.8} /></div>
+            <h3 style={{ fontSize: 18, fontWeight: 800, color: "#152B17", marginBottom: 6 }}>
               Your cart is empty
             </h3>
             <p style={{ color: "#736B5E", fontSize: 14, marginBottom: 24, maxWidth: 380, margin: "0 auto 24px" }}>

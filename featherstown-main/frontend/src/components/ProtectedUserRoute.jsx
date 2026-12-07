@@ -60,11 +60,11 @@ export default function ProtectedUserRoute({ children, requiredAction = "access 
 
         <h1
           style={{
-            fontFamily: "Cormorant Garamond, serif",
-            fontSize: 28,
-            fontWeight: 700,
+            fontFamily: "Outfit, system-ui, sans-serif",
+            fontSize: 21,
+            fontWeight: 800,
             color: "#1B3B22",
-            margin: "0 0 10px",
+            margin: "0 0 8px",
             lineHeight: 1.2,
           }}
         >

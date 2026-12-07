@@ -15,7 +15,7 @@ export default function CTASection() {
       <Leaf style={{ width: 150, bottom: "-8%", right: "-2%", transform: "rotate(20deg)" }} />
       <div className="rv" style={{ position: "relative", zIndex: 1 }}>
         <span className="stag">Get in Touch</span>
-        <h2 style={{ fontFamily: "var(--font-d)", fontSize: "clamp(24px,4.2vw,58px)", fontWeight: 500, color: "var(--cream)", margin: "10px 0 12px", lineHeight: 1.07 }}>
+        <h2 style={{ fontFamily: "Outfit, system-ui, sans-serif", fontSize: "clamp(20px, 2.2vw, 26px)", fontWeight: 800, color: "var(--cream)", margin: "8px 0 10px", lineHeight: 1.15 }}>
           Need Help Choosing the<br /><span style={{ color: "var(--leaf)", fontStyle: "italic" }}>Right Bird?</span>
         </h2>
         <p style={{ color: "var(--fog)", fontSize: 14.5, maxWidth: 400, margin: "0 auto 34px", lineHeight: 1.85 }}>

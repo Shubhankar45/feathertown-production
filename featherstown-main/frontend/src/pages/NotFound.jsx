@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Feather } from "lucide-react";
 import SEOHead from "../components/SEOHead";
 
 export default function NotFound() {
@@ -38,8 +39,8 @@ export default function NotFound() {
           width: "100%",
           textAlign: "center",
           background: "#FFFFFF",
-          borderRadius: 28,
-          padding: "clamp(24px, 4vw, 48px) clamp(16px, 4vw, 36px)",
+          borderRadius: 16,
+          padding: "clamp(20px, 3vw, 32px)",
           boxShadow: "0 12px 32px rgba(27, 59, 34, 0.06)",
           border: "1px solid #E2DDD3",
         }}
@@ -47,12 +48,18 @@ export default function NotFound() {
         <div
           className="ft-animate-float"
           style={{
-            fontSize: 72,
-            lineHeight: 1,
-            marginBottom: 16,
+            width: 60,
+            height: 60,
+            borderRadius: "50%",
+            background: "#E7EFE8",
+            border: "1px solid #B8D4BA",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            margin: "0 auto 14px",
           }}
         >
-          
+          <Feather size={28} color="#1B3B22" strokeWidth={2.2} />
         </div>
 
         <div
@@ -75,11 +82,11 @@ export default function NotFound() {
 
         <h1
           style={{
-            fontSize: "clamp(26px, 3.8vw, 38px)",
-            fontWeight: 900,
+            fontSize: "clamp(20px, 2vw, 25px)",
+            fontWeight: 800,
             color: "#152B17",
             lineHeight: 1.2,
-            marginBottom: 12,
+            marginBottom: 8,
           }}
         >
           Looks Like This Bird Has Flown Away!

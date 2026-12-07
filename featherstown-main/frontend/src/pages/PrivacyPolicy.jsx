@@ -41,7 +41,7 @@ export default function PrivacyPolicy() {
           </div>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               1. Introduction &amp; Scope
             </h2>
             <p>
@@ -50,7 +50,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               2. Information We Collect
             </h2>
             <p style={{ marginBottom: 10 }}>We only gather information necessary to fulfill orders and provide lifetime bird guidance:</p>
@@ -63,7 +63,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               3. Payment Security &amp; Razorpay Processing
             </h2>
             <p>
@@ -72,7 +72,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               4. Cookies &amp; Tracking Technologies
             </h2>
             <p>
@@ -87,7 +87,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               5. Third-Party Sharing &amp; Anti-Spam Guarantee
             </h2>
             <p>
@@ -96,7 +96,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               6. Your Rights &amp; Data Deletion
             </h2>
             <p>
@@ -105,7 +105,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               7. Grievance Redressal &amp; Contact
             </h2>
             <p>

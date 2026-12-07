@@ -139,7 +139,7 @@ export default function About() {
         {/* 4 Pillars Grid */}
         <div style={{ marginBottom: 48 }}>
           <div style={{ textAlign: "center", marginBottom: 28 }}>
-            <h3 style={{ fontSize: "clamp(22px, 3vw, 28px)", fontWeight: 800, color: "#152B17" }}>
+            <h3 style={{ fontSize: "clamp(19px, 1.9vw, 24px)", fontWeight: 800, color: "#152B17" }}>
               The Four FeatherTown Commitments
             </h3>
             <p style={{ fontSize: 14, color: "#736B5E", marginTop: 4 }}>

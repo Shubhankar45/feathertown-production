@@ -593,7 +593,7 @@ export default function BreedDetails() {
 
             {/* Price */}
             <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 16 }}>
-              <span style={{ fontSize: 26, fontWeight: 800, color: "#D9381E" }}>
+              <span style={{ fontSize: 21, fontWeight: 800, color: "#D9381E" }}>
                 {parrot.price}
               </span>
               <span style={{ fontSize: 12, color: T.muted }}>*Hand-tamed starting price</span>

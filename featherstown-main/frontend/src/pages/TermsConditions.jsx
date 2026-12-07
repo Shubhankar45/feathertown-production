@@ -39,7 +39,7 @@ export default function TermsConditions() {
           </div>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               1. Acceptance of Terms
             </h2>
             <p>
@@ -48,7 +48,7 @@ export default function TermsConditions() {
           </section>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               2. Ethical Bird Companionship &amp; Live Pet Policy
             </h2>
             <p style={{ marginBottom: 10 }}>FeatherTown operates with the highest standards of animal welfare:</p>
@@ -60,7 +60,7 @@ export default function TermsConditions() {
           </section>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               3. Accessories, Cages &amp; Seed Orders
             </h2>
             <p style={{ marginBottom: 10 }}>For all online accessory and food store orders:</p>
@@ -72,7 +72,7 @@ export default function TermsConditions() {
           </section>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               4. Return &amp; Refund Policy
             </h2>
             <p>
@@ -81,7 +81,7 @@ export default function TermsConditions() {
           </section>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               5. Intellectual Property
             </h2>
             <p>
@@ -90,7 +90,7 @@ export default function TermsConditions() {
           </section>
 
           <section style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               6. Limitation of Liability &amp; Governing Law
             </h2>
             <p>
@@ -99,7 +99,7 @@ export default function TermsConditions() {
           </section>
 
           <section>
-            <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--cream)", marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: "var(--cream)", marginBottom: 8 }}>
               7. Questions &amp; Support
             </h2>
             <p>

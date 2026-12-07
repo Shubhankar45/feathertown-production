@@ -223,16 +223,16 @@ export default function TrackOrder() {
                   <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#EAF2EC", color: "#1B3B22", padding: "4px 10px", borderRadius: 99, fontSize: 11.5, fontWeight: 800, marginBottom: 8 }}>
                     <ShieldCheck size={13} color="#166534" /> Verified FeatherTown Order
                   </div>
-                  <h2 style={{ fontSize: 20, fontWeight: 900, color: "#1B3B22", margin: 0 }}>
+                  <h2 style={{ fontSize: 18, fontWeight: 800, color: "#1B3B22", margin: 0 }}>
                     Order #{ord.orderNumber || ord.id.slice(-8).toUpperCase()}
                   </h2>
-                  <div style={{ fontSize: 12.5, color: "#64748B", marginTop: 4 }}>
+                  <div style={{ fontSize: 12, color: "#64748B", marginTop: 3 }}>
                     Placed on {safeFormatDate(ord.createdAt)} • Recipient: <strong style={{ color: "#0F172A" }}>{ord.customer?.name}</strong> ({ord.customer?.city || "India"})
                   </div>
                 </div>
 
                 <div style={{ textAlign: "right" }}>
-                  <div style={{ fontSize: 20, fontWeight: 900, color: "#1B3B22" }}>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: "#1B3B22" }}>
                     ₹{Number(ord.amount || 0).toLocaleString("en-IN")}
                   </div>
                   <div style={{ fontSize: 11.5, color: "#64748B", textTransform: "uppercase", fontWeight: 700, marginTop: 2 }}>
