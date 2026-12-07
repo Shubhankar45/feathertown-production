@@ -3,15 +3,15 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           display: flex;
           flex-direction: column;
           height: calc(100dvh - var(--ft-nav-h, 118px));
-          min-height: 520px;
-          padding-bottom: 12px;
+          min-height: 440px;
+          padding-bottom: 10px;
           box-sizing: border-box;
         }
         .ft-full-banner {
           position: relative;
           width: 100%;
           flex: 1 1 0%;
-          min-height: 260px;
+          min-height: 220px;
           overflow: hidden;
           border-bottom: 1px solid #E5E0D8;
           display: flex;
@@ -27,41 +27,38 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           transition: opacity 0.35s ease;
         }
         .ft-banner-scrim {
-          position: absolute;
-          inset: 0;
-          z-index: 2;
-          background: linear-gradient(
-            90deg,
-            rgba(250, 248, 245, 0.97) 0%,
-            rgba(250, 248, 245, 0.91) 38%,
-            rgba(250, 248, 245, 0.48) 58%,
-            rgba(250, 248, 245, 0.04) 80%,
-            rgba(250, 248, 245, 0) 100%
-          );
+          display: none;
         }
         .ft-banner-inner {
           position: relative;
           z-index: 3;
           width: 100%;
-          padding: clamp(18px, 2.8vh, 36px) clamp(52px, 4.8vw, 76px) clamp(36px, 4.4vh, 52px);
+          padding: 14px clamp(46px, 4.2vw, 64px) 28px;
           box-sizing: border-box;
         }
         .ft-banner-copy {
-          max-width: clamp(430px, 45vw, 620px);
+          max-width: clamp(330px, 31vw, 415px);
+          background: rgba(250, 248, 245, 0.92);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border: 1px solid rgba(229, 224, 216, 0.95);
+          border-radius: 16px;
+          padding: clamp(14px, 1.8vh, 22px) clamp(16px, 1.8vw, 24px);
+          box-shadow: 0 12px 32px rgba(21, 43, 23, 0.14);
         }
         .ft-banner-title {
-          font-size: clamp(1.5rem, 2.75vw, 2.7rem);
+          font-size: clamp(1.32rem, 2.05vw, 1.95rem);
           font-weight: 800;
-          line-height: 1.07;
+          line-height: 1.09;
           letter-spacing: -0.025em;
           color: #152B17;
-          margin: 8px 0 8px;
+          margin: 7px 0 6px;
         }
         .ft-banner-sub {
-          font-size: clamp(0.85rem, 1.04vw, 1rem);
-          line-height: 1.44;
+          font-size: clamp(0.79rem, 0.92vw, 0.89rem);
+          line-height: 1.4;
           color: #364538;
-          margin: 0 0 12px;
+          margin: 0 0 10px;
         }
         .ft-banner-arrow {
           position: absolute;
@@ -89,7 +86,7 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
         .ft-store-dock {
           width: 100%;
           flex: 0 0 auto;
-          padding: 12px clamp(10px, 1.4vw, 20px) 0;
+          padding: 9px clamp(10px, 1.4vw, 20px) 0;
           box-sizing: border-box;
         }
         .ft-store-grid {
@@ -101,7 +98,7 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           background-color: #FFFFFF;
           border: 1px solid #E5E0D8;
           border-radius: 12px;
-          padding: 10px;
+          padding: 9px 10px;
           display: flex;
           align-items: center;
           gap: 10px;
@@ -114,8 +111,8 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           box-shadow: 0 8px 18px rgba(21, 43, 23, 0.08);
         }
         .ft-store-thumb {
-          width: 62px;
-          height: 62px;
+          width: 56px;
+          height: 56px;
           flex-shrink: 0;
           border-radius: 9px;
           overflow: hidden;
@@ -125,13 +122,13 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           justify-content: center;
         }
         .ft-trust-bar {
-          margin-top: 10px;
+          margin-top: 8px;
           display: flex;
           flex-wrap: wrap;
           justify-content: space-between;
           align-items: center;
           gap: 8px 18px;
-          padding: 8px 14px;
+          padding: 6px 14px;
           background-color: #FFFFFF;
           border: 1px solid #E5E0D8;
           border-radius: 10px;
@@ -192,6 +189,13 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           }
           .ft-banner-copy {
             max-width: 100%;
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            box-shadow: none;
           }
           .ft-banner-title {
             font-size: 1.32rem;
