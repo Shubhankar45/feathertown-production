@@ -233,14 +233,14 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
         }
         @media (max-width: 720px) {
           .ft-hero-section {
-            height: auto;
-            min-height: 0;
+            height: calc(100dvh - var(--ft-nav-h, 87px));
+            min-height: 430px;
             padding-bottom: 0;
           }
           .ft-full-banner {
             height: auto;
             min-height: 0;
-            flex: 0 0 auto;
+            flex: 1 1 0%;
             flex-direction: column;
             align-items: stretch;
             border-bottom: none;
@@ -248,14 +248,15 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           }
           .ft-banner-bg {
             position: relative;
-            height: 210px;
-            flex: 0 0 auto;
+            height: 0;
+            min-height: 180px;
+            flex: 1 1 0%;
             order: 1;
             object-position: center center !important;
           }
           .ft-banner-dots {
-            top: 174px;
-            bottom: auto;
+            top: auto;
+            bottom: 254px;
             padding: 4px 10px;
           }
           .ft-banner-scrim {
@@ -264,19 +265,19 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           .ft-banner-inner {
             order: 2;
             flex: 0 0 auto;
-            padding: 10px 10px 12px;
+            padding: 10px 10px 10px;
             background-color: #FAF8F5;
           }
           .ft-banner-copy {
             max-width: 100%;
-            height: 224px;
+            height: 222px;
             box-sizing: border-box;
             background: #FFFFFF;
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
             border: 1px solid #E2DDD3;
             border-radius: 16px;
-            padding: 13px 14px;
+            padding: 12px 14px;
             box-shadow: 0 6px 20px rgba(21, 43, 23, 0.06);
             display: flex;
             flex-direction: column;
@@ -348,15 +349,13 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           }
         }
         @media (max-width: 420px) {
-          .ft-banner-bg {
-            height: 190px;
-          }
           .ft-banner-dots {
-            top: 154px;
+            top: auto;
+            bottom: 250px;
           }
           .ft-banner-copy {
-            height: 222px;
-            padding: 12px;
+            height: 220px;
+            padding: 11px 12px;
           }
           .ft-banner-cta-primary,
           .ft-banner-cta-secondary {
