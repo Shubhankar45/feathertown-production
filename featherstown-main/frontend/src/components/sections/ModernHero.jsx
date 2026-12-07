@@ -12,7 +12,6 @@ import {
   Pause,
 } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
-import heroBirdsCompanion from '../../assets/hero-birds-companion.jpg';
 import cinnamonCrop from '../../assets/birds/crop-cinnamon-conure.webp';
 
 const LEGACY_TITLES = [
@@ -130,11 +129,9 @@ export default function ModernHero() {
         to: settings?.heroSecondaryCtaLink || '/birds',
       },
       image: slideOneImage,
-      video: '/assets/videos/hero-parakeet-4k.webm',
-      videoType: 'video/webm',
-      imageAlt: 'Vibrant 4K Alexandrine parakeet perched in sunlit foliage',
+      imageAlt: 'Vibrant companion parrots perched in natural greenery',
       bg: '#F7F3EC',
-      imgPos: 'center 25%',
+      imgPos: 'center center',
     },
     {
       id: 'cages-deal',
@@ -152,10 +149,10 @@ export default function ModernHero() {
         text: 'Shop Toys & Swings',
         to: '/accessories?category=Toys',
       },
-      image: '/assets/hero/hero-cages.jpg',
-      imageAlt: 'Dark charcoal playtop bird flight cage with green cheek conure on top',
+      image: slideOneImage,
+      imageAlt: 'Vibrant companion parrots perched in natural greenery',
       bg: '#F5F2EB',
-      imgPos: 'right 12%',
+      imgPos: 'center center',
     },
     {
       id: 'nutrition-deals',
@@ -173,12 +170,10 @@ export default function ModernHero() {
         text: 'Shop Waterers & Bowls',
         to: '/accessories?category=Waterers',
       },
-      image: '/assets/hero/hero-nutrition.jpg',
-      video: '/assets/videos/hero-cockatiel.webm',
-      videoType: 'video/webm',
-      imageAlt: '4K cockatiels perched in daylight',
+      image: slideOneImage,
+      imageAlt: 'Vibrant companion parrots perched in natural greenery',
       bg: '#F7F5F0',
-      imgPos: 'right 22%',
+      imgPos: 'center center',
     },
     {
       id: 'pet-birds',
@@ -196,12 +191,10 @@ export default function ModernHero() {
         text: 'Take 60s Bird Quiz',
         to: '/quiz',
       },
-      image: heroBirdsCompanion,
-      video: '/assets/videos/hero-budgies-4k.webm',
-      videoType: 'video/webm',
-      imageAlt: '4K budgerigar pair preening on natural branch',
+      image: slideOneImage,
+      imageAlt: 'Vibrant companion parrots perched in natural greenery',
       bg: '#F3EEE4',
-      imgPos: 'center 25%',
+      imgPos: 'center center',
     },
   ];
 
@@ -220,7 +213,7 @@ export default function ModernHero() {
     } else {
       vid.play?.().catch(() => {});
     }
-  }, [activeIndex, reducedMotion]);
+  }, [reducedMotion]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -272,11 +265,9 @@ export default function ModernHero() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    ['/assets/hero/hero-playstand.jpg', '/assets/hero/hero-cages.jpg', '/assets/hero/hero-nutrition.jpg', heroBirdsCompanion].forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
-  }, []);
+    const img = new Image();
+    img.src = slideOneImage;
+  }, [slideOneImage]);
 
   const activeSlide = slides[activeIndex];
 
@@ -479,7 +470,7 @@ export default function ModernHero() {
             height: clamp(190px, 30dvh, 260px);
             flex: 1 1 auto;
             order: 1;
-            object-position: 86% 18% !important;
+            object-position: center center !important;
           }
           .ft-banner-scrim {
             display: none;
@@ -549,29 +540,27 @@ export default function ModernHero() {
         onFocus={() => setIsPaused(true)}
         onBlur={() => setIsPaused(false)}
       >
-        {activeSlide.video && !reducedMotion ? (
+        {!reducedMotion ? (
           <video
-            key={activeSlide.id}
             ref={videoRef}
-            poster={activeSlide.image}
+            poster={slideOneImage}
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
-            aria-label={activeSlide.imageAlt}
+            aria-label="Vibrant companion parrots perched in natural greenery"
             className="ft-banner-bg"
-            style={{ objectPosition: activeSlide.imgPos }}
+            style={{ objectPosition: 'center center' }}
           >
-            <source src={activeSlide.video} type={activeSlide.videoType || 'video/mp4'} />
+            <source src="/assets/videos/hero-parrots.mp4" type="video/mp4" />
           </video>
         ) : (
           <img
-            key={activeSlide.id}
-            src={activeSlide.image}
-            alt={activeSlide.imageAlt}
+            src={slideOneImage}
+            alt="Vibrant companion parrots perched in natural greenery"
             className="ft-banner-bg"
-            style={{ objectPosition: activeSlide.imgPos }}
+            style={{ objectPosition: 'center center' }}
           />
         )}
 
