@@ -508,7 +508,7 @@ export default function ModernHero() {
           .ft-hero-section {
             height: auto;
             min-height: 0;
-            padding-bottom: 10px;
+            padding-bottom: 0;
           }
           .ft-full-banner {
             height: auto;
@@ -516,6 +516,7 @@ export default function ModernHero() {
             flex: 1 1 auto;
             flex-direction: column;
             align-items: stretch;
+            border-bottom: none;
           }
           .ft-banner-bg {
             position: relative;
@@ -570,25 +571,7 @@ export default function ModernHero() {
             border-color: #D8D1C5;
           }
           .ft-store-dock {
-            padding-top: 8px;
-          }
-          .ft-store-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-          }
-          .ft-store-card {
-            padding: 8px;
-            gap: 8px;
-          }
-          .ft-store-thumb {
-            width: 46px;
-            height: 46px;
-          }
-          .ft-trust-bar {
-            justify-content: flex-start;
-            font-size: 0.72rem;
-            padding: 7px 10px;
-            margin-top: 8px;
+            display: none;
           }
         }
         @media (max-width: 480px) {
