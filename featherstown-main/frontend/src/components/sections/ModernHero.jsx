@@ -165,7 +165,7 @@ export default function ModernHero() {
         to: '/accessories?category=Food',
       },
       secondaryCta: {
-        text: 'Shop Waterers & Bowls',
+        text: 'Shop Waterers',
         to: '/accessories?category=Waterers',
       },
       image: slideOneImage,
@@ -409,6 +409,12 @@ export default function ModernHero() {
           background: rgba(255, 255, 255, 0.24);
           border-color: rgba(255, 255, 255, 0.55);
         }
+        .ft-banner-ctas {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          align-items: center;
+        }
         .ft-banner-dots {
           position: absolute;
           left: 50%;
@@ -513,17 +519,23 @@ export default function ModernHero() {
           .ft-full-banner {
             height: auto;
             min-height: 0;
-            flex: 1 1 auto;
+            flex: 0 0 auto;
             flex-direction: column;
             align-items: stretch;
             border-bottom: none;
+            background-color: #FAF8F5 !important;
           }
           .ft-banner-bg {
             position: relative;
-            height: clamp(185px, 29dvh, 250px);
-            flex: 1 1 auto;
+            height: 210px;
+            flex: 0 0 auto;
             order: 1;
             object-position: center center !important;
+          }
+          .ft-banner-dots {
+            top: 174px;
+            bottom: auto;
+            padding: 4px 10px;
           }
           .ft-banner-scrim {
             display: none;
@@ -531,41 +543,81 @@ export default function ModernHero() {
           .ft-banner-inner {
             order: 2;
             flex: 0 0 auto;
-            padding: 12px 14px 44px;
+            padding: 10px 10px 12px;
             background-color: #FAF8F5;
           }
           .ft-banner-copy {
             max-width: 100%;
-            background: transparent;
+            height: 224px;
+            box-sizing: border-box;
+            background: #FFFFFF;
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
-            border: none;
-            border-radius: 0;
-            padding: 0;
-            box-shadow: none;
+            border: 1px solid #E2DDD3;
+            border-radius: 16px;
+            padding: 13px 14px;
+            box-shadow: 0 6px 20px rgba(21, 43, 23, 0.06);
+            display: flex;
+            flex-direction: column;
           }
           .ft-banner-badge {
-            background: rgba(27, 59, 34, 0.08);
-            border-color: rgba(27, 59, 34, 0.18);
+            align-self: flex-start;
+            background: #F4F7F4;
+            border-color: #CFE0D2;
             color: #1B3B22;
           }
           .ft-banner-title {
-            font-size: 1.3rem;
+            font-size: clamp(1.14rem, 4.4vw, 1.3rem);
+            line-height: 1.16;
             color: #152B17;
             text-shadow: none;
             margin: 7px 0 5px;
+            min-height: calc(1.16em * 2);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
           }
           .ft-banner-sub {
-            font-size: 0.81rem;
+            font-size: 0.78rem;
+            line-height: 1.4;
             color: #4A594C;
-            margin-bottom: 9px;
+            margin-bottom: 8px;
+            min-height: calc(1.4em * 2);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
           }
           .ft-banner-perk {
-            border-top-color: #E5E0D8;
+            border-top-color: #EDE9E1;
             color: #152B17;
+            padding: 6px 0 8px;
+            font-size: 0.71rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          .ft-banner-ctas {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            width: 100%;
+          }
+          .ft-banner-cta-primary,
+          .ft-banner-cta-secondary {
+            justify-content: center;
+            width: 100%;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 8px 10px;
+            font-size: 0.76rem;
           }
           .ft-banner-cta-secondary {
-            background: #FFFFFF;
+            background: #FAF8F5;
             backdrop-filter: none;
             color: #152B17;
             border-color: #D8D1C5;
@@ -574,14 +626,21 @@ export default function ModernHero() {
             display: none;
           }
         }
-        @media (max-width: 480px) {
-          .ft-banner-inner {
-            padding: 12px 12px 44px;
+        @media (max-width: 420px) {
+          .ft-banner-bg {
+            height: 190px;
+          }
+          .ft-banner-dots {
+            top: 154px;
+          }
+          .ft-banner-copy {
+            height: 222px;
+            padding: 12px;
           }
           .ft-banner-cta-primary,
           .ft-banner-cta-secondary {
-            padding: 7px 12px;
-            font-size: 0.74rem;
+            padding: 8px;
+            font-size: 0.72rem;
           }
         }
         @media (max-width: 359px) {
@@ -652,14 +711,7 @@ export default function ModernHero() {
               <span>{activeSlide.highlight}</span>
             </div>
 
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '8px',
-                alignItems: 'center',
-              }}
-            >
+            <div className="ft-banner-ctas">
               <Link to={activeSlide.primaryCta.to} className="ft-banner-cta-primary">
                 {activeSlide.primaryCta.text}
                 <ArrowRight size={13} />
