@@ -10,7 +10,7 @@
    - Zero side-margin blank space, responsive 2-column split
 ═══════════════════════════════════════════════════════════════ */
 import { useState, useCallback, useMemo, useEffect } from "react";
-import { CheckCircle2, Home, Volume2, Award, MessageCircle, Compass } from "lucide-react";
+import { CheckCircle2, Home, Volume2, Award, MessageCircle, Compass, ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { rankParrots } from "../../utils/recommendation";
 import { useSettings } from "../../context/SettingsContext";
@@ -164,7 +164,26 @@ const quizEditorialStyles = `
   box-shadow: 0 4px 12px rgba(27, 59, 34, 0.1);
 }
 
-.ed-radio-mark {
+.ed-quiz-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+@media (min-width: 640px) {
+  .ed-quiz-options--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ed-quiz-options--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ed-quiz-options--5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ed-quiz-options--5 .ed-quiz-opt:last-child {
+    grid-column: 1 / -1;
+  }
+}
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -176,7 +195,26 @@ const quizEditorialStyles = `
   flex-shrink: 0;
   transition: all 0.2s ease;
 }
-.ed-quiz-opt.active .ed-radio-mark {
+.ed-quiz-opt.active .ed-quiz-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+@media (min-width: 640px) {
+  .ed-quiz-options--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ed-quiz-options--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ed-quiz-options--5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ed-quiz-options--5 .ed-quiz-opt:last-child {
+    grid-column: 1 / -1;
+  }
+}
   background: #1B3B22;
   border-color: #1B3B22;
 }
@@ -405,11 +443,12 @@ export default function BirdQuiz({ parrots = [] }) {
 
                 <h3
                   style={{
-                    fontFamily: "'Cormorant Garamond', Georgia, serif",
-                    fontSize: "clamp(28px, 3.5vw, 40px)",
-                    fontWeight: 700,
+                    fontFamily: "Outfit, system-ui, sans-serif",
+                    fontSize: "clamp(22px, 2.4vw, 28px)",
+                    fontWeight: 800,
                     color: "#152B17",
-                    lineHeight: 1.1,
+                    lineHeight: 1.15,
+                    letterSpacing: "-0.02em",
                     marginBottom: 10,
                   }}
                 >
@@ -620,14 +659,7 @@ export default function BirdQuiz({ parrots = [] }) {
                 </div>
 
                 {/* Options Grid */}
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                    gap: 8,
-                    marginBottom: 18,
-                  }}
-                >
+                <div className={`ed-quiz-options ed-quiz-options--${currentStep.options.length}`}>
                   {currentStep.options.map((opt) => {
                     const isSelected = answers[currentStep.id] === opt.value;
                     return (
@@ -637,7 +669,7 @@ export default function BirdQuiz({ parrots = [] }) {
                         className={`ed-quiz-opt${isSelected ? " active" : ""}`}
                         onClick={() => selectOption(currentStep.id, opt.value)}
                       >
-                        <div>
+                        <div style={{ minWidth: 0 }}>
                           <div style={{ fontSize: 13, fontWeight: 700, color: isSelected ? "#1B3B22" : "#152B17" }}>
                             {opt.label}
                           </div>
@@ -659,13 +691,21 @@ export default function BirdQuiz({ parrots = [] }) {
                 </div>
 
                 {/* Navigation Buttons */}
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-                  <button type="button" onClick={goBack} disabled={step === 0} className="ed-btn-back">
-                    &larr; Previous
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    onClick={goBack}
+                    disabled={step === 0}
+                    className="ed-btn-back"
+                    style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+                  >
+                    <ArrowLeft size={14} strokeWidth={2.2} />
+                    <span>Previous</span>
                   </button>
 
-                  <button type="button" onClick={goNext} disabled={!canNext} className="ed-btn-next" style={{ flex: 1 }}>
-                    {step === STEPS.length - 1 ? "Reveal Compatible Companion &rarr;" : "Next Step &rarr;"}
+                  <button type="button" onClick={goNext} disabled={!canNext} className="ed-btn-next" style={{ minWidth: 140 }}>
+                    <span>{step === STEPS.length - 1 ? "Reveal Compatible Companion" : "Next Step"}</span>
+                    <ArrowRight size={14} strokeWidth={2.2} />
                   </button>
                 </div>
               </div>

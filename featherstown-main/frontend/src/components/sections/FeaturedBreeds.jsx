@@ -157,6 +157,7 @@ export default function FeaturedBreeds() {
         {rawList.map((breed, idx) => {
           const imgSrc = resolveImage(breed, idx);
           const fallback = DEFAULT_FEATURED_BREEDS[idx % 4]?.image || sunCrop;
+          const isStudioCutout = /cinnamon/i.test(breed.name || "") || /cinnamon/i.test(imgSrc || "");
 
           return (
             <Link
@@ -179,9 +180,13 @@ export default function FeaturedBreeds() {
                 style={{
                   width: "100%",
                   aspectRatio: "1 / 1",
-                  background: "#FAF8F5",
+                  background: isStudioCutout
+                    ? "linear-gradient(155deg, #F4F1EA 0%, #E7E3D7 100%)"
+                    : "#FAF8F5",
                   overflow: "hidden",
                   position: "relative",
+                  padding: isStudioCutout ? "14px 10px 0" : 0,
+                  boxSizing: "border-box",
                 }}
               >
                 <img
@@ -194,8 +199,9 @@ export default function FeaturedBreeds() {
                   style={{
                     width: "100%",
                     height: "100%",
-                    objectFit: "cover",
-                    objectPosition: "center top",
+                    objectFit: isStudioCutout ? "contain" : "cover",
+                    objectPosition: isStudioCutout ? "center bottom" : "center top",
+                    mixBlendMode: isStudioCutout ? "multiply" : "normal",
                     display: "block",
                     transition: "transform 0.4s ease",
                   }}

@@ -61,31 +61,37 @@ export default function PromoBanners() {
         {/* Banner 1: Play & Toys (Warm Peach) */}
         {banner1.active !== false && (
           <div
-            className="t-hover-lift"
+            className="t-hover-lift group"
             style={{
               background: "#FCEFEA",
               borderRadius: 16,
-              padding: "clamp(20px, 2.5vw, 28px) clamp(18px, 2.5vw, 28px)",
+              padding: "clamp(18px, 2.2vw, 26px) clamp(18px, 2.4vw, 30px)",
               border: "1px solid #F5D0C5",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: 16,
+              gap: "clamp(16px, 2vw, 28px)",
               position: "relative",
               overflow: "hidden",
-              minHeight: 180,
+              minHeight: 190,
             }}
           >
-            <div style={{ flex: 1, zIndex: 2 }}>
+            <div style={{ flex: 1, minWidth: 0, zIndex: 2 }}>
               <span
                 style={{
-                  display: "inline-block",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
                   fontSize: 10.5,
                   fontWeight: 800,
                   textTransform: "uppercase",
                   letterSpacing: "0.08em",
                   color: "#D9381E",
-                  marginBottom: 8,
+                  background: "rgba(255, 255, 255, 0.72)",
+                  border: "1px solid #F5D0C5",
+                  padding: "3px 10px",
+                  borderRadius: 999,
+                  marginBottom: 10,
                 }}
               >
                 {banner1.tag || "TOYS & ENRICHMENT"}
@@ -105,11 +111,11 @@ export default function PromoBanners() {
               </h3>
               <p
                 style={{
-                  fontSize: 12.5,
+                  fontSize: 13,
                   lineHeight: 1.48,
                   color: "#5A5348",
-                  margin: "0 0 14px 0",
-                  maxWidth: 320,
+                  margin: "0 0 16px 0",
+                  maxWidth: 390,
                 }}
               >
                 {b1Subtitle}
@@ -120,7 +126,7 @@ export default function PromoBanners() {
                 style={{
                   background: "#D9381E",
                   color: "#FFFFFF",
-                  fontSize: 12,
+                  fontSize: 12.5,
                   fontWeight: 700,
                   textDecoration: "none",
                   display: "inline-flex",
@@ -138,23 +144,27 @@ export default function PromoBanners() {
 
             <div
               style={{
-                width: "clamp(110px, 14vw, 175px)",
+                width: "clamp(104px, 15vw, 195px)",
                 aspectRatio: "1 / 1",
-                borderRadius: 18,
+                borderRadius: 16,
                 overflow: "hidden",
                 background: "#FFFFFF",
                 border: "1px solid #F5D0C5",
                 flexShrink: 0,
+                padding: 8,
+                boxShadow: "0 6px 18px rgba(217, 56, 30, 0.08)",
               }}
             >
               <img
                 src={b1Img}
                 alt={b1Title}
+                className="group-hover:scale-105"
                 style={{
                   width: "100%",
                   height: "100%",
-                  objectFit: "cover",
+                  objectFit: "contain",
                   display: "block",
+                  transition: "transform 0.35s ease",
                 }}
               />
             </div>
@@ -164,31 +174,37 @@ export default function PromoBanners() {
         {/* Banner 2: Daily Food & Nutrition (Soft Mint) */}
         {banner2.active !== false && (
           <div
-            className="t-hover-lift"
+            className="t-hover-lift group"
             style={{
               background: "#EAF2EC",
               borderRadius: 16,
-              padding: "clamp(20px, 2.5vw, 28px) clamp(18px, 2.5vw, 28px)",
+              padding: "clamp(18px, 2.2vw, 26px) clamp(18px, 2.4vw, 30px)",
               border: "1px solid #CCE0D0",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: 16,
+              gap: "clamp(16px, 2vw, 28px)",
               position: "relative",
               overflow: "hidden",
-              minHeight: 180,
+              minHeight: 190,
             }}
           >
-            <div style={{ flex: 1, zIndex: 2 }}>
+            <div style={{ flex: 1, minWidth: 0, zIndex: 2 }}>
               <span
                 style={{
-                  display: "inline-block",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
                   fontSize: 10.5,
                   fontWeight: 800,
                   textTransform: "uppercase",
                   letterSpacing: "0.08em",
                   color: "#1B3B22",
-                  marginBottom: 8,
+                  background: "rgba(255, 255, 255, 0.78)",
+                  border: "1px solid #CCE0D0",
+                  padding: "3px 10px",
+                  borderRadius: 999,
+                  marginBottom: 10,
                 }}
               >
                 {banner2.tag || "FOOD & WELLNESS"}
@@ -208,11 +224,11 @@ export default function PromoBanners() {
               </h3>
               <p
                 style={{
-                  fontSize: 12.5,
+                  fontSize: 13,
                   lineHeight: 1.48,
                   color: "#5A5348",
-                  margin: "0 0 14px 0",
-                  maxWidth: 320,
+                  margin: "0 0 16px 0",
+                  maxWidth: 390,
                 }}
               >
                 {b2Subtitle}
@@ -223,7 +239,7 @@ export default function PromoBanners() {
                 style={{
                   background: "#1B3B22",
                   color: "#FFFFFF",
-                  fontSize: 12,
+                  fontSize: 12.5,
                   fontWeight: 700,
                   textDecoration: "none",
                   display: "inline-flex",
@@ -241,23 +257,27 @@ export default function PromoBanners() {
 
             <div
               style={{
-                width: "clamp(110px, 14vw, 175px)",
+                width: "clamp(104px, 15vw, 195px)",
                 aspectRatio: "1 / 1",
-                borderRadius: 18,
+                borderRadius: 16,
                 overflow: "hidden",
                 background: "#FFFFFF",
                 border: "1px solid #CCE0D0",
                 flexShrink: 0,
+                padding: 8,
+                boxShadow: "0 6px 18px rgba(27, 59, 34, 0.08)",
               }}
             >
               <img
                 src={b2Img}
                 alt={b2Title}
+                className="group-hover:scale-105"
                 style={{
                   width: "100%",
                   height: "100%",
-                  objectFit: "cover",
+                  objectFit: "contain",
                   display: "block",
+                  transition: "transform 0.35s ease",
                 }}
               />
             </div>
