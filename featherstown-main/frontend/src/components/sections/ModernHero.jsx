@@ -426,7 +426,7 @@ export default function ModernHero() {
         .ft-banner-dots {
           position: absolute;
           left: 50%;
-          bottom: 150px;
+          bottom: 156px;
           transform: translateX(-50%);
           z-index: 5;
           display: flex;
@@ -539,7 +539,7 @@ export default function ModernHero() {
             padding: 20px clamp(16px, 2vw, 28px) 270px;
           }
           .ft-banner-dots {
-            bottom: 266px;
+            bottom: 278px;
           }
         }
         @media (max-width: 720px) {
@@ -610,7 +610,7 @@ export default function ModernHero() {
           }
           .ft-banner-dots {
             top: auto;
-            bottom: 132px;
+            bottom: 174px;
             padding: 4px 10px;
           }
           .ft-banner-scrim {
@@ -702,7 +702,7 @@ export default function ModernHero() {
         @media (max-width: 420px) {
           .ft-banner-dots {
             top: auto;
-            bottom: 130px;
+            bottom: 174px;
           }
           .ft-banner-copy {
             height: 196px;
