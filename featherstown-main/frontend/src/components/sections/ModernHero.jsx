@@ -290,8 +290,8 @@ export default function ModernHero() {
           position: relative;
           width: 100%;
           flex: 0 0 auto;
-          height: clamp(650px, calc(100dvh - var(--ft-nav-h, 118px)), 880px);
-          min-height: 650px;
+          height: clamp(560px, calc(88dvh - var(--ft-nav-h, 118px)), 740px);
+          min-height: 560px;
           overflow: hidden;
           display: flex;
           align-items: center;
@@ -320,26 +320,26 @@ export default function ModernHero() {
           position: relative;
           z-index: 3;
           width: 100%;
-          padding: 18px clamp(18px, 2vw, 30px) 186px;
+          padding: 14px clamp(18px, 2vw, 30px) 168px;
           box-sizing: border-box;
         }
         .ft-banner-copy {
           max-width: clamp(310px, 27vw, 420px);
           background: linear-gradient(
             145deg,
-            rgba(255, 255, 255, 0.16) 0%,
-            rgba(12, 28, 15, 0.18) 54%,
-            rgba(255, 255, 255, 0.08) 100%
+            rgba(255, 255, 255, 0.10) 0%,
+            rgba(12, 28, 15, 0.10) 54%,
+            rgba(255, 255, 255, 0.04) 100%
           );
-          backdrop-filter: blur(26px) saturate(195%) brightness(1.06);
-          -webkit-backdrop-filter: blur(26px) saturate(195%) brightness(1.06);
-          border: 1px solid rgba(255, 255, 255, 0.44);
+          backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
+          -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
+          border: 1px solid rgba(255, 255, 255, 0.48);
           border-radius: 20px;
-          padding: clamp(16px, 2.2vh, 24px) clamp(18px, 1.8vw, 24px);
+          padding: clamp(15px, 2vh, 22px) clamp(18px, 1.8vw, 24px);
           box-shadow:
-            0 20px 48px rgba(6, 16, 8, 0.24),
-            inset 0 1px 0 rgba(255, 255, 255, 0.68),
-            inset 1px 0 0 rgba(255, 255, 255, 0.24),
+            0 18px 44px rgba(6, 16, 8, 0.22),
+            inset 0 1px 0 rgba(255, 255, 255, 0.72),
+            inset 1px 0 0 rgba(255, 255, 255, 0.26),
             inset 0 -1px 0 rgba(255, 255, 255, 0.16);
         }
         .ft-banner-badge {
@@ -432,7 +432,7 @@ export default function ModernHero() {
         .ft-banner-dots {
           position: absolute;
           left: 50%;
-          bottom: 156px;
+          bottom: 152px;
           transform: translateX(-50%);
           z-index: 5;
           display: flex;
@@ -440,17 +440,17 @@ export default function ModernHero() {
           gap: 6px;
           background: linear-gradient(
             135deg,
-            rgba(255, 255, 255, 0.16) 0%,
-            rgba(12, 28, 15, 0.26) 100%
+            rgba(255, 255, 255, 0.10) 0%,
+            rgba(12, 28, 15, 0.14) 100%
           );
-          backdrop-filter: blur(22px) saturate(190%);
-          -webkit-backdrop-filter: blur(22px) saturate(190%);
-          border: 1px solid rgba(255, 255, 255, 0.42);
+          backdrop-filter: blur(16px) saturate(185%);
+          -webkit-backdrop-filter: blur(16px) saturate(185%);
+          border: 1px solid rgba(255, 255, 255, 0.46);
           padding: 5px 11px;
           border-radius: 999px;
           box-shadow:
-            0 6px 18px rgba(6, 16, 8, 0.22),
-            inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            0 6px 18px rgba(6, 16, 8, 0.18),
+            inset 0 1px 0 rgba(255, 255, 255, 0.62);
         }
         .ft-store-dock {
           position: absolute;
@@ -459,13 +459,13 @@ export default function ModernHero() {
           bottom: 0;
           z-index: 4;
           width: 100%;
-          padding: 28px clamp(10px, 1.4vw, 20px) 12px;
+          padding: 24px clamp(10px, 1.4vw, 20px) 12px;
           box-sizing: border-box;
           background: linear-gradient(
             180deg,
             rgba(8, 20, 10, 0) 0%,
-            rgba(8, 20, 10, 0.26) 44%,
-            rgba(8, 20, 10, 0.48) 100%
+            rgba(8, 20, 10, 0.14) 48%,
+            rgba(8, 20, 10, 0.30) 100%
           );
         }
         .ft-store-grid {
@@ -476,13 +476,13 @@ export default function ModernHero() {
         .ft-store-card {
           background: linear-gradient(
             145deg,
-            rgba(255, 255, 255, 0.16) 0%,
-            rgba(12, 28, 15, 0.26) 58%,
-            rgba(255, 255, 255, 0.08) 100%
+            rgba(255, 255, 255, 0.10) 0%,
+            rgba(10, 24, 13, 0.12) 56%,
+            rgba(255, 255, 255, 0.04) 100%
           );
-          backdrop-filter: blur(24px) saturate(185%) brightness(1.05);
-          -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.05);
-          border: 1px solid rgba(255, 255, 255, 0.38);
+          backdrop-filter: blur(16px) saturate(185%) brightness(1.06);
+          -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.06);
+          border: 1px solid rgba(255, 255, 255, 0.46);
           border-radius: 14px;
           padding: 9px 10px;
           display: flex;
@@ -490,23 +490,23 @@ export default function ModernHero() {
           gap: 10px;
           text-decoration: none;
           box-shadow:
-            0 10px 26px rgba(6, 16, 8, 0.20),
-            inset 0 1px 0 rgba(255, 255, 255, 0.56),
-            inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+            0 10px 26px rgba(6, 16, 8, 0.16),
+            inset 0 1px 0 rgba(255, 255, 255, 0.64),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.16);
           transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease;
         }
         .ft-store-card:hover {
           transform: translateY(-2px);
           background: linear-gradient(
             145deg,
-            rgba(255, 255, 255, 0.24) 0%,
-            rgba(12, 28, 15, 0.34) 58%,
-            rgba(255, 255, 255, 0.14) 100%
+            rgba(255, 255, 255, 0.18) 0%,
+            rgba(10, 24, 13, 0.20) 56%,
+            rgba(255, 255, 255, 0.09) 100%
           );
-          border-color: rgba(255, 255, 255, 0.65);
+          border-color: rgba(255, 255, 255, 0.72);
           box-shadow:
-            0 14px 32px rgba(6, 16, 8, 0.28),
-            inset 0 1px 0 rgba(255, 255, 255, 0.72);
+            0 14px 32px rgba(6, 16, 8, 0.24),
+            inset 0 1px 0 rgba(255, 255, 255, 0.78);
         }
         .ft-store-thumb {
           width: 56px;
@@ -514,8 +514,8 @@ export default function ModernHero() {
           flex-shrink: 0;
           border-radius: 9px;
           overflow: hidden;
-          border: 1px solid rgba(255, 255, 255, 0.45);
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+          border: 1px solid rgba(255, 255, 255, 0.50);
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -530,21 +530,21 @@ export default function ModernHero() {
           padding: 7px 14px;
           background: linear-gradient(
             135deg,
-            rgba(255, 255, 255, 0.14) 0%,
-            rgba(12, 28, 15, 0.26) 55%,
-            rgba(255, 255, 255, 0.08) 100%
+            rgba(255, 255, 255, 0.09) 0%,
+            rgba(10, 24, 13, 0.12) 55%,
+            rgba(255, 255, 255, 0.04) 100%
           );
-          backdrop-filter: blur(22px) saturate(185%);
-          -webkit-backdrop-filter: blur(22px) saturate(185%);
-          border: 1px solid rgba(255, 255, 255, 0.36);
+          backdrop-filter: blur(16px) saturate(185%);
+          -webkit-backdrop-filter: blur(16px) saturate(185%);
+          border: 1px solid rgba(255, 255, 255, 0.42);
           border-radius: 12px;
           font-size: 0.77rem;
-          color: rgba(255, 255, 255, 0.94);
-          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+          color: rgba(255, 255, 255, 0.96);
+          text-shadow: 0 1px 6px rgba(0, 0, 0, 0.52);
           font-weight: 600;
           box-shadow:
-            0 8px 22px rgba(6, 16, 8, 0.18),
-            inset 0 1px 0 rgba(255, 255, 255, 0.50);
+            0 8px 22px rgba(6, 16, 8, 0.14),
+            inset 0 1px 0 rgba(255, 255, 255, 0.58);
         }
         @media (max-width: 1380px) {
           .ft-store-thumb {
@@ -567,15 +567,15 @@ export default function ModernHero() {
           }
           .ft-full-banner {
             flex: 0 0 auto;
-            height: clamp(680px, 88vw, 780px);
-            min-height: 680px;
+            height: clamp(580px, 78vw, 680px);
+            min-height: 580px;
             align-items: flex-start;
           }
           .ft-banner-inner {
-            padding: 20px clamp(16px, 2vw, 28px) 270px;
+            padding: 18px clamp(16px, 2vw, 28px) 256px;
           }
           .ft-banner-dots {
-            bottom: 278px;
+            bottom: 274px;
           }
         }
         @media (max-width: 720px) {
@@ -597,8 +597,8 @@ export default function ModernHero() {
             position: relative;
             inset: auto;
             width: 100%;
-            height: clamp(470px, 68dvh, 610px);
-            min-height: 470px;
+            height: clamp(410px, 60dvh, 520px);
+            min-height: 410px;
             flex: 0 0 auto;
             order: 1;
           }
@@ -657,8 +657,8 @@ export default function ModernHero() {
             flex: 0 0 auto;
             padding: 8px 10px 10px;
             background:
-              radial-gradient(circle at 18% 25%, rgba(34, 139, 78, 0.14), transparent 58%),
-              radial-gradient(circle at 86% 80%, rgba(217, 56, 30, 0.08), transparent 52%),
+              radial-gradient(circle at 18% 25%, rgba(34, 139, 78, 0.20), transparent 58%),
+              radial-gradient(circle at 86% 80%, rgba(217, 56, 30, 0.11), transparent 52%),
               #F3EFE6;
           }
           .ft-banner-copy {
@@ -667,11 +667,11 @@ export default function ModernHero() {
             box-sizing: border-box;
             background: linear-gradient(
               145deg,
-              rgba(255, 255, 255, 0.72) 0%,
-              rgba(255, 255, 255, 0.48) 100%
+              rgba(255, 255, 255, 0.56) 0%,
+              rgba(255, 255, 255, 0.34) 100%
             );
-            backdrop-filter: blur(22px) saturate(180%);
-            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
             border: 1px solid rgba(255, 255, 255, 0.88);
             border-radius: 16px;
             padding: 10px 12px;
