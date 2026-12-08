@@ -289,7 +289,7 @@ export default function Reviews({ standalone = false }) {
           </div>
 
           {/* Right: Compact Star Bars */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "8px 18px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "8px 20px", paddingRight: 16 }}>
             {[5, 4, 3, 2, 1].map((stars) => {
               const count = stats.starCounts?.[stars] || 0;
               const total = stats.totalReviews || 1;

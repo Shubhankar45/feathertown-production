@@ -179,9 +179,7 @@ export default function FeaturedBreeds() {
                 style={{
                   width: "100%",
                   aspectRatio: "4 / 4",
-                  background: isStudioCutout
-                    ? "linear-gradient(155deg, #F4F1EA 0%, #E7E3D7 100%)"
-                    : "#FAF8F5",
+                  background: isStudioCutout ? "#F7F4EC" : "#FAF8F5",
                   overflow: "hidden",
                   position: "relative",
                   padding: isStudioCutout ? "14px 10px 0" : 0,

@@ -34,14 +34,21 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
     return () => window.removeEventListener("keydown", fn);
   }, []);
 
-  const cats = [
+  const matchesCat = (p, c) =>
+    c === "All" ||
+    p.category === c ||
+    (p.name || "").toLowerCase().includes(c.toLowerCase()) ||
+    (p.species || "").toLowerCase().includes(c.toLowerCase());
+
+  const allCats = [
     "All",
     ...new Set([...(settings?.birdCategories || []), ...safeParrots.map((p) => p.category)].filter(Boolean)),
   ];
-  const cntFor = (c) => (c === "All" ? safeParrots.length : safeParrots.filter((p) => p.category === c).length);
+  const cntFor = (c) => (c === "All" ? safeParrots.length : safeParrots.filter((p) => matchesCat(p, c)).length);
+  const cats = allCats.filter((c) => c === "All" || cntFor(c) > 0);
 
   const filtered = safeParrots
-    .filter((p) => cat === "All" || p.category === cat)
+    .filter((p) => matchesCat(p, cat))
     .filter(
       (p) =>
         !query ||
@@ -402,7 +409,9 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
                         flexShrink: 0,
                       }}
                     >
-                      {p.price}
+                      {typeof p.price === "number" || /^\d+(\.\d+)?$/.test(String(p.price || "").trim())
+                        ? `₹${Number(p.price).toLocaleString("en-IN")}`
+                        : p.price}
                     </span>
                   </div>
 

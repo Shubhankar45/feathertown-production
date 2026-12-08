@@ -203,10 +203,7 @@ export default function CompareSection({ parrots = [], standalone = false }) {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns:
-            selected.length === 0
-              ? "repeat(auto-fill, minmax(min(100%, 280px), 1fr))"
-              : "repeat(auto-fit, minmax(min(100%, 250px), 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
           gap: "clamp(14px, 2vw, 20px)",
           marginBottom: 24,
         }}
@@ -216,13 +213,12 @@ export default function CompareSection({ parrots = [], standalone = false }) {
             key={b.id}
             style={{
               background: "#FFFFFF",
-              border: "1.5px solid #E2DDD3",
-              borderRadius: 20,
+              border: "1px solid #E2DDD3",
+              borderRadius: 14,
               overflow: "hidden",
               position: "relative",
               display: "flex",
               flexDirection: "column",
-              boxShadow: "0 4px 16px rgba(0,0,0,0.04)",
             }}
           >
             {/* Image */}
@@ -306,49 +302,53 @@ export default function CompareSection({ parrots = [], standalone = false }) {
           </div>
         ))}
 
-        {/* Empty Slot Card */}
-        {selected.length < 3 && (
-          <div
-            onClick={openPicker}
-            style={{
-              background: "#FAF8F5",
-              border: "2px dashed #CCE0D0",
-              borderRadius: 20,
-              minHeight: 220,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              cursor: "pointer",
-              padding: 24,
-              textAlign: "center",
-              gap: 8,
-              transition: "border-color 0.15s ease, background 0.15s ease",
-            }}
-            className="hover:border-[#1B3B22] hover:bg-[#FFFFFF]"
-          >
+        {/* Empty Slot Cards */}
+        {Array.from({ length: Math.max(0, 3 - selected.length) }).map((_, slotIdx) => {
+          const slotNum = selected.length + slotIdx + 1;
+          return (
             <div
+              key={`empty-slot-${slotNum}`}
+              onClick={openPicker}
               style={{
-                width: 48,
-                height: 48,
-                borderRadius: "50%",
-                background: "#EAF2EC",
-                color: "#1B3B22",
+                background: "#FFFFFF",
+                border: "1.5px dashed #C7D8CA",
+                borderRadius: 14,
+                minHeight: 200,
                 display: "flex",
+                flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
+                cursor: "pointer",
+                padding: 24,
+                textAlign: "center",
+                gap: 8,
+                transition: "border-color 0.15s ease, background 0.15s ease",
               }}
+              className="hover:border-[#1B3B22] hover:bg-[#FAF8F5]"
             >
-              <Plus size={22} strokeWidth={2.4} />
+              <div
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: "50%",
+                  background: "#EAF2EC",
+                  color: "#1B3B22",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Plus size={20} strokeWidth={2.4} />
+              </div>
+              <span style={{ fontSize: 14, fontWeight: 800, color: "#152B17" }}>
+                Add Bird {slotNum}
+              </span>
+              <span style={{ fontSize: 12, color: "#736B5E" }}>
+                {slotNum === 3 ? "Optional 3rd bird comparison" : "Pick from curated companion breeds"}
+              </span>
             </div>
-            <span style={{ fontSize: 14, fontWeight: 800, color: "#1B3B22" }}>
-              Add a Bird
-            </span>
-            <span style={{ fontSize: 12, color: "#736B5E" }}>
-              {3 - selected.length} slot{3 - selected.length !== 1 ? "s" : ""} remaining
-            </span>
-          </div>
-        )}
+          );
+        })}
       </div>
 
       {/* Buttons */}
