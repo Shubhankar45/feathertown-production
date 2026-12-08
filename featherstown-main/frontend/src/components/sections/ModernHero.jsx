@@ -513,14 +513,14 @@ export default function ModernHero() {
         }
         @media (max-width: 720px) {
           .ft-hero-section {
-            height: auto;
-            min-height: calc(100dvh - var(--ft-nav-h, 87px));
+            height: calc(100dvh - var(--ft-nav-h, 87px));
+            min-height: 540px;
             padding-bottom: 0;
           }
           .ft-full-banner {
-            height: auto;
-            min-height: calc(100dvh - var(--ft-nav-h, 87px));
-            flex: 1 1 auto;
+            height: 100%;
+            min-height: 0;
+            flex: 1 1 0%;
             flex-direction: column;
             align-items: stretch;
             border-bottom: none;
@@ -528,15 +528,15 @@ export default function ModernHero() {
           }
           .ft-banner-bg {
             position: relative;
-            height: clamp(420px, 66dvh, 600px);
-            min-height: 420px;
-            flex: 1 0 auto;
+            height: 0;
+            min-height: 290px;
+            flex: 1 1 0%;
             order: 1;
             object-position: center center !important;
           }
           .ft-banner-dots {
             top: auto;
-            bottom: 254px;
+            bottom: 224px;
             padding: 4px 10px;
           }
           .ft-banner-scrim {
@@ -545,20 +545,20 @@ export default function ModernHero() {
           .ft-banner-inner {
             order: 2;
             flex: 0 0 auto;
-            padding: 10px 10px 10px;
+            padding: 8px 10px 8px;
             background-color: #FAF8F5;
           }
           .ft-banner-copy {
             max-width: 100%;
-            height: 222px;
+            height: 198px;
             box-sizing: border-box;
             background: #FFFFFF;
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
             border: 1px solid #E2DDD3;
-            border-radius: 16px;
-            padding: 12px 14px;
-            box-shadow: 0 6px 20px rgba(21, 43, 23, 0.06);
+            border-radius: 14px;
+            padding: 10px 12px;
+            box-shadow: 0 4px 14px rgba(21, 43, 23, 0.05);
             display: flex;
             flex-direction: column;
           }
@@ -569,23 +569,23 @@ export default function ModernHero() {
             color: #1B3B22;
           }
           .ft-banner-title {
-            font-size: clamp(1.14rem, 4.4vw, 1.3rem);
-            line-height: 1.16;
+            font-size: clamp(1.06rem, 4.1vw, 1.22rem);
+            line-height: 1.15;
             color: #152B17;
             text-shadow: none;
-            margin: 7px 0 5px;
-            min-height: calc(1.16em * 2);
+            margin: 5px 0 3px;
+            min-height: calc(1.15em * 2);
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
           }
           .ft-banner-sub {
-            font-size: 0.78rem;
-            line-height: 1.4;
+            font-size: 0.75rem;
+            line-height: 1.35;
             color: #4A594C;
-            margin-bottom: 8px;
-            min-height: calc(1.4em * 2);
+            margin-bottom: 6px;
+            min-height: calc(1.35em * 2);
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -594,8 +594,8 @@ export default function ModernHero() {
           .ft-banner-perk {
             border-top-color: #EDE9E1;
             color: #152B17;
-            padding: 6px 0 8px;
-            font-size: 0.71rem;
+            padding: 5px 0 6px;
+            font-size: 0.7rem;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -631,11 +631,11 @@ export default function ModernHero() {
         @media (max-width: 420px) {
           .ft-banner-dots {
             top: auto;
-            bottom: 250px;
+            bottom: 222px;
           }
           .ft-banner-copy {
-            height: 220px;
-            padding: 11px 12px;
+            height: 196px;
+            padding: 9px 11px;
           }
           .ft-banner-cta-primary,
           .ft-banner-cta-secondary {
