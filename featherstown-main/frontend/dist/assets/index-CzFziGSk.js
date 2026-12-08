@@ -306,32 +306,96 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
             padding-bottom: 0;
           }
           .ft-full-banner {
-            height: auto;
-            min-height: 0;
+            height: calc(100dvh - var(--ft-nav-h, 87px));
+            min-height: 600px;
             flex: 0 0 auto;
+            display: flex;
             flex-direction: column;
-            align-items: stretch;
-            border-bottom: none;
-            background-color: #FAF8F5 !important;
+            align-items: flex-start;
+            justify-content: flex-start;
           }
           .ft-video-stage {
-            position: relative;
-            inset: auto;
+            position: absolute;
+            inset: 0;
             width: 100%;
-            height: clamp(500px, 72dvh, 660px);
-            min-height: 500px;
-            flex: 0 0 auto;
-            order: 1;
+            height: 100%;
+            min-height: 0;
           }
           .ft-banner-bg {
             position: absolute;
             inset: 0;
             height: 100%;
-            min-height: 0;
-            object-position: center center !important;
+            object-position: center 45% !important;
+          }
+          .ft-banner-inner {
+            position: relative;
+            z-index: 3;
+            flex: 0 0 auto;
+            width: 100%;
+            padding: 10px 10px 0;
+            background: transparent;
+          }
+          .ft-banner-copy {
+            max-width: 100%;
+            min-height: 178px;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+          }
+          .ft-banner-badge {
+            align-self: flex-start;
+            font-size: 0.58rem;
+            padding: 2px 8px;
+          }
+          .ft-banner-title {
+            font-size: clamp(1.04rem, 4.1vw, 1.2rem);
+            line-height: 1.15;
+            margin: 5px 0 3px;
+            min-height: calc(1.15em * 2);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+          .ft-banner-sub {
+            font-size: 0.72rem;
+            line-height: 1.32;
+            margin-bottom: 6px;
+            min-height: calc(1.32em * 2);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+          .ft-banner-perk {
+            padding: 4px 0 6px;
+            font-size: 0.68rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          .ft-banner-ctas {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            width: 100%;
+          }
+          .ft-banner-cta-primary,
+          .ft-banner-cta-secondary {
+            justify-content: center;
+            width: 100%;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 7px 10px;
+            font-size: 0.74rem;
           }
           .ft-store-dock {
-            padding: 24px 10px 8px;
+            padding: 18px 8px 8px;
           }
           .ft-store-grid {
             display: flex;
@@ -346,141 +410,44 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
             display: none;
           }
           .ft-store-card {
-            flex: 0 0 218px;
+            flex: 0 0 212px;
             scroll-snap-align: start;
-            padding: 6px 8px;
+            padding: 5px 7px;
             gap: 7px;
             border-radius: 10px;
           }
           .ft-store-thumb {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 7px;
           }
           .ft-trust-bar {
-            margin-top: 6px;
-            padding: 5px 10px;
-            gap: 4px 10px;
+            margin-top: 5px;
+            padding: 4px 8px;
+            gap: 3px 10px;
             justify-content: center;
             text-align: center;
-            font-size: 0.67rem;
+            font-size: 0.64rem;
+            border-radius: 10px;
           }
           .ft-banner-dots {
             top: auto;
-            bottom: 174px;
+            bottom: 148px;
             padding: 4px 10px;
-          }
-          .ft-banner-scrim {
-            display: none;
-          }
-          .ft-banner-inner {
-            order: 2;
-            flex: 0 0 auto;
-            padding: 8px 10px 10px;
-            background:
-              radial-gradient(circle at 18% 25%, rgba(34, 139, 78, 0.20), transparent 58%),
-              radial-gradient(circle at 86% 80%, rgba(217, 56, 30, 0.11), transparent 52%),
-              #F3EFE6;
-          }
-          .ft-banner-copy {
-            max-width: 100%;
-            height: 198px;
-            box-sizing: border-box;
-            background: linear-gradient(
-              145deg,
-              rgba(255, 255, 255, 0.56) 0%,
-              rgba(255, 255, 255, 0.34) 100%
-            );
-            backdrop-filter: blur(18px) saturate(180%);
-            -webkit-backdrop-filter: blur(18px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.88);
-            border-radius: 16px;
-            padding: 10px 12px;
-            box-shadow:
-              0 10px 28px rgba(21, 43, 23, 0.08),
-              inset 0 1px 0 rgba(255, 255, 255, 0.95);
-            display: flex;
-            flex-direction: column;
-          }
-          .ft-banner-badge {
-            align-self: flex-start;
-            background: rgba(255, 255, 255, 0.72);
-            border-color: rgba(27, 59, 34, 0.18);
-            color: #1B3B22;
-            text-shadow: none;
-          }
-          .ft-banner-title {
-            font-size: clamp(1.06rem, 4.1vw, 1.22rem);
-            line-height: 1.15;
-            color: #152B17;
-            text-shadow: none;
-            margin: 5px 0 3px;
-            min-height: calc(1.15em * 2);
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-          }
-          .ft-banner-sub {
-            font-size: 0.75rem;
-            line-height: 1.35;
-            color: #4A594C;
-            text-shadow: none;
-            margin-bottom: 6px;
-            min-height: calc(1.35em * 2);
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-          }
-          .ft-banner-perk {
-            border-top-color: #EDE9E1;
-            color: #152B17;
-            text-shadow: none;
-            padding: 5px 0 6px;
-            font-size: 0.7rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-          }
-          .ft-banner-ctas {
-            margin-top: auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            width: 100%;
-          }
-          .ft-banner-cta-primary,
-          .ft-banner-cta-secondary {
-            justify-content: center;
-            width: 100%;
-            box-sizing: border-box;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            padding: 8px 10px;
-            font-size: 0.76rem;
-          }
-          .ft-banner-cta-secondary {
-            background: #FAF8F5;
-            backdrop-filter: none;
-            color: #152B17;
-            border-color: #D8D1C5;
           }
         }
         @media (max-width: 420px) {
           .ft-banner-dots {
             top: auto;
-            bottom: 174px;
+            bottom: 152px;
           }
           .ft-banner-copy {
-            height: 196px;
             padding: 9px 11px;
           }
           .ft-banner-cta-primary,
           .ft-banner-cta-secondary {
-            padding: 8px;
-            font-size: 0.72rem;
+            padding: 7px;
+            font-size: 0.71rem;
           }
         }
       `}),(0,w.jsxs)(`div`,{className:`ft-full-banner`,role:`region`,"aria-roledescription":`carousel`,"aria-label":`Pet shop seasonal deals`,style:{backgroundColor:b.bg},onMouseEnter:()=>u(!0),onMouseLeave:()=>u(!1),onFocus:()=>u(!0),onBlur:()=>u(!1),children:[(0,w.jsxs)(`div`,{className:`ft-video-stage`,children:[f?(0,w.jsx)(`img`,{src:a,alt:`Vibrant companion parrots perched in natural greenery`,className:`ft-banner-bg`,style:{objectPosition:`center center`}}):(0,w.jsx)(`video`,{ref:v,poster:a,autoPlay:!0,muted:!0,loop:!0,playsInline:!0,preload:`auto`,"aria-label":`Vibrant companion parrots perched in natural greenery`,className:`ft-banner-bg`,style:{objectPosition:`center center`},children:(0,w.jsx)(`source`,{src:`/assets/videos/hero-parrots.mp4`,type:`video/mp4`})}),(0,w.jsx)(`div`,{"aria-hidden":`true`,className:`ft-banner-scrim`}),(0,w.jsxs)(`div`,{className:`ft-banner-dots`,children:[o.map((e,t)=>{let n=t===s;return(0,w.jsx)(`button`,{type:`button`,onClick:()=>c(t),"aria-label":`Show deal slide ${t+1}: ${e.title}`,"aria-current":n?`true`:`false`,style:{width:n?`24px`:`8px`,height:`8px`,borderRadius:`999px`,border:`none`,padding:0,cursor:`pointer`,backgroundColor:n?`#FF6247`:`rgba(255, 255, 255, 0.45)`,transition:`width 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease`}},e.id)}),(0,w.jsx)(`button`,{type:`button`,onClick:()=>u(e=>!e),"aria-label":l?`Resume slide rotation`:`Pause slide rotation`,style:{border:`none`,background:`transparent`,color:`rgba(255, 255, 255, 0.9)`,display:`inline-flex`,alignItems:`center`,padding:`0 2px 0 6px`,cursor:`pointer`,borderLeft:`1px solid rgba(255, 255, 255, 0.25)`,marginLeft:`3px`},children:l?(0,w.jsx)(dn,{size:12}):(0,w.jsx)(sn,{size:12})})]}),(0,w.jsxs)(`div`,{className:`ft-store-dock`,children:[(0,w.jsx)(`div`,{className:`ft-store-grid`,children:Cr.map(e=>(0,w.jsxs)(d,{to:e.to,className:`ft-store-card`,children:[(0,w.jsx)(`div`,{className:`ft-store-thumb`,style:{backgroundColor:e.bg},children:(0,w.jsx)(`img`,{src:e.image,alt:e.title,style:{width:`100%`,height:`100%`,objectFit:e.isPortrait?`cover`:`contain`,objectPosition:e.isPortrait?`center top`:`center`}})}),(0,w.jsxs)(`div`,{style:{minWidth:0,flex:1},children:[(0,w.jsx)(`span`,{style:{display:`inline-block`,backgroundColor:e.badgeBg,color:`#FFFFFF`,fontSize:`0.56rem`,fontWeight:800,letterSpacing:`0.04em`,padding:`2px 6px`,borderRadius:`999px`,marginBottom:`2px`},children:e.badge}),(0,w.jsx)(`div`,{style:{fontSize:`0.77rem`,fontWeight:700,color:`#FFFFFF`,textShadow:`0 1px 4px rgba(0, 0, 0, 0.35)`,lineHeight:1.2,whiteSpace:`nowrap`,overflow:`hidden`,textOverflow:`ellipsis`},children:e.title}),(0,w.jsx)(`div`,{style:{fontSize:`0.67rem`,color:`rgba(240, 247, 241, 0.86)`,textShadow:`0 1px 3px rgba(0, 0, 0, 0.3)`,lineHeight:1.25,whiteSpace:`nowrap`,overflow:`hidden`,textOverflow:`ellipsis`},children:e.subtitle}),(0,w.jsxs)(`div`,{style:{display:`inline-flex`,alignItems:`center`,gap:`3px`,fontSize:`0.68rem`,fontWeight:700,color:`#A7F3D0`,textShadow:`0 1px 3px rgba(0, 0, 0, 0.3)`,marginTop:`2px`},children:[e.priceLine,(0,w.jsx)(Le,{size:10})]})]})]},e.id))}),(0,w.jsxs)(`div`,{className:`ft-trust-bar`,children:[(0,w.jsxs)(`span`,{style:{display:`inline-flex`,alignItems:`center`,gap:`6px`},children:[(0,w.jsx)(tr,{size:14,color:`#86EFAC`}),`Free pan-India delivery on supplies ₹999+`]}),(0,w.jsxs)(`span`,{style:{display:`inline-flex`,alignItems:`center`,gap:`6px`},children:[(0,w.jsx)(zn,{size:14,color:`#86EFAC`}),`100% Vet-checked birds & pet-safe gear`]}),(0,w.jsxs)(`span`,{style:{display:`inline-flex`,alignItems:`center`,gap:`6px`},children:[(0,w.jsx)(Yn,{size:14,color:`#FF7A63`}),`Use code `,(0,w.jsx)(`strong`,{style:{color:`#FFFFFF`},children:`FEATHER10`}),` for extra 10% off`]})]})]})]}),(0,w.jsx)(`div`,{className:`ft-banner-inner`,children:(0,w.jsxs)(`div`,{className:`ft-banner-copy`,children:[(0,w.jsxs)(`span`,{className:`ft-banner-badge`,children:[(0,w.jsx)(`span`,{"aria-hidden":`true`,style:{width:`6px`,height:`6px`,borderRadius:`999px`,backgroundColor:b.badgeTone===`#D9381E`?`#FF6B52`:`#6CE689`}}),b.badge]}),(0,w.jsx)(`h1`,{className:`ft-banner-title`,children:b.title}),(0,w.jsx)(`p`,{className:`ft-banner-sub`,children:b.subtitle}),(0,w.jsxs)(`div`,{className:`ft-banner-perk`,children:[(0,w.jsx)(Ce,{size:12,color:`#FF7A63`,style:{flexShrink:0}}),(0,w.jsx)(`span`,{children:b.highlight})]}),(0,w.jsxs)(`div`,{className:`ft-banner-ctas`,children:[(0,w.jsxs)(d,{to:b.primaryCta.to,className:`ft-banner-cta-primary`,children:[b.primaryCta.text,(0,w.jsx)(Le,{size:13})]}),(0,w.jsx)(d,{to:b.secondaryCta.to,className:`ft-banner-cta-secondary`,children:b.secondaryCta.text})]})]})})]})]})}var Tr=[{id:`food`,name:`Food & Seeds`,to:`/accessories?category=Food`,icon:hr,bg:`#EAF2EC`,color:`#1B3B22`},{id:`birds`,name:`Pet Birds`,to:`/birds`,icon:z,bg:`#FDF2E9`,color:`#D9381E`},{id:`treats`,name:`Healthy Treats`,to:`/accessories?category=Food`,icon:Ce,bg:`#EAF2EC`,color:`#1B3B22`},{id:`toys`,name:`Toys & Play`,to:`/accessories?category=Toys`,icon:_n,bg:`#FDF2E9`,color:`#D9381E`},{id:`cages`,name:`Cages & Homes`,to:`/accessories?category=Cages`,icon:ve,bg:`#EAF2EC`,color:`#1B3B22`},{id:`perches`,name:`Perches & Stands`,to:`/accessories?category=Perches`,icon:be,bg:`#FDF2E9`,color:`#D9381E`},{id:`waterers`,name:`Waterers & Bowls`,to:`/accessories?category=Waterers`,icon:ht,bg:`#EAF2EC`,color:`#1B3B22`},{id:`health`,name:`Health & Care`,to:`/accessories?category=Health`,icon:qn,bg:`#FDF2E9`,color:`#D9381E`},{id:`quiz`,name:`Pet Finder Quiz`,to:`/quiz`,icon:lt,bg:`#EAF2EC`,color:`#1B3B22`,highlight:!0}];function Er(){return(0,w.jsxs)(`section`,{style:{width:`100%`,maxWidth:`100%`,margin:`0 auto`,padding:`clamp(16px, 2vw, 24px) clamp(10px, 1.4vw, 20px)`,background:`#FAF8F5`,borderTop:`1px solid #E2DDD3`,borderBottom:`1px solid #E2DDD3`,fontFamily:`Outfit, system-ui, sans-serif`},"aria-label":`Shop by Category`,children:[(0,w.jsx)(`style`,{children:`

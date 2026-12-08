@@ -585,32 +585,96 @@ export default function ModernHero() {
             padding-bottom: 0;
           }
           .ft-full-banner {
-            height: auto;
-            min-height: 0;
+            height: calc(100dvh - var(--ft-nav-h, 87px));
+            min-height: 600px;
             flex: 0 0 auto;
+            display: flex;
             flex-direction: column;
-            align-items: stretch;
-            border-bottom: none;
-            background-color: #FAF8F5 !important;
+            align-items: flex-start;
+            justify-content: flex-start;
           }
           .ft-video-stage {
-            position: relative;
-            inset: auto;
+            position: absolute;
+            inset: 0;
             width: 100%;
-            height: clamp(500px, 72dvh, 660px);
-            min-height: 500px;
-            flex: 0 0 auto;
-            order: 1;
+            height: 100%;
+            min-height: 0;
           }
           .ft-banner-bg {
             position: absolute;
             inset: 0;
             height: 100%;
-            min-height: 0;
-            object-position: center center !important;
+            object-position: center 45% !important;
+          }
+          .ft-banner-inner {
+            position: relative;
+            z-index: 3;
+            flex: 0 0 auto;
+            width: 100%;
+            padding: 10px 10px 0;
+            background: transparent;
+          }
+          .ft-banner-copy {
+            max-width: 100%;
+            min-height: 178px;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+          }
+          .ft-banner-badge {
+            align-self: flex-start;
+            font-size: 0.58rem;
+            padding: 2px 8px;
+          }
+          .ft-banner-title {
+            font-size: clamp(1.04rem, 4.1vw, 1.2rem);
+            line-height: 1.15;
+            margin: 5px 0 3px;
+            min-height: calc(1.15em * 2);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+          .ft-banner-sub {
+            font-size: 0.72rem;
+            line-height: 1.32;
+            margin-bottom: 6px;
+            min-height: calc(1.32em * 2);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+          .ft-banner-perk {
+            padding: 4px 0 6px;
+            font-size: 0.68rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          .ft-banner-ctas {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            width: 100%;
+          }
+          .ft-banner-cta-primary,
+          .ft-banner-cta-secondary {
+            justify-content: center;
+            width: 100%;
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 7px 10px;
+            font-size: 0.74rem;
           }
           .ft-store-dock {
-            padding: 24px 10px 8px;
+            padding: 18px 8px 8px;
           }
           .ft-store-grid {
             display: flex;
@@ -625,141 +689,44 @@ export default function ModernHero() {
             display: none;
           }
           .ft-store-card {
-            flex: 0 0 218px;
+            flex: 0 0 212px;
             scroll-snap-align: start;
-            padding: 6px 8px;
+            padding: 5px 7px;
             gap: 7px;
             border-radius: 10px;
           }
           .ft-store-thumb {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 7px;
           }
           .ft-trust-bar {
-            margin-top: 6px;
-            padding: 5px 10px;
-            gap: 4px 10px;
+            margin-top: 5px;
+            padding: 4px 8px;
+            gap: 3px 10px;
             justify-content: center;
             text-align: center;
-            font-size: 0.67rem;
+            font-size: 0.64rem;
+            border-radius: 10px;
           }
           .ft-banner-dots {
             top: auto;
-            bottom: 174px;
+            bottom: 148px;
             padding: 4px 10px;
-          }
-          .ft-banner-scrim {
-            display: none;
-          }
-          .ft-banner-inner {
-            order: 2;
-            flex: 0 0 auto;
-            padding: 8px 10px 10px;
-            background:
-              radial-gradient(circle at 18% 25%, rgba(34, 139, 78, 0.20), transparent 58%),
-              radial-gradient(circle at 86% 80%, rgba(217, 56, 30, 0.11), transparent 52%),
-              #F3EFE6;
-          }
-          .ft-banner-copy {
-            max-width: 100%;
-            height: 198px;
-            box-sizing: border-box;
-            background: linear-gradient(
-              145deg,
-              rgba(255, 255, 255, 0.56) 0%,
-              rgba(255, 255, 255, 0.34) 100%
-            );
-            backdrop-filter: blur(18px) saturate(180%);
-            -webkit-backdrop-filter: blur(18px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.88);
-            border-radius: 16px;
-            padding: 10px 12px;
-            box-shadow:
-              0 10px 28px rgba(21, 43, 23, 0.08),
-              inset 0 1px 0 rgba(255, 255, 255, 0.95);
-            display: flex;
-            flex-direction: column;
-          }
-          .ft-banner-badge {
-            align-self: flex-start;
-            background: rgba(255, 255, 255, 0.72);
-            border-color: rgba(27, 59, 34, 0.18);
-            color: #1B3B22;
-            text-shadow: none;
-          }
-          .ft-banner-title {
-            font-size: clamp(1.06rem, 4.1vw, 1.22rem);
-            line-height: 1.15;
-            color: #152B17;
-            text-shadow: none;
-            margin: 5px 0 3px;
-            min-height: calc(1.15em * 2);
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-          }
-          .ft-banner-sub {
-            font-size: 0.75rem;
-            line-height: 1.35;
-            color: #4A594C;
-            text-shadow: none;
-            margin-bottom: 6px;
-            min-height: calc(1.35em * 2);
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-          }
-          .ft-banner-perk {
-            border-top-color: #EDE9E1;
-            color: #152B17;
-            text-shadow: none;
-            padding: 5px 0 6px;
-            font-size: 0.7rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-          }
-          .ft-banner-ctas {
-            margin-top: auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            width: 100%;
-          }
-          .ft-banner-cta-primary,
-          .ft-banner-cta-secondary {
-            justify-content: center;
-            width: 100%;
-            box-sizing: border-box;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            padding: 8px 10px;
-            font-size: 0.76rem;
-          }
-          .ft-banner-cta-secondary {
-            background: #FAF8F5;
-            backdrop-filter: none;
-            color: #152B17;
-            border-color: #D8D1C5;
           }
         }
         @media (max-width: 420px) {
           .ft-banner-dots {
             top: auto;
-            bottom: 174px;
+            bottom: 152px;
           }
           .ft-banner-copy {
-            height: 196px;
             padding: 9px 11px;
           }
           .ft-banner-cta-primary,
           .ft-banner-cta-secondary {
-            padding: 8px;
-            font-size: 0.72rem;
+            padding: 7px;
+            font-size: 0.71rem;
           }
         }
       `}</style>
