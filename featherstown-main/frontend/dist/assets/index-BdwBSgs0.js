@@ -2,16 +2,17 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
         .ft-hero-section {
           display: flex;
           flex-direction: column;
-          height: calc(100dvh - var(--ft-nav-h, 118px));
-          min-height: 440px;
-          padding-bottom: 10px;
+          height: auto;
+          min-height: 0;
+          padding-bottom: 14px;
           box-sizing: border-box;
         }
         .ft-full-banner {
           position: relative;
           width: 100%;
-          flex: 1 1 0%;
-          min-height: 220px;
+          flex: 0 0 auto;
+          height: clamp(540px, 75dvh, 780px);
+          min-height: 540px;
           overflow: hidden;
           border-bottom: 1px solid #E5E0D8;
           display: flex;
@@ -227,20 +228,20 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           }
           .ft-full-banner {
             flex: 0 0 auto;
-            height: clamp(290px, 41vw, 440px);
-            min-height: 290px;
+            height: clamp(460px, 64vw, 620px);
+            min-height: 460px;
           }
         }
         @media (max-width: 720px) {
           .ft-hero-section {
-            height: calc(100dvh - var(--ft-nav-h, 87px));
-            min-height: 430px;
+            height: auto;
+            min-height: calc(100dvh - var(--ft-nav-h, 87px));
             padding-bottom: 0;
           }
           .ft-full-banner {
             height: auto;
-            min-height: 0;
-            flex: 1 1 0%;
+            min-height: calc(100dvh - var(--ft-nav-h, 87px));
+            flex: 1 1 auto;
             flex-direction: column;
             align-items: stretch;
             border-bottom: none;
@@ -248,9 +249,9 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           }
           .ft-banner-bg {
             position: relative;
-            height: 0;
-            min-height: 180px;
-            flex: 1 1 0%;
+            height: clamp(420px, 66dvh, 600px);
+            min-height: 420px;
+            flex: 1 0 auto;
             order: 1;
             object-position: center center !important;
           }
