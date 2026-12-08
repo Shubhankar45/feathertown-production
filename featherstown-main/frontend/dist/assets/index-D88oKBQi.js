@@ -497,6 +497,8 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
     grid-column: 1 / -1;
   }
 }
+
+.ed-radio-mark {
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -508,26 +510,7 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
   flex-shrink: 0;
   transition: all 0.2s ease;
 }
-.ed-quiz-opt.active .ed-quiz-options {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-@media (min-width: 640px) {
-  .ed-quiz-options--2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .ed-quiz-options--3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .ed-quiz-options--5 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .ed-quiz-options--5 .ed-quiz-opt:last-child {
-    grid-column: 1 / -1;
-  }
-}
+.ed-quiz-opt.active .ed-radio-mark {
   background: #1B3B22;
   border-color: #1B3B22;
 }
