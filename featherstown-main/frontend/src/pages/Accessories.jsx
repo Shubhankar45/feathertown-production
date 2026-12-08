@@ -127,12 +127,11 @@ export default function Accessories() {
             justifyContent: "space-between",
             alignItems: "center",
             flexWrap: "wrap",
-            gap: 16,
-            marginBottom: 28,
+            gap: 14,
+            marginBottom: 22,
             background: "#FFFFFF",
-            padding: "16px clamp(14px, 3vw, 22px)",
-            borderRadius: 20,
-            boxShadow: "0 2px 10px rgba(21, 43, 23, 0.04)",
+            padding: "14px clamp(12px, 2vw, 18px)",
+            borderRadius: 14,
             border: "1px solid #E2DDD3",
           }}
         >
@@ -288,8 +287,8 @@ export default function Accessories() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(clamp(160px, 22vw, 275px), 1fr))",
-              gap: "clamp(12px, 2.2vw, 24px)",
+              gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, clamp(148px, 21vw, 270px)), 1fr))",
+              gap: "clamp(10px, 1.3vw, 16px)",
             }}
           >
             {filteredItems.map((prod) => {
@@ -306,14 +305,13 @@ export default function Accessories() {
                   key={prodId}
                   className="t-hover-lift group"
                   style={{
-                    borderRadius: 20,
+                    borderRadius: 14,
                     background: "#FFFFFF",
                     border: "1px solid #E2DDD3",
-                    padding: 14,
+                    padding: 12,
                     display: "flex",
                     flexDirection: "column",
                     position: "relative",
-                    boxShadow: "0 2px 10px rgba(21, 43, 23, 0.03)",
                   }}
                 >
                   {/* Image */}
@@ -321,38 +319,20 @@ export default function Accessories() {
                     to={`/accessories/${prod.slug || prodId}`}
                     className="t-img-zoom block relative"
                     style={{
-                      aspectRatio: "1/1",
-                      background: "#FAF8F5",
-                      borderRadius: 14,
+                      aspectRatio: "4 / 3",
+                      background: "#F7F5F0",
+                      borderRadius: 10,
                       overflow: "hidden",
-                      border: "1px solid #EFECE4",
-                      marginBottom: 12,
+                      marginBottom: 10,
                     }}
                   >
-                    {prod.badge && (
+                    {discountPct > 0 ? (
                       <span
+                        className="t-nums"
                         style={{
                           position: "absolute",
-                          top: 10,
-                          left: 10,
-                          zIndex: 10,
-                          background: "#1B3B22",
-                          color: "#FFFFFF",
-                          fontSize: 10,
-                          fontWeight: 800,
-                          padding: "3px 9px",
-                          borderRadius: 999,
-                        }}
-                      >
-                        {prod.badge}
-                      </span>
-                    )}
-                    {discountPct > 0 && (
-                      <span
-                        style={{
-                          position: "absolute",
-                          top: 10,
-                          right: 10,
+                          top: 8,
+                          left: 8,
                           zIndex: 10,
                           background: "#D9381E",
                           color: "#FFFFFF",
@@ -364,7 +344,24 @@ export default function Accessories() {
                       >
                         {discountPct}% OFF
                       </span>
-                    )}
+                    ) : prod.badge ? (
+                      <span
+                        style={{
+                          position: "absolute",
+                          top: 8,
+                          left: 8,
+                          zIndex: 10,
+                          background: "#1B3B22",
+                          color: "#FFFFFF",
+                          fontSize: 10,
+                          fontWeight: 700,
+                          padding: "3px 8px",
+                          borderRadius: 999,
+                        }}
+                      >
+                        {prod.badge}
+                      </span>
+                    ) : null}
                     <img
                       src={imgSrc}
                       alt={prod.name}
@@ -374,31 +371,22 @@ export default function Accessories() {
                     />
                   </Link>
 
-                  {/* Category & Stock */}
+                  {/* Category & Rating */}
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
                     <span
                       style={{
                         fontSize: 10.5,
-                        fontWeight: 800,
+                        fontWeight: 700,
                         textTransform: "uppercase",
-                        color: "#1B3B22",
-                        letterSpacing: 0.6,
+                        color: "#736B5E",
+                        letterSpacing: "0.06em",
                       }}
                     >
                       {prod.category}
                     </span>
-                    <span
-                      style={{
-                        fontSize: 10.5,
-                        fontWeight: 700,
-                        color: outOfStock ? "#D9381E" : "#1B3B22",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 3,
-                      }}
-                    >
-                      <CheckCircle2 size={11} strokeWidth={2.4} />
-                      {outOfStock ? "Out of Stock" : "In Stock"}
+                    <span className="t-nums" style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 11.5, fontWeight: 700, color: "#152B17" }}>
+                      <Star size={11} fill="#1B3B22" strokeWidth={0} />
+                      {prod.rating}
                     </span>
                   </div>
 
@@ -406,13 +394,13 @@ export default function Accessories() {
                   <Link
                     to={`/accessories/${prod.slug || prodId}`}
                     style={{
-                      fontSize: 14.5,
+                      fontSize: 13.5,
                       fontWeight: 700,
                       color: "#152B17",
                       textDecoration: "none",
-                      lineHeight: 1.35,
-                      marginBottom: 8,
-                      minHeight: 40,
+                      lineHeight: 1.32,
+                      marginBottom: 10,
+                      minHeight: 36,
                       display: "-webkit-box",
                       WebkitLineClamp: 2,
                       WebkitBoxOrient: "vertical",
@@ -422,25 +410,24 @@ export default function Accessories() {
                     {prod.name}
                   </Link>
 
-                  {/* Rating */}
-                  <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 11.5, marginBottom: 10 }}>
-                    <span style={{ display: "inline-flex", gap: 2, color: "#1B3B22" }}>
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} size={12} fill="#1B3B22" strokeWidth={0} />
-                      ))}
-                    </span>
-                    <span style={{ fontWeight: 700, color: "#152B17" }}>{prod.rating}</span>
-                    <span style={{ color: "#736B5E" }}>({prod.reviewsCount || 120})</span>
-                  </div>
-
-                  {/* Price & Add to Cart */}
-                  <div style={{ marginTop: "auto" }}>
-                    <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 10 }}>
-                      <span style={{ fontSize: 18, fontWeight: 900, color: "#152B17" }}>
+                  {/* Price & Add to Cart Row */}
+                  <div
+                    style={{
+                      marginTop: "auto",
+                      paddingTop: 10,
+                      borderTop: "1px solid #EFECE4",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 8,
+                    }}
+                  >
+                    <div className="t-nums" style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+                      <span style={{ fontSize: 15.5, fontWeight: 800, color: "#152B17", letterSpacing: "-0.015em", lineHeight: 1.1 }}>
                         ₹{Number(prod.price).toLocaleString("en-IN")}
                       </span>
                       {mrpVal && mrpVal > prod.price && (
-                        <span style={{ fontSize: 12, color: "#736B5E", textDecoration: "line-through" }}>
+                        <span style={{ fontSize: 11, color: "#736B5E", textDecoration: "line-through" }}>
                           ₹{Number(mrpVal).toLocaleString("en-IN")}
                         </span>
                       )}
@@ -448,14 +435,15 @@ export default function Accessories() {
 
                     {inCart ? (
                       <div
+                        className="t-nums"
                         style={{
-                          display: "flex",
+                          display: "inline-flex",
                           alignItems: "center",
-                          justifyContent: "space-between",
+                          gap: 4,
                           background: "#1B3B22",
                           color: "#FFFFFF",
                           borderRadius: 999,
-                          padding: "4px 6px",
+                          padding: "3px 5px",
                         }}
                       >
                         <button
@@ -463,8 +451,8 @@ export default function Accessories() {
                           onClick={() => updateQuantity(prodId, inCart.quantity - 1)}
                           aria-label="Decrease quantity"
                           style={{
-                            width: 30,
-                            height: 30,
+                            width: 24,
+                            height: 24,
                             borderRadius: "50%",
                             background: "rgba(255,255,255,0.16)",
                             color: "#FFFFFF",
@@ -475,16 +463,16 @@ export default function Accessories() {
                             cursor: "pointer",
                           }}
                         >
-                          <Minus size={14} strokeWidth={2.4} />
+                          <Minus size={12} strokeWidth={2.4} />
                         </button>
-                        <span style={{ fontSize: 13, fontWeight: 800 }}>{inCart.quantity} in Cart</span>
+                        <span style={{ fontSize: 12, fontWeight: 800, minWidth: 16, textAlign: "center" }}>{inCart.quantity}</span>
                         <button
                           type="button"
                           onClick={() => updateQuantity(prodId, inCart.quantity + 1)}
                           aria-label="Increase quantity"
                           style={{
-                            width: 30,
-                            height: 30,
+                            width: 24,
+                            height: 24,
                             borderRadius: "50%",
                             background: "rgba(255,255,255,0.16)",
                             color: "#FFFFFF",
@@ -495,7 +483,7 @@ export default function Accessories() {
                             cursor: "pointer",
                           }}
                         >
-                          <Plus size={14} strokeWidth={2.4} />
+                          <Plus size={12} strokeWidth={2.4} />
                         </button>
                       </div>
                     ) : (
@@ -505,24 +493,22 @@ export default function Accessories() {
                         onClick={() => handleAddToCart(prod)}
                         className="t-btn-press"
                         style={{
-                          width: "100%",
                           background: outOfStock ? "#E2DDD3" : "#D9381E",
                           color: outOfStock ? "#736B5E" : "#FFFFFF",
                           border: "none",
-                          padding: "10px 12px",
+                          padding: "7px 13px",
                           borderRadius: 999,
-                          fontSize: 13,
-                          fontWeight: 800,
+                          fontSize: 12,
+                          fontWeight: 700,
                           cursor: outOfStock ? "not-allowed" : "pointer",
-                          display: "flex",
+                          display: "inline-flex",
                           alignItems: "center",
-                          justifyContent: "center",
-                          gap: 6,
-                          boxShadow: outOfStock ? "none" : "0 3px 10px rgba(217, 56, 30, 0.25)",
+                          gap: 5,
+                          whiteSpace: "nowrap",
                         }}
                       >
-                        <ShoppingBag size={14} strokeWidth={2.2} />
-                        <span>{outOfStock ? "Out of Stock" : "Add to Cart"}</span>
+                        <ShoppingBag size={13} strokeWidth={2.2} />
+                        <span>{outOfStock ? "Sold Out" : "Add"}</span>
                       </button>
                     )}
                   </div>

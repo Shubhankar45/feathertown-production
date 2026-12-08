@@ -4,7 +4,7 @@
 ═══════════════════════════════════════════════════ */
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Search, X, ZoomIn } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { SearchIco, WAIco, XIcon } from "../ui/Icons";
 import CompatibilityBadge from "../CompatibilityBadge";
 import useSavedQuizAnswers from "../../hooks/useSavedQuizAnswers";
@@ -100,14 +100,13 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
           className="rv"
           style={{
             background: "#FFFFFF",
-            borderRadius: 22,
-            padding: "16px 20px",
+            borderRadius: 14,
+            padding: "14px clamp(12px, 2vw, 18px)",
             border: "1px solid #E2DDD3",
-            boxShadow: "0 2px 12px rgba(21, 43, 23, 0.04)",
-            marginBottom: 32,
+            marginBottom: 24,
             display: "flex",
             flexDirection: "column",
-            gap: 14,
+            gap: 12,
           }}
         >
           {/* Search Box */}
@@ -269,27 +268,38 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 270px), 1fr))",
-            gap: 24,
+            gap: "clamp(12px, 1.5vw, 18px)",
           }}
         >
           {filtered.map((p) => {
             const isCmp = compared.find((x) => x.id === p.id);
             const isAvailable = p.status === "available" || p.status === "Available";
+            const isStudioCutout = /cinnamon/i.test(p.name || "") || /cinnamon/i.test(p.image || "");
 
             return (
               <SpotlightCard
                 key={p.id}
-                spotlightColor="rgba(27, 59, 34, 0.08)"
+                spotlightColor="rgba(27, 59, 34, 0.06)"
                 borderColor="#E2DDD3"
                 className="t-hover-lift flex flex-col h-full"
                 style={{
-                  borderRadius: 24,
-                  boxShadow: "0 4px 18px rgba(21, 43, 23, 0.04)",
+                  borderRadius: 14,
                   background: "#FFFFFF",
                 }}
               >
-                {/* Photo container */}
-                <div style={{ position: "relative", height: 220, overflow: "hidden", background: "#FAF8F5" }}>
+                {/* Photo container (clean top status pill + compare pill only) */}
+                <div
+                  style={{
+                    position: "relative",
+                    height: 225,
+                    overflow: "hidden",
+                    background: isStudioCutout
+                      ? "linear-gradient(155deg, #F4F1EA 0%, #E7E3D7 100%)"
+                      : "#FAF8F5",
+                    padding: isStudioCutout ? "14px 10px 0" : 0,
+                    boxSizing: "border-box",
+                  }}
+                >
                   <img
                     src={p.image}
                     alt={p.name}
@@ -297,14 +307,15 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
                     style={{
                       width: "100%",
                       height: "100%",
-                      objectFit: "cover",
-                      objectPosition: "center top",
+                      objectFit: isStudioCutout ? "contain" : "cover",
+                      objectPosition: isStudioCutout ? "center bottom" : "center top",
+                      mixBlendMode: isStudioCutout ? "multiply" : "normal",
                       display: "block",
                       cursor: "zoom-in",
                       transition: "transform 0.4s ease",
                     }}
                     onClick={() => setLB({ img: p.image, name: p.name })}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.08)")}
+                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.06)")}
                     onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
                   />
 
@@ -315,19 +326,18 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
                       top: 10,
                       left: 10,
                       zIndex: 3,
-                      background: "rgba(255, 255, 255, 0.95)",
+                      background: "rgba(255, 255, 255, 0.94)",
                       backdropFilter: "blur(6px)",
                       border: "1px solid #E2DDD3",
-                      borderRadius: 8,
-                      padding: "4px 8px",
+                      borderRadius: 999,
+                      padding: "3px 9px",
                       display: "flex",
                       alignItems: "center",
                       gap: 4,
-                      fontSize: 11,
+                      fontSize: 10.5,
                       fontWeight: 700,
                       color: "#152B17",
                       cursor: "pointer",
-                      boxShadow: "0 2px 6px rgba(0, 0, 0, 0.06)",
                     }}
                   >
                     <input
@@ -343,17 +353,16 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
                   <div style={{ position: "absolute", top: 10, right: 10, zIndex: 2 }}>
                     <span
                       style={{
-                        background: isAvailable ? "#E7EFE8" : "#FDECE8",
+                        background: "rgba(255, 255, 255, 0.94)",
                         color: isAvailable ? "#1B3B22" : "#D9381E",
-                        border: `1px solid ${isAvailable ? "#B8D4BA" : "#F4B8AC"}`,
+                        border: "1px solid #E2DDD3",
                         borderRadius: 999,
-                        padding: "3px 10px",
+                        padding: "3px 9px",
                         fontSize: 10.5,
                         fontWeight: 700,
                         display: "inline-flex",
                         alignItems: "center",
                         gap: 4,
-                        backdropFilter: "blur(6px)",
                       }}
                     >
                       <span
@@ -361,90 +370,44 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
                           width: 5,
                           height: 5,
                           borderRadius: "50%",
-                          background: isAvailable ? "#1B3B22" : "#D9381E",
+                          background: isAvailable ? "#228B4E" : "#D9381E",
                         }}
                       />
                       {isAvailable ? "Available" : "Sold Out"}
                     </span>
                   </div>
-
-                  {/* Category Pill */}
-                  <div
-                    style={{
-                      position: "absolute",
-                      bottom: 10,
-                      left: 10,
-                      zIndex: 2,
-                      background: "rgba(255, 255, 255, 0.95)",
-                      backdropFilter: "blur(6px)",
-                      color: "#1B3B22",
-                      border: "1px solid #B8D4BA",
-                      fontSize: 10,
-                      fontWeight: 800,
-                      padding: "3px 10px",
-                      borderRadius: 999,
-                      letterSpacing: 0.5,
-                      textTransform: "uppercase",
-                      boxShadow: "0 2px 6px rgba(0, 0, 0, 0.06)",
-                    }}
-                  >
-                    {p.category}
-                  </div>
-
-                  {/* Zoom indicator */}
-                  <div
-                    style={{
-                      position: "absolute",
-                      bottom: 10,
-                      right: 10,
-                      zIndex: 2,
-                      background: "rgba(255, 255, 255, 0.9)",
-                      color: "#736B5E",
-                      fontSize: 10,
-                      padding: "3px 8px",
-                      borderRadius: 6,
-                      backdropFilter: "blur(4px)",
-                      border: "1px solid #E2DDD3",
-                      pointerEvents: "none",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 4,
-                    }}
-                  >
-                    <ZoomIn size={11} strokeWidth={2.2} />
-                    <span>Zoom</span>
-                  </div>
                 </div>
 
                 {/* Card Content */}
-                <div style={{ padding: "18px 20px 20px", display: "flex", flexDirection: "column", flex: 1 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
+                <div style={{ padding: "14px 16px 16px", display: "flex", flexDirection: "column", flex: 1, borderTop: "1px solid #EFECE4" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, marginBottom: 4 }}>
                     <h3
                       style={{
                         fontFamily: "Outfit, system-ui, sans-serif",
                         fontWeight: 800,
-                        fontSize: 18,
+                        fontSize: 16.5,
                         color: "#152B17",
-                        lineHeight: 1.25,
+                        lineHeight: 1.2,
+                        margin: 0,
                       }}
                     >
                       {p.name}
                     </h3>
                     <span
+                      className="t-nums"
                       style={{
                         fontWeight: 800,
-                        fontSize: 13,
-                        color: "#1B3B22",
-                        background: "#E7EFE8",
-                        border: "1px solid #B8D4BA",
-                        padding: "3px 10px",
-                        borderRadius: 8,
+                        fontSize: 14,
+                        color: "#D9381E",
                         flexShrink: 0,
-                        marginLeft: 8,
                       }}
                     >
                       {p.price}
                     </span>
+                  </div>
+
+                  <div style={{ fontSize: 10.5, fontWeight: 700, color: "#736B5E", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>
+                    {p.category}
                   </div>
 
                   <p
@@ -568,7 +531,7 @@ export default function BirdsShowcase({ parrots = [], standalone = false }) {
             style={{
               maxWidth: "92vw",
               maxHeight: "86vh",
-              borderRadius: 20,
+              borderRadius: 14,
               boxShadow: "0 24px 60px rgba(0,0,0,0.8)",
               objectFit: "contain",
               border: "1px solid rgba(255, 255, 255, 0.1)",

@@ -68,10 +68,11 @@ const FALLBACK_PRODUCTS = [
 export default function BestSellers() {
   const { items: cartItems, addItem, updateQuantity } = useCart();
   const [products, setProducts] = useState(FALLBACK_PRODUCTS);
+  const [activeCat, setActiveCat] = useState("All");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/accessories?limit=8")
+    fetch("/api/accessories?limit=16")
       .then((r) => (r.ok ? r.json() : []))
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
@@ -84,12 +85,18 @@ export default function BestSellers() {
             reviewsCount: item.reviewsCount || 180 + idx * 45,
             image: resolveProductImage(item),
           }));
-          setProducts(enriched.slice(0, 8));
+          setProducts(enriched);
         }
       })
       .catch((err) => console.error("Failed to load best sellers:", err))
       .finally(() => setLoading(false));
   }, []);
+
+  const cats = ["All", ...Array.from(new Set(products.map((p) => p.category).filter(Boolean))).slice(0, 5)];
+  const visibleProducts = (activeCat === "All"
+    ? products
+    : products.filter((p) => p.category?.toLowerCase() === activeCat.toLowerCase())
+  ).slice(0, 8);
 
   const handleAddToCart = (product, e) => {
     e.preventDefault();
@@ -102,7 +109,7 @@ export default function BestSellers() {
   return (
     <section
       style={{
-        padding: "clamp(24px, 3vw, 38px) clamp(10px, 1.4vw, 20px)",
+        padding: "clamp(28px, 3.2vw, 44px) clamp(10px, 1.4vw, 20px)",
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
@@ -110,65 +117,94 @@ export default function BestSellers() {
         fontFamily: "Outfit, system-ui, sans-serif",
       }}
     >
-      {/* Section Header */}
+      {/* Section Header + Inline Category Switcher */}
       <div
         style={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "flex-end",
           flexWrap: "wrap",
-          gap: 12,
-          marginBottom: "clamp(16px, 2vw, 24px)",
+          gap: 14,
+          marginBottom: "clamp(16px, 2vw, 22px)",
         }}
       >
         <div>
           <h2
             style={{
-              fontSize: "clamp(19px, 1.9vw, 24px)",
+              fontSize: "clamp(20px, 2vw, 25px)",
               fontWeight: 800,
               color: "#152B17",
               letterSpacing: "-0.02em",
-              margin: "0 0 3px 0",
+              margin: "0 0 4px 0",
             }}
           >
             Best Selling Pet Supplies
           </h2>
-          <p style={{ fontSize: 13, color: "#736B5E", margin: 0 }}>
-            Top-rated food, cages, perches &amp; toys loved by pet parents across India.
+          <p style={{ fontSize: 13.5, color: "#736B5E", margin: 0 }}>
+            Trusted nutrition, flight cages, java perches &amp; enrichment toys shipped fast.
           </p>
         </div>
 
-        <Link
-          to="/accessories"
-          className="t-btn-press"
-          style={{
-            fontSize: 13.5,
-            fontWeight: 800,
-            color: "#1B3B22",
-            textDecoration: "none",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            background: "#FAF8F5",
-            border: "1px solid #E2DDD3",
-            padding: "9px 18px",
-            borderRadius: 999,
-          }}
-        >
-          <span>Shop All Products</span>
-          <ArrowRight size={15} strokeWidth={2.4} />
-        </Link>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+            {cats.map((c) => {
+              const isAct = activeCat === c;
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setActiveCat(c)}
+                  className="t-btn-press"
+                  style={{
+                    padding: "6px 13px",
+                    borderRadius: 999,
+                    fontSize: 12.5,
+                    fontWeight: isAct ? 700 : 600,
+                    cursor: "pointer",
+                    border: `1px solid ${isAct ? "#1B3B22" : "#E2DDD3"}`,
+                    background: isAct ? "#1B3B22" : "#FAF8F5",
+                    color: isAct ? "#FFFFFF" : "#152B17",
+                    transition: "all 0.16s ease",
+                  }}
+                >
+                  {c}
+                </button>
+              );
+            })}
+          </div>
+
+          <Link
+            to="/accessories"
+            className="t-btn-press"
+            style={{
+              fontSize: 13,
+              fontWeight: 700,
+              color: "#1B3B22",
+              textDecoration: "none",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 5,
+              background: "#FFFFFF",
+              border: "1px solid #E2DDD3",
+              padding: "6px 14px",
+              borderRadius: 999,
+            }}
+          >
+            <span>View All</span>
+            <ArrowRight size={14} strokeWidth={2.2} />
+          </Link>
+        </div>
       </div>
 
-      {/* Responsive E-Com Grid (2-col mobile, 4-5 col full-width desktop) */}
+      {/* Responsive E-Com Grid */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, clamp(138px, 20vw, 255px)), 1fr))",
-          gap: "clamp(8px, 1.3vw, 16px)",
+          gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, clamp(148px, 21vw, 270px)), 1fr))",
+          gap: "clamp(10px, 1.3vw, 16px)",
         }}
       >
-        {products.map((prod) => {
+        {visibleProducts.map((prod) => {
           const prodId = prod.id || prod._id;
           const inCart = cartItems.find((c) => c.id === prodId);
           const mrpVal = prod.mrp || prod.originalPrice;
@@ -180,72 +216,41 @@ export default function BestSellers() {
           return (
             <div
               key={prodId}
-              className="group"
+              className="t-hover-lift group"
               style={{
-                background: "#FAF8F5",
-                borderRadius: 16,
+                background: "#FFFFFF",
+                borderRadius: 14,
                 border: "1px solid #E2DDD3",
                 padding: 12,
                 display: "flex",
                 flexDirection: "column",
                 position: "relative",
-                transition: "transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "#1B3B22";
-                e.currentTarget.style.boxShadow = "0 10px 26px rgba(27, 59, 34, 0.08)";
-                e.currentTarget.style.transform = "translateY(-3px)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "#E2DDD3";
-                e.currentTarget.style.boxShadow = "none";
-                e.currentTarget.style.transform = "translateY(0)";
               }}
             >
-              {/* Product Image Link */}
+              {/* Clean Image Viewport (Single crisp tag max) */}
               <Link
                 to={`/accessories/${prod.slug || prodId}`}
                 style={{
                   position: "relative",
                   width: "100%",
                   aspectRatio: "4 / 3",
-                  background: "#FFFFFF",
-                  borderRadius: 12,
+                  background: "#F7F5F0",
+                  borderRadius: 10,
                   overflow: "hidden",
                   marginBottom: 10,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  border: "1px solid #EFECE4",
                   textDecoration: "none",
                 }}
               >
-                {prod.badge && (
+                {discountPct > 0 ? (
                   <span
+                    className="t-nums"
                     style={{
                       position: "absolute",
-                      top: 10,
-                      left: 10,
-                      zIndex: 2,
-                      background: "#1B3B22",
-                      color: "#FFFFFF",
-                      fontSize: 10,
-                      fontWeight: 800,
-                      padding: "3px 9px",
-                      borderRadius: 999,
-                      letterSpacing: "0.02em",
-                    }}
-                  >
-                    {prod.badge}
-                  </span>
-                )}
-
-                {discountPct > 0 && (
-                  <span
-                    style={{
-                      position: "absolute",
-                      top: 10,
-                      right: 10,
+                      top: 8,
+                      left: 8,
                       zIndex: 2,
                       background: "#D9381E",
                       color: "#FFFFFF",
@@ -257,7 +262,24 @@ export default function BestSellers() {
                   >
                     {discountPct}% OFF
                   </span>
-                )}
+                ) : prod.badge ? (
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: 8,
+                      left: 8,
+                      zIndex: 2,
+                      background: "#1B3B22",
+                      color: "#FFFFFF",
+                      fontSize: 10,
+                      fontWeight: 700,
+                      padding: "3px 8px",
+                      borderRadius: 999,
+                    }}
+                  >
+                    {prod.badge}
+                  </span>
+                ) : null}
 
                 <img
                   src={imgSrc}
@@ -273,38 +295,30 @@ export default function BestSellers() {
                 />
               </Link>
 
-              {/* Category & Stock */}
+              {/* Category & Rating */}
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  marginBottom: 5,
+                  gap: 6,
+                  marginBottom: 4,
                 }}
               >
                 <span
                   style={{
                     fontSize: 10.5,
-                    fontWeight: 800,
+                    fontWeight: 700,
                     textTransform: "uppercase",
                     letterSpacing: "0.06em",
-                    color: "#1B3B22",
+                    color: "#736B5E",
                   }}
                 >
                   {prod.category || "Pet Care"}
                 </span>
-                <span
-                  style={{
-                    fontSize: 10.5,
-                    fontWeight: 700,
-                    color: outOfStock ? "#D9381E" : "#1B3B22",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 3,
-                  }}
-                >
-                  <CheckCircle2 size={11} strokeWidth={2.4} />
-                  {outOfStock ? "Out of Stock" : "In Stock"}
+                <span className="t-nums" style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 11.5, fontWeight: 700, color: "#152B17" }}>
+                  <Star size={11} fill="#1B3B22" strokeWidth={0} />
+                  {prod.rating}
                 </span>
               </div>
 
@@ -317,7 +331,7 @@ export default function BestSellers() {
                   fontWeight: 700,
                   color: "#152B17",
                   lineHeight: 1.32,
-                  marginBottom: 6,
+                  marginBottom: 10,
                   minHeight: 36,
                   display: "-webkit-box",
                   WebkitLineClamp: 2,
@@ -328,25 +342,24 @@ export default function BestSellers() {
                 {prod.name}
               </Link>
 
-              {/* Rating */}
-              <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 10 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 2, color: "#1B3B22" }}>
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={11.5} fill="#1B3B22" strokeWidth={0} />
-                  ))}
-                </div>
-                <span style={{ fontSize: 11.5, fontWeight: 700, color: "#152B17" }}>{prod.rating}</span>
-                <span style={{ fontSize: 10.5, color: "#736B5E" }}>({prod.reviewsCount})</span>
-              </div>
-
-              {/* Price & Add to Cart Row */}
-              <div style={{ marginTop: "auto" }}>
-                <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 8 }}>
-                  <span style={{ fontSize: 16, fontWeight: 800, color: "#152B17", letterSpacing: "-0.015em" }}>
+              {/* Price + Action Row */}
+              <div
+                style={{
+                  marginTop: "auto",
+                  paddingTop: 10,
+                  borderTop: "1px solid #EFECE4",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 8,
+                }}
+              >
+                <div className="t-nums" style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+                  <span style={{ fontSize: 15.5, fontWeight: 800, color: "#152B17", letterSpacing: "-0.015em", lineHeight: 1.1 }}>
                     ₹{Number(prod.price).toLocaleString("en-IN")}
                   </span>
                   {mrpVal && mrpVal > prod.price && (
-                    <span style={{ fontSize: 11.5, color: "#736B5E", textDecoration: "line-through" }}>
+                    <span style={{ fontSize: 11, color: "#736B5E", textDecoration: "line-through" }}>
                       ₹{Number(mrpVal).toLocaleString("en-IN")}
                     </span>
                   )}
@@ -354,14 +367,15 @@ export default function BestSellers() {
 
                 {inCart ? (
                   <div
+                    className="t-nums"
                     style={{
-                      display: "flex",
+                      display: "inline-flex",
                       alignItems: "center",
-                      justifyContent: "space-between",
+                      gap: 4,
                       background: "#1B3B22",
                       color: "#FFFFFF",
                       borderRadius: 999,
-                      padding: "4px 6px",
+                      padding: "3px 5px",
                     }}
                   >
                     <button
@@ -373,8 +387,8 @@ export default function BestSellers() {
                       }}
                       aria-label="Decrease quantity"
                       style={{
-                        width: 30,
-                        height: 30,
+                        width: 24,
+                        height: 24,
                         borderRadius: "50%",
                         background: "rgba(255,255,255,0.16)",
                         color: "#FFFFFF",
@@ -385,10 +399,10 @@ export default function BestSellers() {
                         cursor: "pointer",
                       }}
                     >
-                      <Minus size={14} strokeWidth={2.4} />
+                      <Minus size={12} strokeWidth={2.4} />
                     </button>
-                    <span style={{ fontSize: 13, fontWeight: 800 }}>
-                      {inCart.quantity} in Cart
+                    <span style={{ fontSize: 12, fontWeight: 800, minWidth: 16, textAlign: "center" }}>
+                      {inCart.quantity}
                     </span>
                     <button
                       type="button"
@@ -399,8 +413,8 @@ export default function BestSellers() {
                       }}
                       aria-label="Increase quantity"
                       style={{
-                        width: 30,
-                        height: 30,
+                        width: 24,
+                        height: 24,
                         borderRadius: "50%",
                         background: "rgba(255,255,255,0.16)",
                         color: "#FFFFFF",
@@ -411,34 +425,32 @@ export default function BestSellers() {
                         cursor: "pointer",
                       }}
                     >
-                      <Plus size={14} strokeWidth={2.4} />
+                      <Plus size={12} strokeWidth={2.4} />
                     </button>
                   </div>
                 ) : (
                   <button
                     type="button"
-                    disabled={outOfStock || loading && products.length === 0}
+                    disabled={outOfStock || (loading && products.length === 0)}
                     onClick={(e) => handleAddToCart(prod, e)}
                     className="t-btn-press"
                     style={{
-                      width: "100%",
                       background: outOfStock ? "#E2DDD3" : "#D9381E",
                       color: outOfStock ? "#736B5E" : "#FFFFFF",
                       border: "none",
-                      padding: "10px 14px",
+                      padding: "7px 13px",
                       borderRadius: 999,
-                      fontSize: 13,
-                      fontWeight: 800,
+                      fontSize: 12,
+                      fontWeight: 700,
                       cursor: outOfStock ? "not-allowed" : "pointer",
-                      display: "flex",
+                      display: "inline-flex",
                       alignItems: "center",
-                      justifyContent: "center",
-                      gap: 7,
-                      boxShadow: outOfStock ? "none" : "0 3px 10px rgba(217, 56, 30, 0.24)",
+                      gap: 5,
+                      whiteSpace: "nowrap",
                     }}
                   >
-                    <ShoppingCart size={15} strokeWidth={2.3} />
-                    <span>{outOfStock ? "Out of Stock" : "Add to Cart"}</span>
+                    <ShoppingCart size={13} strokeWidth={2.2} />
+                    <span>{outOfStock ? "Sold Out" : "Add"}</span>
                   </button>
                 )}
               </div>

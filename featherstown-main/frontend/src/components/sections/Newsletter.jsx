@@ -10,12 +10,10 @@
    - Spam-protected & validation integrated
 ═══════════════════════════════════════════════════════════════ */
 import { useState, useCallback, useRef } from "react";
-import { Heart, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { toast } from "../ui/Toast";
 import { isValidEmail, checkBotSubmission } from "../../utils/validation";
 import { trackEvent } from "../../utils/analytics";
-import conureImg from "../../assets/birds/crop-sun-conure.jpg";
-import cockatielImg from "../../assets/birds/crop-cockatiel.jpg";
 
 export default function Newsletter() {
   const [email, setEmail] = useState("");
@@ -67,11 +65,12 @@ export default function Newsletter() {
   return (
     <section
       style={{
-        padding: "clamp(28px, 3.5vw, 44px) clamp(10px, 1.4vw, 20px)",
+        padding: "clamp(32px, 4vw, 52px) clamp(10px, 1.4vw, 20px)",
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
-        background: "#FAF8F5",
+        background: "#152B17",
+        color: "#FAF8F5",
         fontFamily: "Outfit, system-ui, sans-serif",
         position: "relative",
         overflow: "hidden",
@@ -81,82 +80,61 @@ export default function Newsletter() {
       <div
         style={{
           width: "100%",
-          maxWidth: 1160,
+          maxWidth: 1180,
           margin: "0 auto",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: "clamp(20px, 4vw, 48px)",
+          flexWrap: "wrap",
+          gap: "clamp(20px, 3.5vw, 40px)",
           position: "relative",
         }}
       >
-        {/* Left Companion Bird Accent (Desktop/Tablet) */}
-        <div
-          className="hidden md:flex"
-          style={{
-            width: 84,
-            height: 84,
-            borderRadius: "50%",
-            overflow: "hidden",
-            border: "2.5px solid #FFFFFF",
-            boxShadow: "0 6px 18px rgba(0,0,0,0.06)",
-            flexShrink: 0,
-          }}
-        >
-          <img
-            src={conureImg}
-            alt="Friendly sun conure companion bird"
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          />
-        </div>
-
-        {/* Center Content & Form */}
-        <div
-          style={{
-            flex: 1,
-            textAlign: "center",
-            maxWidth: 540,
-            margin: "0 auto",
-          }}
-        >
+        {/* Left Copy */}
+        <div style={{ flex: "1 1 320px", minWidth: 0 }}>
           <h2
             style={{
-              fontSize: "clamp(19px, 1.9vw, 24px)",
+              fontSize: "clamp(20px, 2.2vw, 26px)",
               fontWeight: 800,
-              color: "#152B17",
+              color: "#FFFFFF",
               letterSpacing: "-0.02em",
               margin: "0 0 6px 0",
             }}
           >
-            Get 10% Off Your First Pet Shop Order
+            Get 10% Off Your First Order
           </h2>
           <p
             style={{
-              fontSize: 13,
-              color: "#736B5E",
-              margin: "0 0 16px 0",
-              lineHeight: 1.45,
+              fontSize: 13.5,
+              color: "#D3DED5",
+              margin: 0,
+              lineHeight: 1.5,
+              maxWidth: 460,
             }}
           >
-            Join the FeatherTown club for exclusive member deals, pet care tips, and fresh weekly arrivals.
+            Join the FeatherTown club for member pricing, seasonal bird care guides, and early access to newly weaned companions.
           </p>
+        </div>
 
+        {/* Right Form */}
+        <div style={{ flex: "1 1 320px", maxWidth: 480, width: "100%" }}>
           {done ? (
             <div
               style={{
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 8,
-                background: "#EAF2EC",
-                color: "#1B3B22",
-                padding: "12px 24px",
+                background: "rgba(255, 255, 255, 0.14)",
+                border: "1px solid rgba(255, 255, 255, 0.25)",
+                color: "#FFFFFF",
+                padding: "12px 20px",
                 borderRadius: 999,
                 fontWeight: 700,
-                fontSize: 14,
+                fontSize: 13.5,
               }}
             >
-              <CheckCircle2 size={18} strokeWidth={2.4} />
-              <span>You're in the flock! Thank you for subscribing.</span>
+              <CheckCircle2 size={18} strokeWidth={2.2} color="#8CE0A0" />
+              <span>You&apos;re in the flock! Thank you for subscribing.</span>
             </div>
           ) : (
             <form
@@ -166,11 +144,8 @@ export default function Newsletter() {
                 alignItems: "center",
                 background: "#FFFFFF",
                 borderRadius: 999,
-                padding: "5px 6px 5px 20px",
-                border: "1.5px solid #E2DDD3",
-                boxShadow: "0 4px 16px rgba(0,0,0,0.04)",
-                maxWidth: 480,
-                margin: "0 auto",
+                padding: "4px 4px 4px 18px",
+                width: "100%",
               }}
             >
               {/* Bot Honeypot */}
@@ -221,47 +196,6 @@ export default function Newsletter() {
               </button>
             </form>
           )}
-        </div>
-
-        {/* Right Companion Bird Accent (Desktop/Tablet) */}
-        <div
-          className="hidden md:flex"
-          style={{
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 6,
-            flexShrink: 0,
-          }}
-        >
-          <div
-            style={{
-              width: 84,
-              height: 84,
-              borderRadius: "50%",
-              overflow: "hidden",
-              border: "2.5px solid #FFFFFF",
-              boxShadow: "0 6px 18px rgba(0,0,0,0.06)",
-            }}
-          >
-            <img
-              src={cockatielImg}
-              alt="Friendly cockatiel companion bird"
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
-          </div>
-          <span
-            style={{
-              fontSize: 11,
-              fontWeight: 800,
-              color: "#1B3B22",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 3,
-            }}
-          >
-            <span>Good Birds, Good People</span>
-            <Heart size={12} fill="#D9381E" color="#D9381E" />
-          </span>
         </div>
       </div>
     </section>

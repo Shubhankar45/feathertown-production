@@ -98,13 +98,12 @@ export default function AccessoryDetails() {
           className="rv-scale"
           style={{
             background: "#FFFFFF",
-            borderRadius: 28,
-            padding: "clamp(20px, 4vw, 36px) clamp(16px, 4vw, 32px)",
+            borderRadius: 14,
+            padding: "clamp(18px, 3.2vw, 30px)",
             border: "1px solid #E2DDD3",
-            boxShadow: "0 10px 32px rgba(21, 43, 23, 0.05)",
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
-            gap: "clamp(24px, 4vw, 40px)",
+            gap: "clamp(24px, 3.5vw, 38px)",
             alignItems: "start",
           }}
         >
@@ -113,11 +112,11 @@ export default function AccessoryDetails() {
             <div
               style={{
                 aspectRatio: "1/1",
-                borderRadius: 20,
+                borderRadius: 12,
                 overflow: "hidden",
                 background: "#FAF8F5",
                 border: "1px solid #E2DDD3",
-                marginBottom: 14,
+                marginBottom: 12,
               }}
             >
               <img
@@ -343,7 +342,7 @@ export default function AccessoryDetails() {
                 View All Supplies →
               </Link>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 18 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 210px), 1fr))", gap: 14 }}>
               {related.map((rp) => {
                 const rpImg = resolveProductImage(rp);
                 return (
@@ -353,7 +352,7 @@ export default function AccessoryDetails() {
                     className="t-hover-lift"
                     style={{
                       background: "#FFFFFF",
-                      borderRadius: 18,
+                      borderRadius: 14,
                       border: "1px solid #E2DDD3",
                       padding: 12,
                       textDecoration: "none",
@@ -361,14 +360,14 @@ export default function AccessoryDetails() {
                       flexDirection: "column",
                     }}
                   >
-                    <div style={{ aspectRatio: "1/1", borderRadius: 12, overflow: "hidden", background: "#FAF8F5", marginBottom: 10 }}>
+                    <div style={{ aspectRatio: "4 / 3", borderRadius: 10, overflow: "hidden", background: "#FAF8F5", marginBottom: 10 }}>
                       <img src={rpImg} alt={rp.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                     </div>
                     <div style={{ fontSize: 13.5, fontWeight: 700, color: "#152B17", marginBottom: 6, lineHeight: 1.35 }}>
                       {rp.name}
                     </div>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "auto" }}>
-                      <span style={{ fontSize: 16, fontWeight: 900, color: "#1B3B22" }}>
+                    <div className="t-nums" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "auto" }}>
+                      <span style={{ fontSize: 15.5, fontWeight: 800, color: "#1B3B22" }}>
                         ₹{Number(rp.price).toLocaleString("en-IN")}
                       </span>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 11.5, color: "#736B5E", fontWeight: 600 }}>

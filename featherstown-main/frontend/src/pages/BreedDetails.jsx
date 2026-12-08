@@ -435,11 +435,10 @@ export default function BreedDetails() {
             {/* Main Image */}
             <div
               style={{
-                borderRadius: 24,
+                borderRadius: 14,
                 overflow: "hidden",
                 position: "relative",
-                background: "#F1F5F9",
-                boxShadow: T.shadowMd,
+                background: "#FFFFFF",
                 border: `1px solid ${T.border}`,
                 height: "clamp(260px, 45vw, 420px)",
               }}
@@ -501,15 +500,14 @@ export default function BreedDetails() {
             {/* Trust Assurance Strip */}
             <div
               style={{
-                marginTop: 20,
+                marginTop: 16,
                 background: "#FAF8F5",
-                borderRadius: 18,
+                borderRadius: 14,
                 padding: "16px 20px",
                 border: `1px solid ${T.border}`,
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))",
                 gap: 12,
-                boxShadow: T.shadowSm,
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: "#1B3B22" }}>
@@ -535,10 +533,9 @@ export default function BreedDetails() {
           <div
             style={{
               background: "#FFFFFF",
-              borderRadius: 24,
-              padding: "clamp(20px, 4vw, 36px) clamp(16px, 4vw, 32px)",
+              borderRadius: 14,
+              padding: "clamp(20px, 4vw, 32px) clamp(16px, 4vw, 28px)",
               border: `1px solid ${T.border}`,
-              boxShadow: T.shadowSm,
             }}
           >
             {/* Category & Status */}
@@ -611,7 +608,7 @@ export default function BreedDetails() {
                 gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))",
                 gap: 10,
                 background: "#FAF8F5",
-                borderRadius: 16,
+                borderRadius: 14,
                 padding: "14px 16px",
                 marginBottom: 24,
                 border: "1px solid #E2DDD3",

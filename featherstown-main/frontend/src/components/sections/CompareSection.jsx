@@ -9,7 +9,7 @@
    - 100% Lucide React icons, zero emojis
 ═══════════════════════════════════════════════════════════════ */
 import { useState, useMemo } from "react";
-import { X, Award, Compass, Check, Plus, MessageCircle, Scale } from "lucide-react";
+import { X, Award, Compass, Check, Plus, MessageCircle } from "lucide-react";
 import CompatibilityBadge from "../CompatibilityBadge";
 import { calcCompatibility } from "../../utils/recommendation";
 import useSavedQuizAnswers from "../../hooks/useSavedQuizAnswers";
@@ -181,33 +181,13 @@ export default function CompareSection({ parrots = [], standalone = false }) {
       }}
     >
       {!standalone && (
-        <div style={{ textAlign: "center", marginBottom: 36 }}>
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              background: "#EAF2EC",
-              border: "1px solid #CCE0D0",
-              padding: "4px 14px",
-              borderRadius: 999,
-              fontSize: 11,
-              fontWeight: 800,
-              color: "#1B3B22",
-              textTransform: "uppercase",
-              letterSpacing: 1,
-              marginBottom: 10,
-            }}
-          >
-            <Scale size={14} strokeWidth={2.4} />
-            <span>Side by Side</span>
-          </div>
+        <div style={{ textAlign: "center", marginBottom: 32 }}>
           <h2
             style={{
-              fontSize: "clamp(19px, 1.9vw, 24px)",
+              fontSize: "clamp(20px, 2vw, 26px)",
               fontWeight: 800,
               color: "#152B17",
-              letterSpacing: "-0.02em",
+              letterSpacing: "-0.025em",
               margin: "0 0 6px 0",
             }}
           >
@@ -422,9 +402,8 @@ export default function CompareSection({ parrots = [], standalone = false }) {
           style={{
             background: "#FFFFFF",
             border: "1px solid #E2DDD3",
-            borderRadius: 24,
+            borderRadius: 14,
             padding: "24px clamp(16px, 3vw, 32px)",
-            boxShadow: "0 8px 30px rgba(0,0,0,0.04)",
           }}
         >
           {/* Tabs */}

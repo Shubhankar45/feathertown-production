@@ -197,118 +197,113 @@ export default function Reviews({ standalone = false }) {
       }}
     >
       <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto" }}>
-        {/* Header Eyebrow & Title */}
-        <div style={{ textAlign: "center", marginBottom: "clamp(28px, 4vw, 44px)" }}>
-          <div
+        {/* Header (Left-aligned architectural heading + Write Review CTA) */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            flexWrap: "wrap",
+            gap: 14,
+            marginBottom: "clamp(16px, 2vw, 22px)",
+          }}
+        >
+          <div>
+            <h2
+              style={{
+                fontSize: "clamp(20px, 2vw, 25px)",
+                fontWeight: 800,
+                color: "#152B17",
+                letterSpacing: "-0.02em",
+                lineHeight: 1.15,
+                margin: "0 0 4px 0",
+              }}
+            >
+              Loved by Pet Parents Across India
+            </h2>
+            <p style={{ fontSize: 13.5, color: "#736B5E", margin: 0 }}>
+              Verified feedback across companion birds, seed blends, flight cages &amp; supplies.
+            </p>
+          </div>
+
+          <button
+            onClick={() => (user ? setModalOpen(true) : setAuthPromptOpen(true))}
+            className="t-btn-press"
             style={{
+              background: "#D9381E",
+              color: "#FFFFFF",
+              border: "none",
+              padding: "9px 18px",
+              borderRadius: 999,
+              fontSize: 13,
+              fontWeight: 700,
+              cursor: "pointer",
               display: "inline-flex",
               alignItems: "center",
               gap: 6,
-              background: "#EAF2EC",
-              border: "1px solid #CCE0D0",
-              padding: "4px 14px",
-              borderRadius: 999,
-              fontSize: 11,
-              fontWeight: 800,
-              color: "#1B3B22",
-              textTransform: "uppercase",
-              letterSpacing: 1.2,
-              marginBottom: 12,
             }}
           >
-            <ShieldCheck size={14} strokeWidth={2.4} />
-            <span>VERIFIED FLOCK REVIEWS</span>
-          </div>
-
-          <h2
-            style={{
-              fontSize: "clamp(20px, 2.2vw, 27px)",
-              fontWeight: 800,
-              color: "#152B17",
-              letterSpacing: "-0.02em",
-              lineHeight: 1.15,
-              margin: "0 0 8px 0",
-            }}
-          >
-            Loved by <span style={{ color: "#1B3B22" }}>Pet Parents</span> Across India
-          </h2>
-
-          <p
-            style={{
-              fontSize: "clamp(14px, 1.1vw, 15.5px)",
-              color: "#736B5E",
-              margin: 0,
-              maxWidth: 580,
-              marginLeft: "auto",
-              marginRight: "auto",
-              lineHeight: 1.55,
-            }}
-          >
-            Verified reviews from thousands of pet owners shopping FeatherTown pet birds, food, cages, and accessories.
-          </p>
+            <Plus size={15} strokeWidth={2.4} />
+            <span>Write a Review</span>
+          </button>
         </div>
 
-        {/* ── Feature 1: Rating Breakdown Banner ── */}
+        {/* ── Rating Breakdown Strip (Sleek 14px border-only architectural bar) ── */}
         <div
           style={{
-            background: "#FFFFFF",
-            border: "1.5px solid #E2DDD3",
-            borderRadius: 24,
-            padding: "clamp(20px, 3.5vw, 32px)",
-            boxShadow: "0 4px 20px rgba(27, 59, 34, 0.04)",
+            background: "#FAF8F5",
+            border: "1px solid #E2DDD3",
+            borderRadius: 14,
+            padding: "clamp(16px, 2.2vw, 24px)",
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
-            gap: "clamp(20px, 3vw, 40px)",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+            gap: "clamp(16px, 2.5vw, 32px)",
             alignItems: "center",
-            marginBottom: "clamp(28px, 4vw, 40px)",
+            marginBottom: 20,
           }}
         >
-          {/* Left: Overall Score */}
-          <div style={{ textAlign: "center", paddingRight: "clamp(0px, 2vw, 24px)" }}>
+          {/* Left: Score & Trust Summary */}
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <div
+              className="t-nums"
               style={{
-                fontSize: "clamp(32px, 3.4vw, 40px)",
+                fontSize: "clamp(32px, 3vw, 40px)",
                 fontWeight: 900,
-                color: "#1B3B22",
+                color: "#152B17",
                 lineHeight: 1,
                 letterSpacing: "-0.03em",
-                marginBottom: 6,
               }}
             >
               {stats.averageRating}
             </div>
-
-            <div style={{ display: "flex", justifyContent: "center", gap: 3, color: "#1B3B22", marginBottom: 8 }}>
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={18} fill="#1B3B22" strokeWidth={0} />
-              ))}
-            </div>
-
-            <div style={{ fontSize: 13, fontWeight: 700, color: "#152B17" }}>
-              Based on {stats.totalReviews} verified ratings
-            </div>
-
-            <div style={{ fontSize: 11.5, color: "#736B5E", marginTop: 4 }}>
-              {stats.recommendationRate}% of customers recommend us
+            <div>
+              <div style={{ display: "flex", gap: 2, color: "#1B3B22", marginBottom: 4 }}>
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={15} fill="#1B3B22" strokeWidth={0} />
+                ))}
+              </div>
+              <div className="t-nums" style={{ fontSize: 12.5, fontWeight: 700, color: "#152B17" }}>
+                {stats.totalReviews} verified reviews · {stats.recommendationRate}% recommend
+              </div>
             </div>
           </div>
 
-          {/* Center: Star Distribution Bars */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {/* Right: Compact Star Bars */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "8px 18px" }}>
             {[5, 4, 3, 2, 1].map((stars) => {
               const count = stats.starCounts?.[stars] || 0;
               const total = stats.totalReviews || 1;
               const pct = Math.round((count / total) * 100);
               return (
-                <div key={stars} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 12.5 }}>
-                  <span style={{ minWidth: 42, fontWeight: 700, color: "#152B17" }}>
-                    {stars} Star
+                <div key={stars} className="t-nums" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12 }}>
+                  <span style={{ minWidth: 36, fontWeight: 700, color: "#152B17" }}>
+                    {stars}★
                   </span>
                   <div
                     style={{
                       flex: 1,
-                      height: 8,
-                      background: "#FAF8F5",
+                      height: 6,
+                      background: "#FFFFFF",
                       border: "1px solid #E2DDD3",
                       borderRadius: 999,
                       overflow: "hidden",
@@ -320,74 +315,15 @@ export default function Reviews({ standalone = false }) {
                         width: `${pct}%`,
                         background: stars >= 4 ? "#1B3B22" : "#D9381E",
                         borderRadius: 999,
-                        transition: "width 0.4s ease",
                       }}
                     />
                   </div>
-                  <span style={{ minWidth: 32, fontSize: 11.5, color: "#736B5E", textAlign: "right" }}>
+                  <span style={{ minWidth: 30, fontSize: 11, color: "#736B5E", textAlign: "right" }}>
                     {pct}%
                   </span>
                 </div>
               );
             })}
-          </div>
-
-          {/* Right: Write Review Trigger */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              textAlign: "center",
-              paddingLeft: "clamp(0px, 2vw, 24px)",
-            }}
-          >
-            <div
-              style={{
-                width: 48,
-                height: 48,
-                borderRadius: "50%",
-                background: "#EAF2EC",
-                color: "#1B3B22",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                marginBottom: 12,
-              }}
-            >
-              <MessageSquare size={22} strokeWidth={2.2} />
-            </div>
-
-            <h4 style={{ fontSize: 16, fontWeight: 800, color: "#152B17", margin: "0 0 6px 0" }}>
-              Share Your Experience
-            </h4>
-
-            <p style={{ fontSize: 12.5, color: "#736B5E", margin: "0 0 16px 0", maxWidth: 220 }}>
-              Help other avian lovers find their perfect companion or setup.
-            </p>
-
-            <button
-              onClick={() => (user ? setModalOpen(true) : setAuthPromptOpen(true))}
-              className="t-btn-press"
-              style={{
-                background: "#D9381E",
-                color: "#FFFFFF",
-                border: "none",
-                padding: "11px 24px",
-                borderRadius: 999,
-                fontSize: 13.5,
-                fontWeight: 800,
-                cursor: "pointer",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                boxShadow: "0 4px 14px rgba(217, 56, 30, 0.28)",
-              }}
-            >
-              <Plus size={16} strokeWidth={2.4} />
-              <span>Write a Review</span>
-            </button>
           </div>
         </div>
 
@@ -442,23 +378,13 @@ export default function Reviews({ standalone = false }) {
               key={r._id || r.id || i}
               style={{
                 background: "#FFFFFF",
-                borderRadius: 22,
+                borderRadius: 14,
                 border: "1px solid #E2DDD3",
-                padding: "20px",
+                padding: "18px",
                 display: "flex",
                 flexDirection: "column",
-                boxShadow: "0 4px 16px rgba(0, 0, 0, 0.03)",
-                transition: "transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease",
               }}
               className="t-hover-lift"
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "#1B3B22";
-                e.currentTarget.style.boxShadow = "0 8px 24px rgba(27, 59, 34, 0.08)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "#E2DDD3";
-                e.currentTarget.style.boxShadow = "0 4px 16px rgba(0, 0, 0, 0.03)";
-              }}
             >
               {/* Header: Stars & Verified Badge */}
               <div

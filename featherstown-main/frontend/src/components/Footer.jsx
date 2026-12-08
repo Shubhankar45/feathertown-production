@@ -19,7 +19,6 @@ import {
   MessageCircle,
   Mail,
   Feather,
-  Heart,
 } from "lucide-react";
 import { useSettings } from "../context/SettingsContext";
 
@@ -351,49 +350,40 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 5: Right Aesthetic Callout ("A Kinder World for Birds ❤️") */}
+          {/* Column 5: Aviary Hours & Care Sign-off */}
           <div
             style={{
+              background: "#FAF8F5",
+              border: "1px solid #E2DDD3",
+              borderRadius: 14,
+              padding: "18px 20px",
               display: "flex",
               flexDirection: "column",
-              alignItems: "flex-start",
-              justifyContent: "center",
-              paddingLeft: "clamp(0px, 2vw, 24px)",
+              gap: 10,
             }}
           >
-            <div
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: "50%",
-                background: "#EAF2EC",
-                border: "1px solid #CCE0D0",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#1B3B22",
-                marginBottom: 14,
-              }}
-            >
-              <Feather size={22} strokeWidth={2.2} />
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "#1B3B22", fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em" }}>
+              <Feather size={15} strokeWidth={2.2} />
+              <span>Aviary Promise</span>
             </div>
 
             <div
               style={{
                 fontFamily: "Outfit, system-ui, sans-serif",
-                fontSize: "clamp(17px, 1.6vw, 21px)",
+                fontSize: 18,
                 fontWeight: 800,
                 lineHeight: 1.25,
-                color: "#1B3B22",
+                color: "#152B17",
                 letterSpacing: "-0.015em",
               }}
             >
-              A Kinder <br />
-              World for <br />
-              <span style={{ color: "#D9381E", display: "inline-flex", alignItems: "center", gap: 6 }}>
-                Birds <Heart size={20} fill="#D9381E" strokeWidth={0} />
-              </span>
+              Hand-tamed pets,{" "}
+              <span style={{ color: "#D9381E" }}>honest care.</span>
             </div>
+
+            <p style={{ fontSize: 12.5, color: "#736B5E", margin: 0, lineHeight: 1.5 }}>
+              Daily guidance 10 AM – 8 PM IST via WhatsApp &amp; phone.
+            </p>
           </div>
         </div>
 

@@ -30,10 +30,9 @@ export default function TrustStrip() {
         width: "100%",
         maxWidth: "100%",
         margin: "0 auto",
-        padding: "clamp(20px, 2.5vw, 32px) clamp(10px, 1.4vw, 20px)",
-        background: "#FAF8F5",
+        padding: "clamp(20px, 2.5vw, 28px) clamp(10px, 1.4vw, 20px)",
+        background: "#FFFFFF",
         borderTop: "1px solid #E2DDD3",
-        borderBottom: "1px solid #E2DDD3",
         fontFamily: "Outfit, system-ui, sans-serif",
       }}
       aria-label="Pet Shop Guarantees"
@@ -42,7 +41,7 @@ export default function TrustStrip() {
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
-          gap: "clamp(20px, 3vw, 32px)",
+          gap: "clamp(16px, 2.2vw, 24px)",
           alignItems: "center",
         }}
       >
@@ -54,16 +53,17 @@ export default function TrustStrip() {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 16,
+                gap: 14,
+                padding: "8px 0",
               }}
             >
               <div
                 style={{
-                  width: 46,
-                  height: 46,
-                  borderRadius: "50%",
-                  background: "#EAF2EC",
-                  border: "1px solid #CCE0D0",
+                  width: 40,
+                  height: 40,
+                  borderRadius: 10,
+                  background: "#FAF8F5",
+                  border: "1px solid #E2DDD3",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -71,14 +71,14 @@ export default function TrustStrip() {
                   flexShrink: 0,
                 }}
               >
-                <Icon size={22} strokeWidth={2.2} />
+                <Icon size={19} strokeWidth={2} />
               </div>
 
               <div>
                 <h4
                   style={{
-                    fontSize: 14.5,
-                    fontWeight: 800,
+                    fontSize: 14,
+                    fontWeight: 700,
                     color: "#152B17",
                     margin: "0 0 2px 0",
                     letterSpacing: "-0.01em",

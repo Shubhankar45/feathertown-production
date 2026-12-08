@@ -70,11 +70,10 @@ export default function Cart() {
               <div
                 style={{
                   background: "#FFFFFF",
-                  borderRadius: 18,
-                  padding: "16px 20px",
+                  borderRadius: 14,
+                  padding: "14px 18px",
                   border: "1px solid #E2DDD3",
-                  marginBottom: 16,
-                  boxShadow: "0 2px 8px rgba(27, 59, 34, 0.04)",
+                  marginBottom: 14,
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 700, marginBottom: 8 }}>
@@ -101,24 +100,16 @@ export default function Cart() {
                 {items.map((item) => (
                   <div
                     key={item.id}
-                    className="ft-card-lift"
+                    className="t-hover-lift"
                     style={{
                       display: "flex",
                       alignItems: "center",
                       gap: 14,
                       background: "#FFFFFF",
-                      borderRadius: 20,
-                      padding: "clamp(12px, 2.5vw, 16px)",
+                      borderRadius: 14,
+                      padding: "clamp(12px, 2vw, 16px)",
                       border: "1px solid #E2DDD3",
-                      boxShadow: "0 2px 8px rgba(27, 59, 34, 0.04)",
                       flexWrap: "wrap",
-                      transition: "transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.28s",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = "#1B3B22";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "#E2DDD3";
                     }}
                   >
                     <div
@@ -217,15 +208,16 @@ export default function Cart() {
               </div>
             </div>
 
-            {/* Right: Summary Box */}
+            {/* Right: Sticky Summary Box */}
             <div
               className="rv"
               style={{
                 background: "#FFFFFF",
-                borderRadius: 24,
-                padding: "26px 24px",
+                borderRadius: 14,
+                padding: "22px 20px",
                 border: "1px solid #E2DDD3",
-                boxShadow: "0 2px 10px rgba(27, 59, 34, 0.04)",
+                position: "sticky",
+                top: 140,
               }}
             >
               <h3 style={{ fontSize: 18, fontWeight: 800, color: "#152B17", marginBottom: 18 }}>

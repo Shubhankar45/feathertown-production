@@ -103,23 +103,23 @@ export default function FeaturedBreeds() {
           alignItems: "flex-end",
           flexWrap: "wrap",
           gap: 12,
-          marginBottom: "clamp(16px, 2vw, 24px)",
+          marginBottom: "clamp(16px, 2vw, 22px)",
         }}
       >
         <div>
           <h2
             style={{
-              fontSize: "clamp(19px, 1.9vw, 24px)",
+              fontSize: "clamp(20px, 2vw, 25px)",
               fontWeight: 800,
               color: "#152B17",
               letterSpacing: "-0.02em",
-              margin: "0 0 3px 0",
+              margin: "0 0 4px 0",
             }}
           >
             {title}
           </h2>
-          <p style={{ fontSize: 13, color: "#736B5E", margin: 0 }}>
-            Hand-tamed, vet-checked pet birds ready to join loving homes.
+          <p style={{ fontSize: 13.5, color: "#736B5E", margin: 0 }}>
+            Hand-tamed, vet-checked companion birds ready to join loving homes.
           </p>
         </div>
 
@@ -127,21 +127,21 @@ export default function FeaturedBreeds() {
           to="/birds"
           className="t-btn-press"
           style={{
-            fontSize: 13.5,
-            fontWeight: 800,
+            fontSize: 13,
+            fontWeight: 700,
             color: "#1B3B22",
             textDecoration: "none",
             display: "inline-flex",
             alignItems: "center",
-            gap: 6,
+            gap: 5,
             background: "#FFFFFF",
             border: "1px solid #E2DDD3",
-            padding: "9px 18px",
+            padding: "7px 15px",
             borderRadius: 999,
           }}
         >
-          <span>Shop All Pet Birds</span>
-          <ArrowRight size={15} strokeWidth={2.4} />
+          <span>Explore All Birds</span>
+          <ArrowRight size={14} strokeWidth={2.2} />
         </Link>
       </div>
 
@@ -169,17 +169,16 @@ export default function FeaturedBreeds() {
                 flexDirection: "column",
                 textDecoration: "none",
                 background: "#FFFFFF",
-                borderRadius: 16,
+                borderRadius: 14,
                 overflow: "hidden",
                 border: "1px solid #E2DDD3",
-                boxShadow: "0 2px 10px rgba(0, 0, 0, 0.04)",
               }}
             >
-              {/* Photo Viewport */}
+              {/* Clean Photo Viewport (Status dot only, zero price sticker overlay) */}
               <div
                 style={{
                   width: "100%",
-                  aspectRatio: "1 / 1",
+                  aspectRatio: "4 / 4",
                   background: isStudioCutout
                     ? "linear-gradient(155deg, #F4F1EA 0%, #E7E3D7 100%)"
                     : "#FAF8F5",
@@ -211,68 +210,70 @@ export default function FeaturedBreeds() {
                 <span
                   style={{
                     position: "absolute",
-                    top: 12,
-                    left: 12,
+                    top: 10,
+                    left: 10,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
                     background: "rgba(255, 255, 255, 0.94)",
-                    color: "#1B3B22",
-                    border: "1px solid #B8D4BA",
+                    color: breed.available === false ? "#D9381E" : "#1B3B22",
+                    border: "1px solid #E2DDD3",
                     fontSize: 10.5,
-                    fontWeight: 800,
-                    padding: "4px 10px",
+                    fontWeight: 700,
+                    padding: "3px 9px",
                     borderRadius: 999,
                   }}
                 >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 6,
+                      height: 6,
+                      borderRadius: "50%",
+                      background: breed.available === false ? "#D9381E" : "#228B4E",
+                    }}
+                  />
                   {breed.available === false ? "Waitlist" : "Available"}
                 </span>
-
-                {breed.price && (
-                  <span
-                    style={{
-                      position: "absolute",
-                      bottom: 12,
-                      right: 12,
-                      background: "rgba(255, 255, 255, 0.95)",
-                      color: "#D9381E",
-                      border: "1px solid #E2DDD3",
-                      fontSize: 13,
-                      fontWeight: 900,
-                      padding: "4px 12px",
-                      borderRadius: 999,
-                      boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
-                    }}
-                  >
-                    {breed.price}
-                  </span>
-                )}
               </div>
 
-              {/* Bottom Card Strip */}
+              {/* Architectural Footer Metadata */}
               <div
                 style={{
-                  padding: "12px 14px",
+                  padding: "13px 14px",
                   display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 10,
+                  flexDirection: "column",
+                  gap: 6,
                   background: "#FFFFFF",
-                  borderTop: "1px solid #F0ECE4",
+                  borderTop: "1px solid #EFECE4",
                 }}
               >
-                <div style={{ minWidth: 0 }}>
+                <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
                   <div
                     style={{
-                      fontSize: 14.5,
+                      fontSize: 15,
                       fontWeight: 800,
                       color: "#152B17",
-                      marginBottom: 2,
+                      letterSpacing: "-0.01em",
+                      minWidth: 0,
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
                     }}
                   >
                     {breed.name}
                   </div>
-                  <div
+                  {breed.price && (
+                    <span className="t-nums" style={{ fontSize: 14, fontWeight: 800, color: "#D9381E", flexShrink: 0 }}>
+                      {breed.price}
+                    </span>
+                  )}
+                </div>
+
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                  <span
                     style={{
                       fontSize: 12,
-                      fontWeight: 500,
                       color: "#736B5E",
                       whiteSpace: "nowrap",
                       overflow: "hidden",
@@ -280,24 +281,8 @@ export default function FeaturedBreeds() {
                     }}
                   >
                     {breed.subtitle}
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: "50%",
-                    background: "#FAF8F5",
-                    border: "1px solid #E2DDD3",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "#1B3B22",
-                    flexShrink: 0,
-                  }}
-                >
-                  <ChevronRight size={16} strokeWidth={2.4} />
+                  </span>
+                  <ChevronRight size={15} strokeWidth={2.2} color="#1B3B22" style={{ flexShrink: 0 }} />
                 </div>
               </div>
             </Link>

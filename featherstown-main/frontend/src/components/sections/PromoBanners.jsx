@@ -64,7 +64,7 @@ export default function PromoBanners() {
             className="t-hover-lift group"
             style={{
               background: "#FCEFEA",
-              borderRadius: 16,
+              borderRadius: 14,
               padding: "clamp(18px, 2.2vw, 26px) clamp(18px, 2.4vw, 30px)",
               border: "1px solid #F5D0C5",
               display: "flex",
@@ -177,7 +177,7 @@ export default function PromoBanners() {
             className="t-hover-lift group"
             style={{
               background: "#EAF2EC",
-              borderRadius: 16,
+              borderRadius: 14,
               padding: "clamp(18px, 2.2vw, 26px) clamp(18px, 2.4vw, 30px)",
               border: "1px solid #CCE0D0",
               display: "flex",

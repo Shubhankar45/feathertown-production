@@ -389,15 +389,16 @@ export default function Checkout() {
             </form>
           </div>
 
-          {/* Right: Summary */}
+          {/* Right: Sticky Order Summary */}
           <div
-            className="rv-right ft-card-lift"
+            className="rv-right"
             style={{
               background: "#FFFFFF",
-              borderRadius: 28,
-              padding: "28px 24px",
+              borderRadius: 14,
+              padding: "22px 20px",
               border: "1px solid #E2DDD3",
-              boxShadow: "0 2px 10px rgba(27, 59, 34, 0.04)",
+              position: "sticky",
+              top: 140,
             }}
           >
             <h3 style={{ fontSize: 18, fontWeight: 800, color: "#152B17", marginBottom: 16 }}>

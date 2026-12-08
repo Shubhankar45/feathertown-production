@@ -10,7 +10,7 @@
    - Zero side-margin blank space, responsive 2-column split
 ═══════════════════════════════════════════════════════════════ */
 import { useState, useCallback, useMemo, useEffect } from "react";
-import { CheckCircle2, Home, Volume2, Award, MessageCircle, Compass, ArrowLeft, ArrowRight } from "lucide-react";
+import { CheckCircle2, Home, Volume2, Award, MessageCircle, ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { rankParrots } from "../../utils/recommendation";
 import { useSettings } from "../../context/SettingsContext";
@@ -130,8 +130,7 @@ const quizEditorialStyles = `
 .ed-quiz-box {
   background: #FFFFFF;
   border: 1px solid #E2DDD3;
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(21, 43, 23, 0.04);
+  border-radius: 14px;
   padding: clamp(16px, 2vw, 24px);
   width: 100%;
   position: relative;
@@ -352,13 +351,12 @@ export default function BirdQuiz({ parrots = [] }) {
             style={{
               background: "#FFFFFF",
               border: "1px solid #E2DDD3",
-              borderRadius: "24px",
+              borderRadius: 14,
               overflow: "hidden",
-              boxShadow: "0 10px 32px rgba(21, 43, 23, 0.06)",
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
               alignItems: "stretch",
-              marginBottom: 28,
+              marginBottom: 24,
             }}
           >
             {/* Left: Gallery Cutout Photo */}
@@ -500,23 +498,10 @@ export default function BirdQuiz({ parrots = [] }) {
           {/* Left Column: Guidance & Live Spec Tracker */}
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div>
-              <div
-                style={{
-                  fontSize: 10.5,
-                  fontWeight: 800,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: "#1B3B22",
-                  marginBottom: 6,
-                }}
-              >
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 4, verticalAlign: "middle", marginRight: 4 }}><Compass size={12} /></span> 60-Second Pet Finder &bull; Step {currentStep.num} of 06
-              </div>
-
               <h2
                 style={{
                   fontFamily: "Outfit, system-ui, sans-serif",
-                  fontSize: "clamp(19px, 1.9vw, 24px)",
+                  fontSize: "clamp(20px, 2vw, 25px)",
                   fontWeight: 800,
                   color: "#152B17",
                   lineHeight: 1.15,
@@ -528,7 +513,7 @@ export default function BirdQuiz({ parrots = [] }) {
                 <span style={{ color: "#1B3B22" }}>Pet Match</span>
               </h2>
 
-              <p style={{ fontSize: 13, color: "#736B5E", lineHeight: 1.5, margin: 0 }}>
+              <p style={{ fontSize: 13.5, color: "#736B5E", lineHeight: 1.5, margin: 0 }}>
                 Answer 6 quick questions about your home, budget, and routine to match your ideal bird.
               </p>
             </div>
@@ -540,7 +525,6 @@ export default function BirdQuiz({ parrots = [] }) {
                 border: "1px solid #E2DDD3",
                 borderRadius: 14,
                 padding: "14px 16px",
-                boxShadow: "0 2px 10px rgba(21, 43, 23, 0.03)",
               }}
             >
               <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase", color: "#1B3B22", marginBottom: 10 }}>
