@@ -318,8 +318,8 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
             position: relative;
             inset: auto;
             width: 100%;
-            height: clamp(410px, 60dvh, 520px);
-            min-height: 410px;
+            height: clamp(500px, 72dvh, 660px);
+            min-height: 500px;
             flex: 0 0 auto;
             order: 1;
           }
