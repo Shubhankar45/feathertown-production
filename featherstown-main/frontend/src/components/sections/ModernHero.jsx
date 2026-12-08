@@ -283,7 +283,7 @@ export default function ModernHero() {
           flex-direction: column;
           height: auto;
           min-height: 0;
-          padding-bottom: 14px;
+          padding-bottom: 0;
           box-sizing: border-box;
         }
         .ft-full-banner {
@@ -293,7 +293,6 @@ export default function ModernHero() {
           height: clamp(540px, 75dvh, 780px);
           min-height: 540px;
           overflow: hidden;
-          border-bottom: 1px solid #E5E0D8;
           display: flex;
           align-items: center;
         }
@@ -436,8 +435,10 @@ export default function ModernHero() {
         .ft-store-dock {
           width: 100%;
           flex: 0 0 auto;
-          padding: 9px clamp(10px, 1.4vw, 20px) 0;
+          padding: 10px clamp(10px, 1.4vw, 20px) 10px;
           box-sizing: border-box;
+          border-bottom: 1px solid #E5E0D8;
+          background-color: #FAF8F5;
         }
         .ft-store-grid {
           display: grid;
@@ -500,7 +501,7 @@ export default function ModernHero() {
           .ft-hero-section {
             height: auto;
             min-height: 0;
-            padding-bottom: 12px;
+            padding-bottom: 0;
           }
           .ft-store-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -513,14 +514,40 @@ export default function ModernHero() {
         }
         @media (max-width: 720px) {
           .ft-hero-section {
-            height: calc(100dvh - var(--ft-nav-h, 87px));
-            min-height: 540px;
+            height: auto;
+            min-height: 0;
             padding-bottom: 0;
           }
+          .ft-store-dock {
+            display: block;
+            padding: 8px 10px 10px;
+          }
+          .ft-store-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 7px;
+          }
+          .ft-store-card {
+            padding: 7px 8px;
+            gap: 7px;
+            border-radius: 10px;
+          }
+          .ft-store-thumb {
+            width: 42px;
+            height: 42px;
+            border-radius: 7px;
+          }
+          .ft-trust-bar {
+            margin-top: 7px;
+            padding: 6px 10px;
+            gap: 5px 12px;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.7rem;
+          }
           .ft-full-banner {
-            height: 100%;
+            height: auto;
             min-height: 0;
-            flex: 1 1 0%;
+            flex: 0 0 auto;
             flex-direction: column;
             align-items: stretch;
             border-bottom: none;
@@ -528,9 +555,9 @@ export default function ModernHero() {
           }
           .ft-banner-bg {
             position: relative;
-            height: 0;
-            min-height: 290px;
-            flex: 1 1 0%;
+            height: clamp(360px, 58dvh, 540px);
+            min-height: 360px;
+            flex: 0 0 auto;
             order: 1;
             object-position: center center !important;
           }
@@ -624,9 +651,6 @@ export default function ModernHero() {
             color: #152B17;
             border-color: #D8D1C5;
           }
-          .ft-store-dock {
-            display: none;
-          }
         }
         @media (max-width: 420px) {
           .ft-banner-dots {
@@ -650,7 +674,104 @@ export default function ModernHero() {
         }
       `}</style>
 
-      {/* 1. Full-Bleed E-Commerce Hero Image Carousel */}
+      {/* 1. Product Category Deal Tiles + Delivery / Trust / Promo Strip */}
+      <div className="ft-store-dock">
+        <div className="ft-store-grid">
+          {STORE_DEAL_CARDS.map((card) => (
+            <Link key={card.id} to={card.to} className="ft-store-card">
+              <div
+                className="ft-store-thumb"
+                style={{ backgroundColor: card.bg }}
+              >
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: card.isPortrait ? 'cover' : 'contain',
+                    objectPosition: card.isPortrait ? 'center top' : 'center',
+                  }}
+                />
+              </div>
+
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <span
+                  style={{
+                    display: 'inline-block',
+                    backgroundColor: card.badgeBg,
+                    color: '#FFFFFF',
+                    fontSize: '0.56rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.04em',
+                    padding: '2px 6px',
+                    borderRadius: '999px',
+                    marginBottom: '2px',
+                  }}
+                >
+                  {card.badge}
+                </span>
+                <div
+                  style={{
+                    fontSize: '0.77rem',
+                    fontWeight: 700,
+                    color: '#152B17',
+                    lineHeight: 1.2,
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                  }}
+                >
+                  {card.title}
+                </div>
+                <div
+                  style={{
+                    fontSize: '0.67rem',
+                    color: '#5C695E',
+                    lineHeight: 1.25,
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                  }}
+                >
+                  {card.subtitle}
+                </div>
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '3px',
+                    fontSize: '0.68rem',
+                    fontWeight: 700,
+                    color: '#1B3B22',
+                    marginTop: '2px',
+                  }}
+                >
+                  {card.priceLine}
+                  <ArrowRight size={10} />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <div className="ft-trust-bar">
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <Truck size={14} color="#1B3B22" />
+            Free pan-India delivery on supplies ₹999+
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <ShieldCheck size={14} color="#1B3B22" />
+            100% Vet-checked birds &amp; pet-safe gear
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <Tag size={14} color="#D9381E" />
+            Use code <strong style={{ color: '#152B17' }}>FEATHER10</strong> for extra 10% off
+          </span>
+        </div>
+      </div>
+
+      {/* 2. Full-Bleed E-Commerce Hero Video Carousel */}
       <div
         className="ft-full-banner"
         role="region"
@@ -767,103 +888,6 @@ export default function ModernHero() {
           >
             {isPaused ? <Play size={12} /> : <Pause size={12} />}
           </button>
-        </div>
-      </div>
-
-      {/* 2. Full-Width Storefront Deal Tiles + Trust Bar (Fits cleanly in first screen) */}
-      <div className="ft-store-dock">
-        <div className="ft-store-grid">
-          {STORE_DEAL_CARDS.map((card) => (
-            <Link key={card.id} to={card.to} className="ft-store-card">
-              <div
-                className="ft-store-thumb"
-                style={{ backgroundColor: card.bg }}
-              >
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: card.isPortrait ? 'cover' : 'contain',
-                    objectPosition: card.isPortrait ? 'center top' : 'center',
-                  }}
-                />
-              </div>
-
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <span
-                  style={{
-                    display: 'inline-block',
-                    backgroundColor: card.badgeBg,
-                    color: '#FFFFFF',
-                    fontSize: '0.56rem',
-                    fontWeight: 800,
-                    letterSpacing: '0.04em',
-                    padding: '2px 6px',
-                    borderRadius: '999px',
-                    marginBottom: '2px',
-                  }}
-                >
-                  {card.badge}
-                </span>
-                <div
-                  style={{
-                    fontSize: '0.77rem',
-                    fontWeight: 700,
-                    color: '#152B17',
-                    lineHeight: 1.2,
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                  }}
-                >
-                  {card.title}
-                </div>
-                <div
-                  style={{
-                    fontSize: '0.67rem',
-                    color: '#5C695E',
-                    lineHeight: 1.25,
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                  }}
-                >
-                  {card.subtitle}
-                </div>
-                <div
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '3px',
-                    fontSize: '0.68rem',
-                    fontWeight: 700,
-                    color: '#1B3B22',
-                    marginTop: '2px',
-                  }}
-                >
-                  {card.priceLine}
-                  <ArrowRight size={10} />
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        <div className="ft-trust-bar">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <Truck size={14} color="#1B3B22" />
-            Free pan-India delivery on supplies ₹999+
-          </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <ShieldCheck size={14} color="#1B3B22" />
-            100% Vet-checked birds &amp; pet-safe gear
-          </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <Tag size={14} color="#D9381E" />
-            Use code <strong style={{ color: '#152B17' }}>FEATHER10</strong> for extra 10% off
-          </span>
         </div>
       </div>
     </section>

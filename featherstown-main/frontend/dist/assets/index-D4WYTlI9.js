@@ -4,7 +4,7 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           flex-direction: column;
           height: auto;
           min-height: 0;
-          padding-bottom: 14px;
+          padding-bottom: 0;
           box-sizing: border-box;
         }
         .ft-full-banner {
@@ -14,7 +14,6 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           height: clamp(540px, 75dvh, 780px);
           min-height: 540px;
           overflow: hidden;
-          border-bottom: 1px solid #E5E0D8;
           display: flex;
           align-items: center;
         }
@@ -157,8 +156,10 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
         .ft-store-dock {
           width: 100%;
           flex: 0 0 auto;
-          padding: 9px clamp(10px, 1.4vw, 20px) 0;
+          padding: 10px clamp(10px, 1.4vw, 20px) 10px;
           box-sizing: border-box;
+          border-bottom: 1px solid #E5E0D8;
+          background-color: #FAF8F5;
         }
         .ft-store-grid {
           display: grid;
@@ -221,7 +222,7 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           .ft-hero-section {
             height: auto;
             min-height: 0;
-            padding-bottom: 12px;
+            padding-bottom: 0;
           }
           .ft-store-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -234,14 +235,40 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
         }
         @media (max-width: 720px) {
           .ft-hero-section {
-            height: calc(100dvh - var(--ft-nav-h, 87px));
-            min-height: 540px;
+            height: auto;
+            min-height: 0;
             padding-bottom: 0;
           }
+          .ft-store-dock {
+            display: block;
+            padding: 8px 10px 10px;
+          }
+          .ft-store-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 7px;
+          }
+          .ft-store-card {
+            padding: 7px 8px;
+            gap: 7px;
+            border-radius: 10px;
+          }
+          .ft-store-thumb {
+            width: 42px;
+            height: 42px;
+            border-radius: 7px;
+          }
+          .ft-trust-bar {
+            margin-top: 7px;
+            padding: 6px 10px;
+            gap: 5px 12px;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.7rem;
+          }
           .ft-full-banner {
-            height: 100%;
+            height: auto;
             min-height: 0;
-            flex: 1 1 0%;
+            flex: 0 0 auto;
             flex-direction: column;
             align-items: stretch;
             border-bottom: none;
@@ -249,9 +276,9 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           }
           .ft-banner-bg {
             position: relative;
-            height: 0;
-            min-height: 290px;
-            flex: 1 1 0%;
+            height: clamp(360px, 58dvh, 540px);
+            min-height: 360px;
+            flex: 0 0 auto;
             order: 1;
             object-position: center center !important;
           }
@@ -345,9 +372,6 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
             color: #152B17;
             border-color: #D8D1C5;
           }
-          .ft-store-dock {
-            display: none;
-          }
         }
         @media (max-width: 420px) {
           .ft-banner-dots {
@@ -369,7 +393,7 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
             grid-template-columns: 1fr;
           }
         }
-      `}),(0,w.jsxs)(`div`,{className:`ft-full-banner`,role:`region`,"aria-roledescription":`carousel`,"aria-label":`Pet shop seasonal deals`,style:{backgroundColor:b.bg},onMouseEnter:()=>u(!0),onMouseLeave:()=>u(!1),onFocus:()=>u(!0),onBlur:()=>u(!1),children:[f?(0,w.jsx)(`img`,{src:a,alt:`Vibrant companion parrots perched in natural greenery`,className:`ft-banner-bg`,style:{objectPosition:`center center`}}):(0,w.jsx)(`video`,{ref:v,poster:a,autoPlay:!0,muted:!0,loop:!0,playsInline:!0,preload:`auto`,"aria-label":`Vibrant companion parrots perched in natural greenery`,className:`ft-banner-bg`,style:{objectPosition:`center center`},children:(0,w.jsx)(`source`,{src:`/assets/videos/hero-parrots.mp4`,type:`video/mp4`})}),(0,w.jsx)(`div`,{"aria-hidden":`true`,className:`ft-banner-scrim`}),(0,w.jsx)(`div`,{className:`ft-banner-inner`,children:(0,w.jsxs)(`div`,{className:`ft-banner-copy`,children:[(0,w.jsxs)(`span`,{className:`ft-banner-badge`,children:[(0,w.jsx)(`span`,{"aria-hidden":`true`,style:{width:`6px`,height:`6px`,borderRadius:`999px`,backgroundColor:b.badgeTone===`#D9381E`?`#FF6B52`:`#6CE689`}}),b.badge]}),(0,w.jsx)(`h1`,{className:`ft-banner-title`,children:b.title}),(0,w.jsx)(`p`,{className:`ft-banner-sub`,children:b.subtitle}),(0,w.jsxs)(`div`,{className:`ft-banner-perk`,children:[(0,w.jsx)(Ce,{size:12,color:`#FF7A63`,style:{flexShrink:0}}),(0,w.jsx)(`span`,{children:b.highlight})]}),(0,w.jsxs)(`div`,{className:`ft-banner-ctas`,children:[(0,w.jsxs)(d,{to:b.primaryCta.to,className:`ft-banner-cta-primary`,children:[b.primaryCta.text,(0,w.jsx)(Le,{size:13})]}),(0,w.jsx)(d,{to:b.secondaryCta.to,className:`ft-banner-cta-secondary`,children:b.secondaryCta.text})]})]})}),(0,w.jsxs)(`div`,{className:`ft-banner-dots`,children:[o.map((e,t)=>{let n=t===s;return(0,w.jsx)(`button`,{type:`button`,onClick:()=>c(t),"aria-label":`Show deal slide ${t+1}: ${e.title}`,"aria-current":n?`true`:`false`,style:{width:n?`24px`:`8px`,height:`8px`,borderRadius:`999px`,border:`none`,padding:0,cursor:`pointer`,backgroundColor:n?`#FF6247`:`rgba(255, 255, 255, 0.45)`,transition:`width 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease`}},e.id)}),(0,w.jsx)(`button`,{type:`button`,onClick:()=>u(e=>!e),"aria-label":l?`Resume slide rotation`:`Pause slide rotation`,style:{border:`none`,background:`transparent`,color:`rgba(255, 255, 255, 0.9)`,display:`inline-flex`,alignItems:`center`,padding:`0 2px 0 6px`,cursor:`pointer`,borderLeft:`1px solid rgba(255, 255, 255, 0.25)`,marginLeft:`3px`},children:l?(0,w.jsx)(dn,{size:12}):(0,w.jsx)(sn,{size:12})})]})]}),(0,w.jsxs)(`div`,{className:`ft-store-dock`,children:[(0,w.jsx)(`div`,{className:`ft-store-grid`,children:Cr.map(e=>(0,w.jsxs)(d,{to:e.to,className:`ft-store-card`,children:[(0,w.jsx)(`div`,{className:`ft-store-thumb`,style:{backgroundColor:e.bg},children:(0,w.jsx)(`img`,{src:e.image,alt:e.title,style:{width:`100%`,height:`100%`,objectFit:e.isPortrait?`cover`:`contain`,objectPosition:e.isPortrait?`center top`:`center`}})}),(0,w.jsxs)(`div`,{style:{minWidth:0,flex:1},children:[(0,w.jsx)(`span`,{style:{display:`inline-block`,backgroundColor:e.badgeBg,color:`#FFFFFF`,fontSize:`0.56rem`,fontWeight:800,letterSpacing:`0.04em`,padding:`2px 6px`,borderRadius:`999px`,marginBottom:`2px`},children:e.badge}),(0,w.jsx)(`div`,{style:{fontSize:`0.77rem`,fontWeight:700,color:`#152B17`,lineHeight:1.2,whiteSpace:`nowrap`,overflow:`hidden`,textOverflow:`ellipsis`},children:e.title}),(0,w.jsx)(`div`,{style:{fontSize:`0.67rem`,color:`#5C695E`,lineHeight:1.25,whiteSpace:`nowrap`,overflow:`hidden`,textOverflow:`ellipsis`},children:e.subtitle}),(0,w.jsxs)(`div`,{style:{display:`inline-flex`,alignItems:`center`,gap:`3px`,fontSize:`0.68rem`,fontWeight:700,color:`#1B3B22`,marginTop:`2px`},children:[e.priceLine,(0,w.jsx)(Le,{size:10})]})]})]},e.id))}),(0,w.jsxs)(`div`,{className:`ft-trust-bar`,children:[(0,w.jsxs)(`span`,{style:{display:`inline-flex`,alignItems:`center`,gap:`6px`},children:[(0,w.jsx)(tr,{size:14,color:`#1B3B22`}),`Free pan-India delivery on supplies ₹999+`]}),(0,w.jsxs)(`span`,{style:{display:`inline-flex`,alignItems:`center`,gap:`6px`},children:[(0,w.jsx)(zn,{size:14,color:`#1B3B22`}),`100% Vet-checked birds & pet-safe gear`]}),(0,w.jsxs)(`span`,{style:{display:`inline-flex`,alignItems:`center`,gap:`6px`},children:[(0,w.jsx)(Yn,{size:14,color:`#D9381E`}),`Use code `,(0,w.jsx)(`strong`,{style:{color:`#152B17`},children:`FEATHER10`}),` for extra 10% off`]})]})]})]})}var Tr=[{id:`food`,name:`Food & Seeds`,to:`/accessories?category=Food`,icon:hr,bg:`#EAF2EC`,color:`#1B3B22`},{id:`birds`,name:`Pet Birds`,to:`/birds`,icon:z,bg:`#FDF2E9`,color:`#D9381E`},{id:`treats`,name:`Healthy Treats`,to:`/accessories?category=Food`,icon:Ce,bg:`#EAF2EC`,color:`#1B3B22`},{id:`toys`,name:`Toys & Play`,to:`/accessories?category=Toys`,icon:_n,bg:`#FDF2E9`,color:`#D9381E`},{id:`cages`,name:`Cages & Homes`,to:`/accessories?category=Cages`,icon:ve,bg:`#EAF2EC`,color:`#1B3B22`},{id:`perches`,name:`Perches & Stands`,to:`/accessories?category=Perches`,icon:be,bg:`#FDF2E9`,color:`#D9381E`},{id:`waterers`,name:`Waterers & Bowls`,to:`/accessories?category=Waterers`,icon:ht,bg:`#EAF2EC`,color:`#1B3B22`},{id:`health`,name:`Health & Care`,to:`/accessories?category=Health`,icon:qn,bg:`#FDF2E9`,color:`#D9381E`},{id:`quiz`,name:`Pet Finder Quiz`,to:`/quiz`,icon:lt,bg:`#EAF2EC`,color:`#1B3B22`,highlight:!0}];function Er(){return(0,w.jsxs)(`section`,{style:{width:`100%`,maxWidth:`100%`,margin:`0 auto`,padding:`clamp(16px, 2vw, 24px) clamp(10px, 1.4vw, 20px)`,background:`#FAF8F5`,borderTop:`1px solid #E2DDD3`,borderBottom:`1px solid #E2DDD3`,fontFamily:`Outfit, system-ui, sans-serif`},"aria-label":`Shop by Category`,children:[(0,w.jsx)(`style`,{children:`
+      `}),(0,w.jsxs)(`div`,{className:`ft-store-dock`,children:[(0,w.jsx)(`div`,{className:`ft-store-grid`,children:Cr.map(e=>(0,w.jsxs)(d,{to:e.to,className:`ft-store-card`,children:[(0,w.jsx)(`div`,{className:`ft-store-thumb`,style:{backgroundColor:e.bg},children:(0,w.jsx)(`img`,{src:e.image,alt:e.title,style:{width:`100%`,height:`100%`,objectFit:e.isPortrait?`cover`:`contain`,objectPosition:e.isPortrait?`center top`:`center`}})}),(0,w.jsxs)(`div`,{style:{minWidth:0,flex:1},children:[(0,w.jsx)(`span`,{style:{display:`inline-block`,backgroundColor:e.badgeBg,color:`#FFFFFF`,fontSize:`0.56rem`,fontWeight:800,letterSpacing:`0.04em`,padding:`2px 6px`,borderRadius:`999px`,marginBottom:`2px`},children:e.badge}),(0,w.jsx)(`div`,{style:{fontSize:`0.77rem`,fontWeight:700,color:`#152B17`,lineHeight:1.2,whiteSpace:`nowrap`,overflow:`hidden`,textOverflow:`ellipsis`},children:e.title}),(0,w.jsx)(`div`,{style:{fontSize:`0.67rem`,color:`#5C695E`,lineHeight:1.25,whiteSpace:`nowrap`,overflow:`hidden`,textOverflow:`ellipsis`},children:e.subtitle}),(0,w.jsxs)(`div`,{style:{display:`inline-flex`,alignItems:`center`,gap:`3px`,fontSize:`0.68rem`,fontWeight:700,color:`#1B3B22`,marginTop:`2px`},children:[e.priceLine,(0,w.jsx)(Le,{size:10})]})]})]},e.id))}),(0,w.jsxs)(`div`,{className:`ft-trust-bar`,children:[(0,w.jsxs)(`span`,{style:{display:`inline-flex`,alignItems:`center`,gap:`6px`},children:[(0,w.jsx)(tr,{size:14,color:`#1B3B22`}),`Free pan-India delivery on supplies ₹999+`]}),(0,w.jsxs)(`span`,{style:{display:`inline-flex`,alignItems:`center`,gap:`6px`},children:[(0,w.jsx)(zn,{size:14,color:`#1B3B22`}),`100% Vet-checked birds & pet-safe gear`]}),(0,w.jsxs)(`span`,{style:{display:`inline-flex`,alignItems:`center`,gap:`6px`},children:[(0,w.jsx)(Yn,{size:14,color:`#D9381E`}),`Use code `,(0,w.jsx)(`strong`,{style:{color:`#152B17`},children:`FEATHER10`}),` for extra 10% off`]})]})]}),(0,w.jsxs)(`div`,{className:`ft-full-banner`,role:`region`,"aria-roledescription":`carousel`,"aria-label":`Pet shop seasonal deals`,style:{backgroundColor:b.bg},onMouseEnter:()=>u(!0),onMouseLeave:()=>u(!1),onFocus:()=>u(!0),onBlur:()=>u(!1),children:[f?(0,w.jsx)(`img`,{src:a,alt:`Vibrant companion parrots perched in natural greenery`,className:`ft-banner-bg`,style:{objectPosition:`center center`}}):(0,w.jsx)(`video`,{ref:v,poster:a,autoPlay:!0,muted:!0,loop:!0,playsInline:!0,preload:`auto`,"aria-label":`Vibrant companion parrots perched in natural greenery`,className:`ft-banner-bg`,style:{objectPosition:`center center`},children:(0,w.jsx)(`source`,{src:`/assets/videos/hero-parrots.mp4`,type:`video/mp4`})}),(0,w.jsx)(`div`,{"aria-hidden":`true`,className:`ft-banner-scrim`}),(0,w.jsx)(`div`,{className:`ft-banner-inner`,children:(0,w.jsxs)(`div`,{className:`ft-banner-copy`,children:[(0,w.jsxs)(`span`,{className:`ft-banner-badge`,children:[(0,w.jsx)(`span`,{"aria-hidden":`true`,style:{width:`6px`,height:`6px`,borderRadius:`999px`,backgroundColor:b.badgeTone===`#D9381E`?`#FF6B52`:`#6CE689`}}),b.badge]}),(0,w.jsx)(`h1`,{className:`ft-banner-title`,children:b.title}),(0,w.jsx)(`p`,{className:`ft-banner-sub`,children:b.subtitle}),(0,w.jsxs)(`div`,{className:`ft-banner-perk`,children:[(0,w.jsx)(Ce,{size:12,color:`#FF7A63`,style:{flexShrink:0}}),(0,w.jsx)(`span`,{children:b.highlight})]}),(0,w.jsxs)(`div`,{className:`ft-banner-ctas`,children:[(0,w.jsxs)(d,{to:b.primaryCta.to,className:`ft-banner-cta-primary`,children:[b.primaryCta.text,(0,w.jsx)(Le,{size:13})]}),(0,w.jsx)(d,{to:b.secondaryCta.to,className:`ft-banner-cta-secondary`,children:b.secondaryCta.text})]})]})}),(0,w.jsxs)(`div`,{className:`ft-banner-dots`,children:[o.map((e,t)=>{let n=t===s;return(0,w.jsx)(`button`,{type:`button`,onClick:()=>c(t),"aria-label":`Show deal slide ${t+1}: ${e.title}`,"aria-current":n?`true`:`false`,style:{width:n?`24px`:`8px`,height:`8px`,borderRadius:`999px`,border:`none`,padding:0,cursor:`pointer`,backgroundColor:n?`#FF6247`:`rgba(255, 255, 255, 0.45)`,transition:`width 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease`}},e.id)}),(0,w.jsx)(`button`,{type:`button`,onClick:()=>u(e=>!e),"aria-label":l?`Resume slide rotation`:`Pause slide rotation`,style:{border:`none`,background:`transparent`,color:`rgba(255, 255, 255, 0.9)`,display:`inline-flex`,alignItems:`center`,padding:`0 2px 0 6px`,cursor:`pointer`,borderLeft:`1px solid rgba(255, 255, 255, 0.25)`,marginLeft:`3px`},children:l?(0,w.jsx)(dn,{size:12}):(0,w.jsx)(sn,{size:12})})]})]})]})}var Tr=[{id:`food`,name:`Food & Seeds`,to:`/accessories?category=Food`,icon:hr,bg:`#EAF2EC`,color:`#1B3B22`},{id:`birds`,name:`Pet Birds`,to:`/birds`,icon:z,bg:`#FDF2E9`,color:`#D9381E`},{id:`treats`,name:`Healthy Treats`,to:`/accessories?category=Food`,icon:Ce,bg:`#EAF2EC`,color:`#1B3B22`},{id:`toys`,name:`Toys & Play`,to:`/accessories?category=Toys`,icon:_n,bg:`#FDF2E9`,color:`#D9381E`},{id:`cages`,name:`Cages & Homes`,to:`/accessories?category=Cages`,icon:ve,bg:`#EAF2EC`,color:`#1B3B22`},{id:`perches`,name:`Perches & Stands`,to:`/accessories?category=Perches`,icon:be,bg:`#FDF2E9`,color:`#D9381E`},{id:`waterers`,name:`Waterers & Bowls`,to:`/accessories?category=Waterers`,icon:ht,bg:`#EAF2EC`,color:`#1B3B22`},{id:`health`,name:`Health & Care`,to:`/accessories?category=Health`,icon:qn,bg:`#FDF2E9`,color:`#D9381E`},{id:`quiz`,name:`Pet Finder Quiz`,to:`/quiz`,icon:lt,bg:`#EAF2EC`,color:`#1B3B22`,highlight:!0}];function Er(){return(0,w.jsxs)(`section`,{style:{width:`100%`,maxWidth:`100%`,margin:`0 auto`,padding:`clamp(16px, 2vw, 24px) clamp(10px, 1.4vw, 20px)`,background:`#FAF8F5`,borderTop:`1px solid #E2DDD3`,borderBottom:`1px solid #E2DDD3`,fontFamily:`Outfit, system-ui, sans-serif`},"aria-label":`Shop by Category`,children:[(0,w.jsx)(`style`,{children:`
         .ft-cat-grid {
           display: grid;
           grid-template-columns: repeat(9, minmax(0, 1fr));
