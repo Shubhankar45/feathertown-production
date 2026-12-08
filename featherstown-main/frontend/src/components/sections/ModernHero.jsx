@@ -290,8 +290,8 @@ export default function ModernHero() {
           position: relative;
           width: 100%;
           flex: 0 0 auto;
-          height: clamp(620px, calc(100dvh - var(--ft-nav-h, 118px)), 840px);
-          min-height: 620px;
+          height: clamp(650px, calc(100dvh - var(--ft-nav-h, 118px)), 880px);
+          min-height: 650px;
           overflow: hidden;
           display: flex;
           align-items: center;
@@ -320,39 +320,43 @@ export default function ModernHero() {
           position: relative;
           z-index: 3;
           width: 100%;
-          padding: 16px clamp(16px, 2vw, 28px) 168px;
+          padding: 18px clamp(18px, 2vw, 30px) 186px;
           box-sizing: border-box;
         }
         .ft-banner-copy {
-          max-width: clamp(300px, 26.5vw, 410px);
+          max-width: clamp(310px, 27vw, 420px);
           background: linear-gradient(
-            135deg,
-            rgba(12, 27, 15, 0.56) 0%,
-            rgba(16, 36, 20, 0.34) 55%,
-            rgba(10, 24, 13, 0.48) 100%
+            145deg,
+            rgba(255, 255, 255, 0.16) 0%,
+            rgba(12, 28, 15, 0.18) 54%,
+            rgba(255, 255, 255, 0.08) 100%
           );
-          backdrop-filter: blur(22px) saturate(165%);
-          -webkit-backdrop-filter: blur(22px) saturate(165%);
-          border: 1px solid rgba(255, 255, 255, 0.28);
-          border-radius: 18px;
-          padding: clamp(14px, 1.8vh, 20px) clamp(16px, 1.6vw, 22px);
+          backdrop-filter: blur(26px) saturate(195%) brightness(1.06);
+          -webkit-backdrop-filter: blur(26px) saturate(195%) brightness(1.06);
+          border: 1px solid rgba(255, 255, 255, 0.44);
+          border-radius: 20px;
+          padding: clamp(16px, 2.2vh, 24px) clamp(18px, 1.8vw, 24px);
           box-shadow:
-            0 18px 42px rgba(8, 20, 10, 0.32),
-            inset 0 1px 0 rgba(255, 255, 255, 0.38),
-            inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+            0 20px 48px rgba(6, 16, 8, 0.24),
+            inset 0 1px 0 rgba(255, 255, 255, 0.68),
+            inset 1px 0 0 rgba(255, 255, 255, 0.24),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.16);
         }
         .ft-banner-badge {
           display: inline-flex;
           align-items: center;
           gap: 5px;
           background: rgba(255, 255, 255, 0.14);
-          border: 1px solid rgba(255, 255, 255, 0.26);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.36);
           color: #FFFFFF;
           padding: 3px 9px;
           border-radius: 999px;
           font-size: 0.62rem;
           font-weight: 700;
           letter-spacing: 0.06em;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
         }
         .ft-banner-title {
           font-size: clamp(1.18rem, 1.62vw, 1.54rem);
@@ -360,13 +364,14 @@ export default function ModernHero() {
           line-height: 1.12;
           letter-spacing: -0.025em;
           color: #FFFFFF;
-          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+          text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
           margin: 9px 0 6px;
         }
         .ft-banner-sub {
           font-size: clamp(0.75rem, 0.84vw, 0.82rem);
           line-height: 1.45;
-          color: rgba(242, 247, 242, 0.90);
+          color: rgba(248, 252, 248, 0.94);
+          text-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
           font-weight: 400;
           margin: 0 0 10px;
         }
@@ -375,10 +380,11 @@ export default function ModernHero() {
           align-items: center;
           gap: 6px;
           padding: 7px 0 11px;
-          border-top: 1px solid rgba(255, 255, 255, 0.16);
+          border-top: 1px solid rgba(255, 255, 255, 0.22);
           font-size: 0.72rem;
           font-weight: 600;
-          color: rgba(255, 255, 255, 0.92);
+          color: rgba(255, 255, 255, 0.96);
+          text-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
         }
         .ft-banner-cta-primary {
           display: inline-flex;
@@ -432,13 +438,19 @@ export default function ModernHero() {
           display: flex;
           align-items: center;
           gap: 6px;
-          background: rgba(14, 30, 17, 0.52);
-          backdrop-filter: blur(14px);
-          -webkit-backdrop-filter: blur(14px);
-          border: 1px solid rgba(255, 255, 255, 0.28);
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.16) 0%,
+            rgba(12, 28, 15, 0.26) 100%
+          );
+          backdrop-filter: blur(22px) saturate(190%);
+          -webkit-backdrop-filter: blur(22px) saturate(190%);
+          border: 1px solid rgba(255, 255, 255, 0.42);
           padding: 5px 11px;
           border-radius: 999px;
-          box-shadow: 0 4px 14px rgba(8, 20, 10, 0.22);
+          box-shadow:
+            0 6px 18px rgba(6, 16, 8, 0.22),
+            inset 0 1px 0 rgba(255, 255, 255, 0.55);
         }
         .ft-store-dock {
           position: absolute;
@@ -451,9 +463,9 @@ export default function ModernHero() {
           box-sizing: border-box;
           background: linear-gradient(
             180deg,
-            rgba(10, 24, 13, 0) 0%,
-            rgba(10, 24, 13, 0.52) 42%,
-            rgba(10, 24, 13, 0.78) 100%
+            rgba(8, 20, 10, 0) 0%,
+            rgba(8, 20, 10, 0.26) 44%,
+            rgba(8, 20, 10, 0.48) 100%
           );
         }
         .ft-store-grid {
@@ -462,24 +474,39 @@ export default function ModernHero() {
           gap: 10px;
         }
         .ft-store-card {
-          background-color: rgba(255, 255, 255, 0.92);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          border: 1px solid rgba(255, 255, 255, 0.45);
-          border-radius: 12px;
+          background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16) 0%,
+            rgba(12, 28, 15, 0.26) 58%,
+            rgba(255, 255, 255, 0.08) 100%
+          );
+          backdrop-filter: blur(24px) saturate(185%) brightness(1.05);
+          -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.05);
+          border: 1px solid rgba(255, 255, 255, 0.38);
+          border-radius: 14px;
           padding: 9px 10px;
           display: flex;
           align-items: center;
           gap: 10px;
           text-decoration: none;
-          box-shadow: 0 8px 22px rgba(8, 20, 10, 0.16);
-          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease;
+          box-shadow:
+            0 10px 26px rgba(6, 16, 8, 0.20),
+            inset 0 1px 0 rgba(255, 255, 255, 0.56),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease;
         }
         .ft-store-card:hover {
           transform: translateY(-2px);
-          background-color: #FFFFFF;
-          border-color: #FFFFFF;
-          box-shadow: 0 12px 26px rgba(8, 20, 10, 0.24);
+          background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.24) 0%,
+            rgba(12, 28, 15, 0.34) 58%,
+            rgba(255, 255, 255, 0.14) 100%
+          );
+          border-color: rgba(255, 255, 255, 0.65);
+          box-shadow:
+            0 14px 32px rgba(6, 16, 8, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.72);
         }
         .ft-store-thumb {
           width: 56px;
@@ -487,7 +514,8 @@ export default function ModernHero() {
           flex-shrink: 0;
           border-radius: 9px;
           overflow: hidden;
-          border: 1px solid rgba(21, 43, 23, 0.07);
+          border: 1px solid rgba(255, 255, 255, 0.45);
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -499,16 +527,24 @@ export default function ModernHero() {
           justify-content: space-between;
           align-items: center;
           gap: 8px 18px;
-          padding: 6px 14px;
-          background-color: rgba(255, 255, 255, 0.92);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          border: 1px solid rgba(255, 255, 255, 0.45);
-          border-radius: 10px;
+          padding: 7px 14px;
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.14) 0%,
+            rgba(12, 28, 15, 0.26) 55%,
+            rgba(255, 255, 255, 0.08) 100%
+          );
+          backdrop-filter: blur(22px) saturate(185%);
+          -webkit-backdrop-filter: blur(22px) saturate(185%);
+          border: 1px solid rgba(255, 255, 255, 0.36);
+          border-radius: 12px;
           font-size: 0.77rem;
-          color: #152B17;
+          color: rgba(255, 255, 255, 0.94);
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
           font-weight: 600;
-          box-shadow: 0 4px 14px rgba(8, 20, 10, 0.14);
+          box-shadow:
+            0 8px 22px rgba(6, 16, 8, 0.18),
+            inset 0 1px 0 rgba(255, 255, 255, 0.50);
         }
         @media (max-width: 1380px) {
           .ft-store-thumb {
@@ -561,8 +597,8 @@ export default function ModernHero() {
             position: relative;
             inset: auto;
             width: 100%;
-            height: clamp(440px, 64dvh, 580px);
-            min-height: 440px;
+            height: clamp(470px, 68dvh, 610px);
+            min-height: 470px;
             flex: 0 0 auto;
             order: 1;
           }
@@ -619,28 +655,38 @@ export default function ModernHero() {
           .ft-banner-inner {
             order: 2;
             flex: 0 0 auto;
-            padding: 8px 10px 8px;
-            background-color: #FAF8F5;
+            padding: 8px 10px 10px;
+            background:
+              radial-gradient(circle at 18% 25%, rgba(34, 139, 78, 0.14), transparent 58%),
+              radial-gradient(circle at 86% 80%, rgba(217, 56, 30, 0.08), transparent 52%),
+              #F3EFE6;
           }
           .ft-banner-copy {
             max-width: 100%;
             height: 198px;
             box-sizing: border-box;
-            background: #FFFFFF;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-            border: 1px solid #E2DDD3;
-            border-radius: 14px;
+            background: linear-gradient(
+              145deg,
+              rgba(255, 255, 255, 0.72) 0%,
+              rgba(255, 255, 255, 0.48) 100%
+            );
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            border-radius: 16px;
             padding: 10px 12px;
-            box-shadow: 0 4px 14px rgba(21, 43, 23, 0.05);
+            box-shadow:
+              0 10px 28px rgba(21, 43, 23, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.95);
             display: flex;
             flex-direction: column;
           }
           .ft-banner-badge {
             align-self: flex-start;
-            background: #F4F7F4;
-            border-color: #CFE0D2;
+            background: rgba(255, 255, 255, 0.72);
+            border-color: rgba(27, 59, 34, 0.18);
             color: #1B3B22;
+            text-shadow: none;
           }
           .ft-banner-title {
             font-size: clamp(1.06rem, 4.1vw, 1.22rem);
@@ -658,6 +704,7 @@ export default function ModernHero() {
             font-size: 0.75rem;
             line-height: 1.35;
             color: #4A594C;
+            text-shadow: none;
             margin-bottom: 6px;
             min-height: calc(1.35em * 2);
             display: -webkit-box;
@@ -668,6 +715,7 @@ export default function ModernHero() {
           .ft-banner-perk {
             border-top-color: #EDE9E1;
             color: #152B17;
+            text-shadow: none;
             padding: 5px 0 6px;
             font-size: 0.7rem;
             white-space: nowrap;
@@ -841,7 +889,8 @@ export default function ModernHero() {
                       style={{
                         fontSize: '0.77rem',
                         fontWeight: 700,
-                        color: '#152B17',
+                        color: '#FFFFFF',
+                        textShadow: '0 1px 4px rgba(0, 0, 0, 0.35)',
                         lineHeight: 1.2,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
@@ -853,7 +902,8 @@ export default function ModernHero() {
                     <div
                       style={{
                         fontSize: '0.67rem',
-                        color: '#5C695E',
+                        color: 'rgba(240, 247, 241, 0.86)',
+                        textShadow: '0 1px 3px rgba(0, 0, 0, 0.3)',
                         lineHeight: 1.25,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
@@ -869,7 +919,8 @@ export default function ModernHero() {
                         gap: '3px',
                         fontSize: '0.68rem',
                         fontWeight: 700,
-                        color: '#1B3B22',
+                        color: '#A7F3D0',
+                        textShadow: '0 1px 3px rgba(0, 0, 0, 0.3)',
                         marginTop: '2px',
                       }}
                     >
@@ -883,16 +934,16 @@ export default function ModernHero() {
 
             <div className="ft-trust-bar">
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <Truck size={14} color="#1B3B22" />
+                <Truck size={14} color="#86EFAC" />
                 Free pan-India delivery on supplies ₹999+
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <ShieldCheck size={14} color="#1B3B22" />
+                <ShieldCheck size={14} color="#86EFAC" />
                 100% Vet-checked birds &amp; pet-safe gear
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <Tag size={14} color="#D9381E" />
-                Use code <strong style={{ color: '#152B17' }}>FEATHER10</strong> for extra 10% off
+                <Tag size={14} color="#FF7A63" />
+                Use code <strong style={{ color: '#FFFFFF' }}>FEATHER10</strong> for extra 10% off
               </span>
             </div>
           </div>
