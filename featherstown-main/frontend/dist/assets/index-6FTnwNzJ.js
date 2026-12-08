@@ -307,7 +307,7 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{a as t,c as n,d as r,f
           }
           .ft-full-banner {
             height: calc(100dvh - var(--ft-nav-h, 87px));
-            min-height: 600px;
+            min-height: 560px;
             flex: 0 0 auto;
             display: flex;
             flex-direction: column;
