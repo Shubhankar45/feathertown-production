@@ -290,11 +290,19 @@ export default function ModernHero() {
           position: relative;
           width: 100%;
           flex: 0 0 auto;
-          height: clamp(540px, 75dvh, 780px);
-          min-height: 540px;
+          height: clamp(620px, calc(100dvh - var(--ft-nav-h, 118px)), 840px);
+          min-height: 620px;
           overflow: hidden;
           display: flex;
           align-items: center;
+        }
+        .ft-video-stage {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          z-index: 1;
         }
         .ft-banner-bg {
           position: absolute;
@@ -312,7 +320,7 @@ export default function ModernHero() {
           position: relative;
           z-index: 3;
           width: 100%;
-          padding: 14px clamp(16px, 2vw, 28px) 28px;
+          padding: 16px clamp(16px, 2vw, 28px) 168px;
           box-sizing: border-box;
         }
         .ft-banner-copy {
@@ -418,13 +426,13 @@ export default function ModernHero() {
         .ft-banner-dots {
           position: absolute;
           left: 50%;
-          bottom: 10px;
+          bottom: 150px;
           transform: translateX(-50%);
-          z-index: 4;
+          z-index: 5;
           display: flex;
           align-items: center;
           gap: 6px;
-          background: rgba(14, 30, 17, 0.48);
+          background: rgba(14, 30, 17, 0.52);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
           border: 1px solid rgba(255, 255, 255, 0.28);
@@ -433,12 +441,20 @@ export default function ModernHero() {
           box-shadow: 0 4px 14px rgba(8, 20, 10, 0.22);
         }
         .ft-store-dock {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 4;
           width: 100%;
-          flex: 0 0 auto;
-          padding: 10px clamp(10px, 1.4vw, 20px) 10px;
+          padding: 28px clamp(10px, 1.4vw, 20px) 12px;
           box-sizing: border-box;
-          border-bottom: 1px solid #E5E0D8;
-          background-color: #FAF8F5;
+          background: linear-gradient(
+            180deg,
+            rgba(10, 24, 13, 0) 0%,
+            rgba(10, 24, 13, 0.52) 42%,
+            rgba(10, 24, 13, 0.78) 100%
+          );
         }
         .ft-store-grid {
           display: grid;
@@ -446,20 +462,24 @@ export default function ModernHero() {
           gap: 10px;
         }
         .ft-store-card {
-          background-color: #FFFFFF;
-          border: 1px solid #E5E0D8;
+          background-color: rgba(255, 255, 255, 0.92);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border: 1px solid rgba(255, 255, 255, 0.45);
           border-radius: 12px;
           padding: 9px 10px;
           display: flex;
           align-items: center;
           gap: 10px;
           text-decoration: none;
-          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+          box-shadow: 0 8px 22px rgba(8, 20, 10, 0.16);
+          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease;
         }
         .ft-store-card:hover {
           transform: translateY(-2px);
-          border-color: #1B3B22;
-          box-shadow: 0 8px 18px rgba(21, 43, 23, 0.08);
+          background-color: #FFFFFF;
+          border-color: #FFFFFF;
+          box-shadow: 0 12px 26px rgba(8, 20, 10, 0.24);
         }
         .ft-store-thumb {
           width: 56px;
@@ -480,12 +500,15 @@ export default function ModernHero() {
           align-items: center;
           gap: 8px 18px;
           padding: 6px 14px;
-          background-color: #FFFFFF;
-          border: 1px solid #E5E0D8;
+          background-color: rgba(255, 255, 255, 0.92);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.45);
           border-radius: 10px;
           font-size: 0.77rem;
-          color: #364538;
+          color: #152B17;
           font-weight: 600;
+          box-shadow: 0 4px 14px rgba(8, 20, 10, 0.14);
         }
         @media (max-width: 1380px) {
           .ft-store-thumb {
@@ -508,8 +531,15 @@ export default function ModernHero() {
           }
           .ft-full-banner {
             flex: 0 0 auto;
-            height: clamp(460px, 64vw, 620px);
-            min-height: 460px;
+            height: clamp(680px, 88vw, 780px);
+            min-height: 680px;
+            align-items: flex-start;
+          }
+          .ft-banner-inner {
+            padding: 20px clamp(16px, 2vw, 28px) 270px;
+          }
+          .ft-banner-dots {
+            bottom: 266px;
           }
         }
         @media (max-width: 720px) {
@@ -517,32 +547,6 @@ export default function ModernHero() {
             height: auto;
             min-height: 0;
             padding-bottom: 0;
-          }
-          .ft-store-dock {
-            display: block;
-            padding: 8px 10px 10px;
-          }
-          .ft-store-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 7px;
-          }
-          .ft-store-card {
-            padding: 7px 8px;
-            gap: 7px;
-            border-radius: 10px;
-          }
-          .ft-store-thumb {
-            width: 42px;
-            height: 42px;
-            border-radius: 7px;
-          }
-          .ft-trust-bar {
-            margin-top: 7px;
-            padding: 6px 10px;
-            gap: 5px 12px;
-            justify-content: center;
-            text-align: center;
-            font-size: 0.7rem;
           }
           .ft-full-banner {
             height: auto;
@@ -553,17 +557,60 @@ export default function ModernHero() {
             border-bottom: none;
             background-color: #FAF8F5 !important;
           }
-          .ft-banner-bg {
+          .ft-video-stage {
             position: relative;
-            height: clamp(360px, 58dvh, 540px);
-            min-height: 360px;
+            inset: auto;
+            width: 100%;
+            height: clamp(440px, 64dvh, 580px);
+            min-height: 440px;
             flex: 0 0 auto;
             order: 1;
+          }
+          .ft-banner-bg {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            min-height: 0;
             object-position: center center !important;
+          }
+          .ft-store-dock {
+            padding: 24px 10px 8px;
+          }
+          .ft-store-grid {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            gap: 8px;
+            -webkit-overflow-scrolling: touch;
+          }
+          .ft-store-grid::-webkit-scrollbar {
+            display: none;
+          }
+          .ft-store-card {
+            flex: 0 0 218px;
+            scroll-snap-align: start;
+            padding: 6px 8px;
+            gap: 7px;
+            border-radius: 10px;
+          }
+          .ft-store-thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 7px;
+          }
+          .ft-trust-bar {
+            margin-top: 6px;
+            padding: 5px 10px;
+            gap: 4px 10px;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.67rem;
           }
           .ft-banner-dots {
             top: auto;
-            bottom: 224px;
+            bottom: 132px;
             padding: 4px 10px;
           }
           .ft-banner-scrim {
@@ -655,7 +702,7 @@ export default function ModernHero() {
         @media (max-width: 420px) {
           .ft-banner-dots {
             top: auto;
-            bottom: 222px;
+            bottom: 130px;
           }
           .ft-banner-copy {
             height: 196px;
@@ -667,111 +714,9 @@ export default function ModernHero() {
             font-size: 0.72rem;
           }
         }
-        @media (max-width: 359px) {
-          .ft-store-grid {
-            grid-template-columns: 1fr;
-          }
-        }
       `}</style>
 
-      {/* 1. Product Category Deal Tiles + Delivery / Trust / Promo Strip */}
-      <div className="ft-store-dock">
-        <div className="ft-store-grid">
-          {STORE_DEAL_CARDS.map((card) => (
-            <Link key={card.id} to={card.to} className="ft-store-card">
-              <div
-                className="ft-store-thumb"
-                style={{ backgroundColor: card.bg }}
-              >
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: card.isPortrait ? 'cover' : 'contain',
-                    objectPosition: card.isPortrait ? 'center top' : 'center',
-                  }}
-                />
-              </div>
-
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <span
-                  style={{
-                    display: 'inline-block',
-                    backgroundColor: card.badgeBg,
-                    color: '#FFFFFF',
-                    fontSize: '0.56rem',
-                    fontWeight: 800,
-                    letterSpacing: '0.04em',
-                    padding: '2px 6px',
-                    borderRadius: '999px',
-                    marginBottom: '2px',
-                  }}
-                >
-                  {card.badge}
-                </span>
-                <div
-                  style={{
-                    fontSize: '0.77rem',
-                    fontWeight: 700,
-                    color: '#152B17',
-                    lineHeight: 1.2,
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                  }}
-                >
-                  {card.title}
-                </div>
-                <div
-                  style={{
-                    fontSize: '0.67rem',
-                    color: '#5C695E',
-                    lineHeight: 1.25,
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                  }}
-                >
-                  {card.subtitle}
-                </div>
-                <div
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '3px',
-                    fontSize: '0.68rem',
-                    fontWeight: 700,
-                    color: '#1B3B22',
-                    marginTop: '2px',
-                  }}
-                >
-                  {card.priceLine}
-                  <ArrowRight size={10} />
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        <div className="ft-trust-bar">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <Truck size={14} color="#1B3B22" />
-            Free pan-India delivery on supplies ₹999+
-          </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <ShieldCheck size={14} color="#1B3B22" />
-            100% Vet-checked birds &amp; pet-safe gear
-          </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <Tag size={14} color="#D9381E" />
-            Use code <strong style={{ color: '#152B17' }}>FEATHER10</strong> for extra 10% off
-          </span>
-        </div>
-      </div>
-
-      {/* 2. Full-Bleed E-Commerce Hero Video Carousel */}
+      {/* Full-Bleed Hero Video with Category Dock Floating Along Bottom Edge */}
       <div
         className="ft-full-banner"
         role="region"
@@ -783,31 +728,175 @@ export default function ModernHero() {
         onFocus={() => setIsPaused(true)}
         onBlur={() => setIsPaused(false)}
       >
-        {!reducedMotion ? (
-          <video
-            ref={videoRef}
-            poster={slideOneImage}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-label="Vibrant companion parrots perched in natural greenery"
-            className="ft-banner-bg"
-            style={{ objectPosition: 'center center' }}
-          >
-            <source src="/assets/videos/hero-parrots.mp4" type="video/mp4" />
-          </video>
-        ) : (
-          <img
-            src={slideOneImage}
-            alt="Vibrant companion parrots perched in natural greenery"
-            className="ft-banner-bg"
-            style={{ objectPosition: 'center center' }}
-          />
-        )}
+        <div className="ft-video-stage">
+          {!reducedMotion ? (
+            <video
+              ref={videoRef}
+              poster={slideOneImage}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label="Vibrant companion parrots perched in natural greenery"
+              className="ft-banner-bg"
+              style={{ objectPosition: 'center center' }}
+            >
+              <source src="/assets/videos/hero-parrots.mp4" type="video/mp4" />
+            </video>
+          ) : (
+            <img
+              src={slideOneImage}
+              alt="Vibrant companion parrots perched in natural greenery"
+              className="ft-banner-bg"
+              style={{ objectPosition: 'center center' }}
+            />
+          )}
 
-        <div aria-hidden="true" className="ft-banner-scrim" />
+          <div aria-hidden="true" className="ft-banner-scrim" />
+
+          {/* Centered Slide Pills + Pause */}
+          <div className="ft-banner-dots">
+            {slides.map((s, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`Show deal slide ${idx + 1}: ${s.title}`}
+                  aria-current={isActive ? 'true' : 'false'}
+                  style={{
+                    width: isActive ? '24px' : '8px',
+                    height: '8px',
+                    borderRadius: '999px',
+                    border: 'none',
+                    padding: 0,
+                    cursor: 'pointer',
+                    backgroundColor: isActive ? '#FF6247' : 'rgba(255, 255, 255, 0.45)',
+                    transition:
+                      'width 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease',
+                  }}
+                />
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setIsPaused((p) => !p)}
+              aria-label={isPaused ? 'Resume slide rotation' : 'Pause slide rotation'}
+              style={{
+                border: 'none',
+                background: 'transparent',
+                color: 'rgba(255, 255, 255, 0.9)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '0 2px 0 6px',
+                cursor: 'pointer',
+                borderLeft: '1px solid rgba(255, 255, 255, 0.25)',
+                marginLeft: '3px',
+              }}
+            >
+              {isPaused ? <Play size={12} /> : <Pause size={12} />}
+            </button>
+          </div>
+
+          {/* Floating Category Deal Tiles + Delivery / Trust / Promo Strip Over Video Bottom */}
+          <div className="ft-store-dock">
+            <div className="ft-store-grid">
+              {STORE_DEAL_CARDS.map((card) => (
+                <Link key={card.id} to={card.to} className="ft-store-card">
+                  <div
+                    className="ft-store-thumb"
+                    style={{ backgroundColor: card.bg }}
+                  >
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: card.isPortrait ? 'cover' : 'contain',
+                        objectPosition: card.isPortrait ? 'center top' : 'center',
+                      }}
+                    />
+                  </div>
+
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        backgroundColor: card.badgeBg,
+                        color: '#FFFFFF',
+                        fontSize: '0.56rem',
+                        fontWeight: 800,
+                        letterSpacing: '0.04em',
+                        padding: '2px 6px',
+                        borderRadius: '999px',
+                        marginBottom: '2px',
+                      }}
+                    >
+                      {card.badge}
+                    </span>
+                    <div
+                      style={{
+                        fontSize: '0.77rem',
+                        fontWeight: 700,
+                        color: '#152B17',
+                        lineHeight: 1.2,
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
+                      {card.title}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: '0.67rem',
+                        color: '#5C695E',
+                        lineHeight: 1.25,
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
+                      {card.subtitle}
+                    </div>
+                    <div
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '3px',
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        color: '#1B3B22',
+                        marginTop: '2px',
+                      }}
+                    >
+                      {card.priceLine}
+                      <ArrowRight size={10} />
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            <div className="ft-trust-bar">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <Truck size={14} color="#1B3B22" />
+                Free pan-India delivery on supplies ₹999+
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <ShieldCheck size={14} color="#1B3B22" />
+                100% Vet-checked birds &amp; pet-safe gear
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <Tag size={14} color="#D9381E" />
+                Use code <strong style={{ color: '#152B17' }}>FEATHER10</strong> for extra 10% off
+              </span>
+            </div>
+          </div>
+        </div>
 
         <div className="ft-banner-inner">
           <div className="ft-banner-copy">
@@ -843,51 +932,6 @@ export default function ModernHero() {
               </Link>
             </div>
           </div>
-        </div>
-
-        {/* Bottom Centered Slide Pills + Pause */}
-        <div className="ft-banner-dots">
-          {slides.map((s, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`Show deal slide ${idx + 1}: ${s.title}`}
-                aria-current={isActive ? 'true' : 'false'}
-                style={{
-                  width: isActive ? '24px' : '8px',
-                  height: '8px',
-                  borderRadius: '999px',
-                  border: 'none',
-                  padding: 0,
-                  cursor: 'pointer',
-                  backgroundColor: isActive ? '#FF6247' : 'rgba(255, 255, 255, 0.45)',
-                  transition:
-                    'width 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease',
-                }}
-              />
-            );
-          })}
-          <button
-            type="button"
-            onClick={() => setIsPaused((p) => !p)}
-            aria-label={isPaused ? 'Resume slide rotation' : 'Pause slide rotation'}
-            style={{
-              border: 'none',
-              background: 'transparent',
-              color: 'rgba(255, 255, 255, 0.9)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              padding: '0 2px 0 6px',
-              cursor: 'pointer',
-              borderLeft: '1px solid rgba(255, 255, 255, 0.25)',
-              marginLeft: '3px',
-            }}
-          >
-            {isPaused ? <Play size={12} /> : <Pause size={12} />}
-          </button>
         </div>
       </div>
     </section>
