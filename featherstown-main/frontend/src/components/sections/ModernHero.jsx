@@ -567,12 +567,12 @@ export default function ModernHero() {
           }
           .ft-full-banner {
             flex: 0 0 auto;
-            height: clamp(580px, 78vw, 680px);
-            min-height: 580px;
+            height: clamp(615px, 82vw, 700px);
+            min-height: 615px;
             align-items: flex-start;
           }
           .ft-banner-inner {
-            padding: 18px clamp(16px, 2vw, 28px) 256px;
+            padding: 14px clamp(16px, 2vw, 28px) 268px;
           }
           .ft-banner-dots {
             bottom: 274px;
