@@ -14,10 +14,10 @@ async def get_or_create_settings():
     else:
         modified = False
         updates = {}
-        if not doc.get("birdCategories"):
+        if "birdCategories" not in doc:
             updates["birdCategories"] = DEFAULT_BIRD_CATEGORIES
             modified = True
-        if not doc.get("accessoryCategories"):
+        if "accessoryCategories" not in doc:
             updates["accessoryCategories"] = DEFAULT_ACCESSORY_CATEGORIES
             modified = True
         if modified:
@@ -31,8 +31,8 @@ async def get_categories_payload() -> Dict[str, Any]:
     distinct_bird_cats = await birds_col.distinct("category")
     distinct_acc_cats = await accessories_col.distinct("category")
 
-    base_bird = settings.get("birdCategories") or DEFAULT_BIRD_CATEGORIES
-    base_acc = settings.get("accessoryCategories") or DEFAULT_ACCESSORY_CATEGORIES
+    base_bird = settings.get("birdCategories", DEFAULT_BIRD_CATEGORIES)
+    base_acc = settings.get("accessoryCategories", DEFAULT_ACCESSORY_CATEGORIES)
 
     bird_categories = list(dict.fromkeys(base_bird + [c for c in distinct_bird_cats if c]))
     accessory_categories = list(dict.fromkeys(base_acc + [c for c in distinct_acc_cats if c]))

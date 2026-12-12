@@ -8,87 +8,52 @@ import {
   Layers,
   Droplets,
   Stethoscope,
-  Compass,
+  ShoppingBag,
   ArrowRight,
 } from "lucide-react";
+import { useAccessories } from "../../context/AccessoriesContext";
+import { useBirds } from "../../context/BirdsContext";
 
-const CATEGORIES = [
-  {
-    id: "food",
-    name: "Food & Seeds",
-    to: "/accessories?category=Food",
-    icon: Wheat,
-    bg: "#EAF2EC",
-    color: "#1B3B22",
-  },
-  {
-    id: "birds",
-    name: "Pet Birds",
-    to: "/birds",
-    icon: Feather,
-    bg: "#FDF2E9",
-    color: "#D9381E",
-  },
-  {
-    id: "treats",
-    name: "Healthy Treats",
-    to: "/accessories?category=Food",
-    icon: Sparkles,
-    bg: "#EAF2EC",
-    color: "#1B3B22",
-  },
-  {
-    id: "toys",
-    name: "Toys & Play",
-    to: "/accessories?category=Toys",
-    icon: Puzzle,
-    bg: "#FDF2E9",
-    color: "#D9381E",
-  },
-  {
-    id: "cages",
-    name: "Cages & Homes",
-    to: "/accessories?category=Cages",
-    icon: Home,
-    bg: "#EAF2EC",
-    color: "#1B3B22",
-  },
-  {
-    id: "perches",
-    name: "Perches & Stands",
-    to: "/accessories?category=Perches",
-    icon: Layers,
-    bg: "#FDF2E9",
-    color: "#D9381E",
-  },
-  {
-    id: "waterers",
-    name: "Waterers & Bowls",
-    to: "/accessories?category=Waterers",
-    icon: Droplets,
-    bg: "#EAF2EC",
-    color: "#1B3B22",
-  },
-  {
-    id: "health",
-    name: "Health & Care",
-    to: "/accessories?category=Health",
-    icon: Stethoscope,
-    bg: "#FDF2E9",
-    color: "#D9381E",
-  },
-  {
-    id: "quiz",
-    name: "Pet Finder Quiz",
-    to: "/quiz",
-    icon: Compass,
-    bg: "#EAF2EC",
-    color: "#1B3B22",
-    highlight: true,
-  },
-];
+const CATEGORY_STYLES = {
+  food: { name: "Food & Seeds", icon: Wheat },
+  treats: { name: "Healthy Treats", icon: Sparkles },
+  toys: { name: "Toys & Play", icon: Puzzle },
+  cages: { name: "Cages & Homes", icon: Home },
+  perches: { name: "Perches & Stands", icon: Layers },
+  waterers: { name: "Waterers & Bowls", icon: Droplets },
+  health: { name: "Health & Care", icon: Stethoscope },
+};
 
 export default function CategoryPills() {
+  const { items, error: accessoriesError } = useAccessories();
+  const { birds, error: birdsError } = useBirds();
+  const departments = new Map();
+  if (!accessoriesError) {
+    for (const item of items) {
+      const category = typeof item.category === "string" ? item.category.trim() : "";
+      if (category) departments.set(category.toLowerCase(), category);
+    }
+  }
+  const categories = Array.from(departments, ([id, category], index) => ({
+    id: `accessories-${id}`,
+    name: CATEGORY_STYLES[id]?.name || category,
+    icon: CATEGORY_STYLES[id]?.icon || ShoppingBag,
+    to: `/accessories?category=${encodeURIComponent(category)}`,
+    bg: index % 2 === 0 ? "#EAF2EC" : "#FDF2E9",
+    color: index % 2 === 0 ? "#1B3B22" : "#D9381E",
+  }));
+  if (!birdsError && birds.length > 0) {
+    categories.splice(Math.min(1, categories.length), 0, {
+      id: "birds",
+      name: "Pet Birds",
+      to: "/birds",
+      icon: Feather,
+      bg: "#FDF2E9",
+      color: "#D9381E",
+    });
+  }
+  if (categories.length === 0) return null;
+
   return (
     <section
       style={{
@@ -106,7 +71,7 @@ export default function CategoryPills() {
       <style>{`
         .ft-cat-grid {
           display: grid;
-          grid-template-columns: repeat(9, minmax(0, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
           gap: 8px;
         }
         .ft-cat-card {
@@ -173,7 +138,7 @@ export default function CategoryPills() {
         </h2>
 
         <Link
-          to="/accessories"
+          to={departments.size > 0 ? "/accessories" : "/birds"}
           className="t-btn-press"
           style={{
             fontSize: 12.5,
@@ -191,7 +156,7 @@ export default function CategoryPills() {
       </div>
 
       <div className="ft-cat-grid">
-        {CATEGORIES.map((cat) => {
+        {categories.map((cat) => {
           const Icon = cat.icon;
           return (
             <Link key={cat.id} to={cat.to} className="ft-cat-card t-btn-press">

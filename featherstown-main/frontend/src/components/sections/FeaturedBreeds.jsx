@@ -3,85 +3,27 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { useSettings } from "../../context/SettingsContext";
 import { useBirds, resolveBirdImage } from "../../context/BirdsContext";
 import sunCrop from "../../assets/birds/crop-sun-conure.jpg";
-import cockatielCrop from "../../assets/birds/crop-cockatiel.jpg";
-import greenCrop from "../../assets/birds/crop-green-cheek.jpg";
-import greyCrop from "../../assets/birds/crop-african-grey.jpg";
-
-const DEFAULT_FEATURED_BREEDS = [
-  {
-    id: "sun-conure",
-    name: "Sun Conure",
-    subtitle: "Playful, vibrant & affectionate",
-    price: "₹18,000",
-    image: sunCrop,
-    link: "/birds",
-  },
-  {
-    id: "cockatiel",
-    name: "Cockatiel",
-    subtitle: "Gentle whistler & easy to bond",
-    price: "₹4,500",
-    image: cockatielCrop,
-    link: "/birds",
-  },
-  {
-    id: "green-cheek",
-    name: "Green-Cheek Conure",
-    subtitle: "Quiet, compact & apartment friendly",
-    price: "₹6,000",
-    image: greenCrop,
-    link: "/birds",
-  },
-  {
-    id: "african-grey",
-    name: "African Grey",
-    subtitle: "Clever talker & lifelong companion",
-    price: "₹55,000",
-    image: greyCrop,
-    link: "/birds",
-  },
-];
 
 export default function FeaturedBreeds() {
   const { settings } = useSettings();
-  const { birds } = useBirds();
+  const { birds, error } = useBirds();
 
   const title =
     !settings?.featuredBreedsTitle || /featured companion birds/i.test(settings.featuredBreedsTitle)
       ? "Popular Pet Birds"
       : settings.featuredBreedsTitle;
 
-  const liveList =
-    Array.isArray(birds) && birds.length > 0
-      ? birds.slice(0, 4).map((b) => ({
-          id: b.id || b._id,
-          name: b.name,
-          subtitle: b.behavior || b.description?.slice(0, 44) || "Friendly & hand-tamed",
-          price:
-            typeof b.price === "number"
-              ? `₹${b.price.toLocaleString("en-IN")}`
-              : b.price || "View Price",
-          image: resolveBirdImage(b.image),
-          link: `/breed/${b.id || b._id}`,
-          available: (b.status || "available").toLowerCase() === "available",
-        }))
-      : null;
+  const rawList = birds.slice(0, 4).map((b) => ({
+    id: b.id || b._id,
+    name: b.name,
+    subtitle: b.behavior || b.description?.slice(0, 44) || "View details",
+    price: typeof b.price === "number" ? `₹${b.price.toLocaleString("en-IN")}` : b.price || "View Price",
+    image: resolveBirdImage(b.image),
+    link: `/breed/${b.id || b._id}`,
+    available: (b.status || "available").toLowerCase() === "available",
+  }));
 
-  const rawList =
-    liveList ||
-    (settings?.featuredBreeds && settings.featuredBreeds.length > 0
-      ? settings.featuredBreeds
-      : DEFAULT_FEATURED_BREEDS);
-
-  const resolveImage = (item, idx) => {
-    if (!item?.image) return DEFAULT_FEATURED_BREEDS[idx % 4]?.image || sunCrop;
-    const img = item.image;
-    if (img === "/assets/birds/crop-sun-conure.jpg") return sunCrop;
-    if (img === "/assets/birds/crop-cockatiel.jpg") return cockatielCrop;
-    if (img === "/assets/birds/crop-green-cheek.jpg") return greenCrop;
-    if (img === "/assets/birds/crop-african-grey.jpg") return greyCrop;
-    return img;
-  };
+  if (error || rawList.length === 0) return null;
 
   return (
     <section
@@ -155,8 +97,7 @@ export default function FeaturedBreeds() {
         }}
       >
         {rawList.map((breed, idx) => {
-          const imgSrc = resolveImage(breed, idx);
-          const fallback = DEFAULT_FEATURED_BREEDS[idx % 4]?.image || sunCrop;
+          const imgSrc = breed.image;
           const isStudioCutout = /cinnamon/i.test(breed.name || "") || /cinnamon/i.test(imgSrc || "");
 
           return (
@@ -191,7 +132,7 @@ export default function FeaturedBreeds() {
                   alt={breed.name}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src = fallback;
+                    e.currentTarget.src = sunCrop;
                   }}
                   style={{
                     width: "100%",

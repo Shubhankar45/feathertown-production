@@ -4,13 +4,8 @@ from urllib.parse import urlparse
 import motor.motor_asyncio
 from pymongo import ASCENDING, DESCENDING, TEXT
 
-from app.config import MONGO_URI, IS_PROD
-from app.seed_data import (
-    INITIAL_BIRDS,
-    INITIAL_ACCESSORIES,
-    INITIAL_REVIEWS,
-    DEFAULT_SETTINGS,
-)
+from app.config import MONGO_URI
+from app.seed_data import DEFAULT_SETTINGS
 
 # Parse database name from URI or default to feathertown
 parsed = urlparse(MONGO_URI)
@@ -47,7 +42,7 @@ ad_credentials_col = db["ad_credentials"]
 ad_campaigns_col = db["ad_campaigns"]
 
 async def init_db():
-    """Initializes indexes and seeds the database if empty."""
+    """Initialize indexes and settings without repopulating deleted store data."""
     try:
         # Ping database
         await client.admin.command("ping")
@@ -119,33 +114,6 @@ async def init_db():
         await notifications_col.create_index([("isRead", ASCENDING)])
         await notifications_col.create_index([("category", ASCENDING)])
         await fcm_tokens_col.create_index([("token", ASCENDING)], unique=True)
-
-        # Auto-seed Birds
-        bird_count = await birds_col.count_documents({})
-        if bird_count == 0:
-            print("🌱 Auto-seeding initial bird catalog in MongoDB...")
-            now = datetime.now(timezone.utc)
-            seeded_birds = [{**b, "createdAt": now, "updatedAt": now} for b in INITIAL_BIRDS]
-            await birds_col.insert_many(seeded_birds)
-            print("✅ Seeded 6 authentic birds successfully.")
-
-        # Auto-seed Accessories
-        acc_count = await accessories_col.count_documents({})
-        if acc_count == 0:
-            print("🌱 Auto-seeding initial accessories catalog in MongoDB...")
-            now = datetime.now(timezone.utc)
-            seeded_accs = [{**a, "createdAt": now, "updatedAt": now} for a in INITIAL_ACCESSORIES]
-            await accessories_col.insert_many(seeded_accs)
-            print("✅ Seeded initial accessories successfully.")
-
-        # Auto-seed Reviews (development bootstrap only)
-        rev_count = await reviews_col.count_documents({})
-        if rev_count == 0 and not IS_PROD:
-            print("🌱 Auto-seeding initial reviews catalog in MongoDB...")
-            now = datetime.now(timezone.utc)
-            seeded_revs = [{**r, "createdAt": now, "updatedAt": now} for r in INITIAL_REVIEWS]
-            await reviews_col.insert_many(seeded_revs)
-            print("✅ Seeded initial reviews successfully.")
 
         # Ensure Store Settings exist and backfill any missing schema fields
         settings_doc = await settings_col.find_one({"key": "store_settings"})

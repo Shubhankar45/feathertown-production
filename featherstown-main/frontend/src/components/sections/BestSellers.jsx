@@ -1,101 +1,22 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Star, ShoppingCart, ArrowRight, Plus, Minus, CheckCircle2 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
+import { useAccessories } from "../../context/AccessoriesContext";
 import { toast } from "../ui/Toast";
 import { trackAddToCart } from "../../utils/analytics";
 import { resolveProductImage } from "../../utils/productImages";
 
-const FALLBACK_PRODUCTS = [
-  {
-    id: "prod-1",
-    _id: "prod-1",
-    slug: "foraging-coconut-shell-toy",
-    name: "Foraging Bell & Coconut Shell Chew Toy",
-    category: "Toys",
-    price: 449,
-    mrp: 599,
-    stock: 22,
-    badge: "Bestseller",
-    rating: 4.8,
-    reviewsCount: 1312,
-    image: "/assets/products/foraging-toy.jpg",
-  },
-  {
-    id: "prod-2",
-    _id: "prod-2",
-    slug: "all-natural-conure-blend-1kg",
-    name: "All-Natural Fruity Bird Seed Blend (1 kg)",
-    category: "Food",
-    price: 649,
-    mrp: 899,
-    stock: 35,
-    badge: "Popular",
-    rating: 4.9,
-    reviewsCount: 892,
-    image: "/assets/products/seed-blend.jpg",
-  },
-  {
-    id: "prod-3",
-    _id: "prod-3",
-    slug: "deluxe-flight-cage-playtop",
-    name: "Deluxe Flight Cage with Rooftop Playtop",
-    category: "Cages",
-    price: 3499,
-    mrp: 4999,
-    stock: 12,
-    badge: "Bestseller",
-    rating: 5.0,
-    reviewsCount: 1245,
-    image: "/assets/products/flight-cage.jpg",
-  },
-  {
-    id: "prod-4",
-    _id: "prod-4",
-    slug: "natural-java-wood-perch-30cm",
-    name: "Natural Java Wood Multi-Branch Perch (30 cm)",
-    category: "Perches",
-    price: 799,
-    mrp: 1199,
-    stock: 18,
-    badge: "Top Rated",
-    rating: 5.0,
-    reviewsCount: 734,
-    image: "/assets/products/java-perch.jpg",
-  },
-];
-
 export default function BestSellers() {
   const { items: cartItems, addItem, updateQuantity } = useCart();
-  const [products, setProducts] = useState(FALLBACK_PRODUCTS);
+  const { items: products, loading, error, refreshAccessories } = useAccessories();
   const [activeCat, setActiveCat] = useState("All");
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch("/api/accessories?limit=16")
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          const enriched = data.map((item, idx) => ({
-            ...item,
-            id: item._id || item.id,
-            price: Number(item.price) || 499,
-            mrp: Number(item.mrp || item.originalPrice) || null,
-            rating: item.rating || 4.9,
-            reviewsCount: item.reviewsCount || 180 + idx * 45,
-            image: resolveProductImage(item),
-          }));
-          setProducts(enriched);
-        }
-      })
-      .catch((err) => console.error("Failed to load best sellers:", err))
-      .finally(() => setLoading(false));
-  }, []);
 
   const cats = ["All", ...Array.from(new Set(products.map((p) => p.category).filter(Boolean))).slice(0, 5)];
-  const visibleProducts = (activeCat === "All"
+  const selectedCategory = cats.includes(activeCat) ? activeCat : "All";
+  const visibleProducts = (selectedCategory === "All"
     ? products
-    : products.filter((p) => p.category?.toLowerCase() === activeCat.toLowerCase())
+    : products.filter((p) => p.category?.toLowerCase() === selectedCategory.toLowerCase())
   ).slice(0, 8);
 
   const handleAddToCart = (product, e) => {
@@ -148,7 +69,7 @@ export default function BestSellers() {
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
             {cats.map((c) => {
-              const isAct = activeCat === c;
+              const isAct = selectedCategory === c;
               return (
                 <button
                   key={c}
@@ -196,6 +117,19 @@ export default function BestSellers() {
         </div>
       </div>
 
+      {loading && products.length === 0 ? (
+        <p role="status" style={{ color: "#736B5E", padding: "24px 0" }}>Loading pet supplies...</p>
+      ) : error ? (
+        <div role="alert" style={{ color: "#736B5E", padding: "24px 0" }}>
+          <p>We couldn't load pet supplies. Please try again.</p>
+          <button type="button" onClick={refreshAccessories} className="t-btn-press">Try again</button>
+        </div>
+      ) : products.length === 0 ? (
+        <p role="status" style={{ color: "#736B5E", padding: "24px 0" }}>
+          No pet supplies are available right now. Please check back soon.
+        </p>
+      ) : null}
+
       {/* Responsive E-Com Grid */}
       <div
         style={{
@@ -204,10 +138,12 @@ export default function BestSellers() {
           gap: "clamp(10px, 1.3vw, 16px)",
         }}
       >
-        {visibleProducts.map((prod) => {
+        {!error && visibleProducts.map((prod) => {
           const prodId = prod.id || prod._id;
           const inCart = cartItems.find((c) => c.id === prodId);
-          const mrpVal = prod.mrp || prod.originalPrice;
+          const mrpVal = prod.mrp ?? prod.originalPrice;
+          const hasPrice = prod.price !== null && prod.price !== undefined && prod.price !== "" && Number.isFinite(Number(prod.price)) && Number(prod.price) >= 0;
+          const hasRating = Number(prod.rating) > 0 && Number(prod.rating) <= 5;
           const discountPct =
             mrpVal && mrpVal > prod.price ? Math.round(((mrpVal - prod.price) / mrpVal) * 100) : 0;
           const imgSrc = prod.image || resolveProductImage(prod);
@@ -316,10 +252,10 @@ export default function BestSellers() {
                 >
                   {prod.category || "Pet Care"}
                 </span>
-                <span className="t-nums" style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 11.5, fontWeight: 700, color: "#152B17" }}>
+                {hasRating && <span className="t-nums" style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 11.5, fontWeight: 700, color: "#152B17" }}>
                   <Star size={11} fill="#1B3B22" strokeWidth={0} />
                   {prod.rating}
-                </span>
+                </span>}
               </div>
 
               {/* Title */}
@@ -356,7 +292,7 @@ export default function BestSellers() {
               >
                 <div className="t-nums" style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
                   <span style={{ fontSize: 15.5, fontWeight: 800, color: "#152B17", letterSpacing: "-0.015em", lineHeight: 1.1 }}>
-                    ₹{Number(prod.price).toLocaleString("en-IN")}
+                    {hasPrice ? `₹${Number(prod.price).toLocaleString("en-IN")}` : "Price unavailable"}
                   </span>
                   {mrpVal && mrpVal > prod.price && (
                     <span style={{ fontSize: 11, color: "#736B5E", textDecoration: "line-through" }}>
@@ -431,7 +367,7 @@ export default function BestSellers() {
                 ) : (
                   <button
                     type="button"
-                    disabled={outOfStock || (loading && products.length === 0)}
+                    disabled={outOfStock || !hasPrice}
                     onClick={(e) => handleAddToCart(prod, e)}
                     className="t-btn-press"
                     style={{

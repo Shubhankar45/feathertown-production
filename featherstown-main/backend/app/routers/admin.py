@@ -388,14 +388,14 @@ async def admin_add_category(body: Dict[str, Any]):
     settings = await get_or_create_settings()
 
     if cat_type == "birds":
-        current = settings.get("birdCategories") or DEFAULT_BIRD_CATEGORIES
+        current = settings.get("birdCategories", DEFAULT_BIRD_CATEGORIES)
         if not any(c.lower() == clean_name.lower() for c in current):
             await settings_col.update_one(
                 {"key": "store_settings"},
                 {"$push": {"birdCategories": clean_name}, "$set": {"updatedAt": datetime.now(timezone.utc)}},
             )
     elif cat_type == "accessories":
-        current = settings.get("accessoryCategories") or DEFAULT_ACCESSORY_CATEGORIES
+        current = settings.get("accessoryCategories", DEFAULT_ACCESSORY_CATEGORIES)
         if not any(c.lower() == clean_name.lower() for c in current):
             await settings_col.update_one(
                 {"key": "store_settings"},
@@ -424,7 +424,7 @@ async def admin_update_category(body: Dict[str, Any]):
 
     now = datetime.now(timezone.utc)
     if cat_type == "birds":
-        current = settings.get("birdCategories") or DEFAULT_BIRD_CATEGORIES
+        current = settings.get("birdCategories", DEFAULT_BIRD_CATEGORIES)
         updated_list = [clean_new if c.lower() == old_name.lower() else c for c in current]
         if clean_new not in updated_list:
             updated_list.append(clean_new)
@@ -438,7 +438,7 @@ async def admin_update_category(body: Dict[str, Any]):
             await birds_col.update_many({"category": old_name}, {"$set": {"category": clean_new}})
 
     elif cat_type == "accessories":
-        current = settings.get("accessoryCategories") or DEFAULT_ACCESSORY_CATEGORIES
+        current = settings.get("accessoryCategories", DEFAULT_ACCESSORY_CATEGORIES)
         updated_list = [clean_new if c.lower() == old_name.lower() else c for c in current]
         if clean_new not in updated_list:
             updated_list.append(clean_new)
@@ -468,14 +468,14 @@ async def admin_delete_category(body: Dict[str, Any]):
     now = datetime.now(timezone.utc)
 
     if cat_type == "birds":
-        current = settings.get("birdCategories") or DEFAULT_BIRD_CATEGORIES
+        current = settings.get("birdCategories", DEFAULT_BIRD_CATEGORIES)
         updated_list = [c for c in current if c.lower() != str(name).lower()]
         await settings_col.update_one(
             {"key": "store_settings"},
             {"$set": {"birdCategories": updated_list, "updatedAt": now}},
         )
     elif cat_type == "accessories":
-        current = settings.get("accessoryCategories") or DEFAULT_ACCESSORY_CATEGORIES
+        current = settings.get("accessoryCategories", DEFAULT_ACCESSORY_CATEGORIES)
         updated_list = [c for c in current if c.lower() != str(name).lower()]
         await settings_col.update_one(
             {"key": "store_settings"},

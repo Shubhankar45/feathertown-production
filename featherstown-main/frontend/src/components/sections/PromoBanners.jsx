@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useSettings } from "../../context/SettingsContext";
+import { useAccessories } from "../../context/AccessoriesContext";
 
 export default function PromoBanners() {
   const { settings } = useSettings();
+  const { items } = useAccessories();
 
   const banner1 = settings?.promoBanners?.[0] || {};
   const banner2 = settings?.promoBanners?.[1] || {};
@@ -38,6 +40,15 @@ export default function PromoBanners() {
       ? banner2.image
       : "/assets/products/seed-blend.jpg";
 
+  const hasProductsFor = (link) => {
+    const url = new URL(link, 'https://feathertown.online');
+    const category = url.searchParams.get('category');
+    return items.some((item) => !category || item.category?.toLowerCase() === category.toLowerCase());
+  };
+  const showBanner1 = banner1.active !== false && hasProductsFor(b1Link);
+  const showBanner2 = banner2.active !== false && hasProductsFor(b2Link);
+  if (!showBanner1 && !showBanner2) return null;
+
   return (
     <section
       style={{
@@ -59,7 +70,7 @@ export default function PromoBanners() {
         }}
       >
         {/* Banner 1: Play & Toys (Warm Peach) */}
-        {banner1.active !== false && (
+        {showBanner1 && (
           <div
             className="t-hover-lift group"
             style={{
@@ -172,7 +183,7 @@ export default function PromoBanners() {
         )}
 
         {/* Banner 2: Daily Food & Nutrition (Soft Mint) */}
-        {banner2.active !== false && (
+        {showBanner2 && (
           <div
             className="t-hover-lift group"
             style={{

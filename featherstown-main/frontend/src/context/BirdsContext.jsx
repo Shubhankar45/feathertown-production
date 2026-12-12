@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { createContext, useContext, useCallback } from "react";
+import useCatalogItems from "../hooks/useCatalogItems";
 
 import sun from "../assets/birds/crop-sun-conure.jpg";
 import grey from "../assets/birds/crop-african-grey.jpg";
@@ -44,39 +45,17 @@ const BirdsContext = createContext({
   getBirdByIdOrSlug: () => null,
 });
 
+function normalizeBird(bird) {
+  return {
+    ...bird,
+    id: bird._id || bird.id,
+    image: resolveBirdImage(bird.image),
+    rawImage: bird.image,
+  };
+}
+
 export function BirdsProvider({ children }) {
-  const [birds, setBirds] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  const fetchBirds = useCallback(async () => {
-    try {
-      setLoading(true);
-      const res = await fetch("/api/birds");
-      if (!res.ok) throw new Error("Failed to fetch birds");
-      const data = await res.json();
-      if (Array.isArray(data)) {
-        // Map images to bundled assets where applicable
-        const normalized = data.map((b, idx) => ({
-          ...b,
-          id: b._id || b.id || idx + 1,
-          image: resolveBirdImage(b.image),
-          rawImage: b.image,
-        }));
-        setBirds(normalized);
-      }
-      setError(null);
-    } catch (err) {
-      console.warn("Could not load dynamic birds from server:", err.message);
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchBirds();
-  }, [fetchBirds]);
+  const { items: birds, loading, error, refresh: fetchBirds } = useCatalogItems("/api/birds", normalizeBird);
 
   const getBirdByIdOrSlug = useCallback(
     (idOrSlug) => {

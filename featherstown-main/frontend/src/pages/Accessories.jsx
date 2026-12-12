@@ -1,63 +1,33 @@
-import { useEffect, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ShoppingBag, Search, Star, CheckCircle2, Plus, Minus } from "lucide-react";
 import PageBanner from "../components/PageBanner";
 import SEOHead from "../components/SEOHead";
 import { useCart } from "../context/CartContext";
-import { useSettings } from "../context/SettingsContext";
+import { useAccessories } from "../context/AccessoriesContext";
 import { toast } from "../components/ui/Toast";
 import { trackAddToCart } from "../utils/analytics";
 import { resolveProductImage } from "../utils/productImages";
 
 export default function Accessories() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialCategory = searchParams.get("category") || "All";
-  const initialSearch = searchParams.get("search") || "";
+  const category = searchParams.get("category") || "All";
+  const search = searchParams.get("search") || "";
   const badgeFilter = searchParams.get("badge") || "";
 
-  const [items, setItems] = useState([]);
-  const [category, setCategory] = useState(initialCategory);
-  const [search, setSearch] = useState(initialSearch);
+  const { items, loading, error, refreshAccessories } = useAccessories();
   const [sort, setSort] = useState("");
-  const [loading, setLoading] = useState(true);
 
   const { items: cartItems, addItem, updateQuantity } = useCart();
-  const { settings } = useSettings();
-
-  // Keep category & search synced when user clicks navbar links while on /accessories
-  useEffect(() => {
-    setCategory(searchParams.get("category") || "All");
-    setSearch(searchParams.get("search") || "");
-  }, [searchParams]);
 
   const categories = useMemo(() => {
-    const configured = settings?.accessoryCategories || [];
-    const fromItems = items.map((i) => i.category).filter(Boolean);
-    const combined = Array.from(new Set([...configured, ...fromItems]));
-    return ["All", ...(combined.length > 0 ? combined : ["Cages", "Food", "Toys", "Perches", "Waterers", "Health"])];
-  }, [settings?.accessoryCategories, items]);
-
-  useEffect(() => {
-    setLoading(true);
-    fetch("/api/accessories")
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data) => {
-        if (Array.isArray(data)) {
-          setItems(
-            data.map((d) => ({
-              ...d,
-              id: d._id || d.id,
-              badge: d.badge || (d.isBestSeller ? "Bestseller" : d.stock > 0 ? "Popular" : "Sold Out"),
-              rating: d.rating || 4.9,
-              reviewsCount: d.reviewsCount || 120,
-              image: resolveProductImage(d),
-            }))
-          );
-        }
-      })
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  }, []);
+    const fromItems = new Map();
+    for (const item of items) {
+      const name = typeof item.category === "string" ? item.category.trim() : "";
+      if (name) fromItems.set(name.toLowerCase(), name);
+    }
+    return ["All", ...fromItems.values()];
+  }, [items]);
 
   const filteredItems = useMemo(() => {
     return items
@@ -89,7 +59,6 @@ export default function Accessories() {
   }, [items, category, badgeFilter, search, sort]);
 
   const handleSelectCategory = (c) => {
-    setCategory(c);
     const next = new URLSearchParams(searchParams);
     if (c === "All") {
       next.delete("category");
@@ -170,7 +139,12 @@ export default function Accessories() {
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                const next = new URLSearchParams(searchParams);
+                if (e.target.value) next.set("search", e.target.value);
+                else next.delete("search");
+                setSearchParams(next, { replace: true });
+              }}
               placeholder="Search products..."
               style={{
                 padding: "9px 14px",
@@ -215,7 +189,7 @@ export default function Accessories() {
         </div>
 
         {/* Products Grid */}
-        {loading ? (
+        {loading && items.length === 0 ? (
           <div
             style={{
               display: "grid",
@@ -245,6 +219,11 @@ export default function Accessories() {
               </div>
             ))}
           </div>
+        ) : error ? (
+          <div role="alert" style={{ padding: "40px 24px", textAlign: "center", color: "#736B5E" }}>
+            <p>We couldn't load products. Please try again.</p>
+            <button type="button" onClick={refreshAccessories} className="t-btn-press">Try again</button>
+          </div>
         ) : filteredItems.length === 0 ? (
           <div
             style={{
@@ -259,14 +238,13 @@ export default function Accessories() {
               <Search size={44} color="#736B5E" strokeWidth={1.8} />
             </div>
             <h3 style={{ fontSize: 18, fontWeight: 800, color: "#152B17", marginBottom: 6 }}>
-              No matching products found
+              {items.length === 0 ? "No products available yet" : "No matching products found"}
             </h3>
             <p style={{ fontSize: 14, color: "#736B5E", marginBottom: 20 }}>
-              Try another search term or view all products in our pet shop.
+              {items.length === 0 ? "Please check back soon for new pet supplies." : "Try another search term or view all products in our pet shop."}
             </p>
-            <button
+            {items.length > 0 && <button
               onClick={() => {
-                setSearch("");
                 setSearchParams({});
               }}
               style={{
@@ -281,7 +259,7 @@ export default function Accessories() {
               }}
             >
               Show All Products
-            </button>
+            </button>}
           </div>
         ) : (
           <div
@@ -294,7 +272,9 @@ export default function Accessories() {
             {filteredItems.map((prod) => {
               const prodId = prod._id || prod.id;
               const inCart = cartItems.find((c) => c.id === prodId);
-              const mrpVal = prod.mrp || prod.originalPrice;
+              const mrpVal = prod.mrp ?? prod.originalPrice;
+              const hasPrice = prod.price !== null && prod.price !== undefined && prod.price !== "" && Number.isFinite(Number(prod.price)) && Number(prod.price) >= 0;
+              const hasRating = Number(prod.rating) > 0 && Number(prod.rating) <= 5;
               const discountPct =
                 mrpVal && mrpVal > prod.price ? Math.round(((mrpVal - prod.price) / mrpVal) * 100) : 0;
               const outOfStock = prod.stock !== undefined && prod.stock <= 0;
@@ -384,10 +364,10 @@ export default function Accessories() {
                     >
                       {prod.category}
                     </span>
-                    <span className="t-nums" style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 11.5, fontWeight: 700, color: "#152B17" }}>
+                    {hasRating && <span className="t-nums" style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 11.5, fontWeight: 700, color: "#152B17" }}>
                       <Star size={11} fill="#1B3B22" strokeWidth={0} />
                       {prod.rating}
-                    </span>
+                    </span>}
                   </div>
 
                   {/* Product Title */}
@@ -424,7 +404,7 @@ export default function Accessories() {
                   >
                     <div className="t-nums" style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
                       <span style={{ fontSize: 15.5, fontWeight: 800, color: "#152B17", letterSpacing: "-0.015em", lineHeight: 1.1 }}>
-                        ₹{Number(prod.price).toLocaleString("en-IN")}
+                        {hasPrice ? `₹${Number(prod.price).toLocaleString("en-IN")}` : "Price unavailable"}
                       </span>
                       {mrpVal && mrpVal > prod.price && (
                         <span style={{ fontSize: 11, color: "#736B5E", textDecoration: "line-through" }}>
@@ -489,7 +469,7 @@ export default function Accessories() {
                     ) : (
                       <button
                         type="button"
-                        disabled={outOfStock}
+                        disabled={outOfStock || !hasPrice}
                         onClick={() => handleAddToCart(prod)}
                         className="t-btn-press"
                         style={{

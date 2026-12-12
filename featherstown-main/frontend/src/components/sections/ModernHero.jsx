@@ -10,7 +10,8 @@ import {
   Pause,
 } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
-import cinnamonCrop from '../../assets/birds/crop-cinnamon-conure.webp';
+import { useAccessories } from '../../context/AccessoriesContext';
+import { useBirds } from '../../context/BirdsContext';
 
 const LEGACY_TITLES = [
   'companion birds raised for peaceful homes',
@@ -18,78 +19,35 @@ const LEGACY_TITLES = [
   'gentle companion birds, raised with care',
 ];
 
-const STORE_DEAL_CARDS = [
-  {
-    id: 'cages',
-    badge: 'FLAT 30% OFF',
-    badgeBg: '#D9381E',
-    title: 'Playtop Flight Cages',
-    subtitle: 'Starter & large aviary homes',
-    priceLine: 'Save up to ₹1,500',
-    to: '/accessories?category=Cages',
-    image: '/assets/products/flight-cage.jpg',
-    bg: '#F3F7F4',
-  },
-  {
-    id: 'food',
-    badge: 'UP TO 28% OFF',
-    badgeBg: '#D9381E',
-    title: 'Food & Seed Blends',
-    subtitle: 'Fresh pellet & millet nutrition',
-    priceLine: 'Starting ₹199',
-    to: '/accessories?category=Food',
-    image: '/assets/products/seed-blend.jpg',
-    bg: '#FAF6F0',
-  },
-  {
-    id: 'toys',
-    badge: 'BESTSELLER',
-    badgeBg: '#1B3B22',
-    title: 'Foraging Toys & Swings',
-    subtitle: 'Chew blocks, bells & cotton',
-    priceLine: 'Starting ₹449',
-    to: '/accessories?category=Toys',
-    image: '/assets/products/foraging-toy.jpg',
-    bg: '#FCF2EE',
-  },
-  {
-    id: 'perches',
-    badge: '33% OFF',
-    badgeBg: '#D9381E',
-    title: 'Java Wood Perches',
-    subtitle: 'Natural claw-trimming grip',
-    priceLine: 'Now ₹799',
-    to: '/accessories?category=Perches',
-    image: '/assets/products/java-perch.jpg',
-    bg: '#FAF8F5',
-  },
-  {
-    id: 'waterers',
-    badge: 'FROM ₹399',
-    badgeBg: '#1B3B22',
-    title: 'Waterers & Steel Bowls',
-    subtitle: 'No-drip clamp & cage feeders',
-    priceLine: 'Free ship ₹999+',
-    to: '/accessories?category=Waterers',
-    image: '/assets/products/waterer.jpg',
-    bg: '#F2F6F8',
-  },
-  {
-    id: 'birds',
-    badge: 'VET CHECKED',
-    badgeBg: '#1B3B22',
-    title: 'Hand-Tamed Pet Birds',
-    subtitle: 'Conures, cockatiels & more',
-    priceLine: 'From ₹4,500',
-    to: '/birds',
-    image: cinnamonCrop,
-    bg: '#F5F7F2',
-    isPortrait: true,
-  },
-];
-
 export default function ModernHero() {
   const { settings } = useSettings();
+  const { items } = useAccessories();
+  const { birds } = useBirds();
+  const dealCards = [
+    ...items.slice(0, 5).map((item) => ({
+      id: item.id,
+      badge: item.category || 'Pet Supplies',
+      badgeBg: '#1B3B22',
+      title: item.name,
+      subtitle: item.description || '',
+      priceLine: item.price != null ? `₹${Number(item.price).toLocaleString('en-IN')}` : 'View details',
+      to: `/accessories/${item.slug || item.id}`,
+      image: item.image,
+      bg: '#F3F7F4',
+    })),
+    ...birds.slice(0, 1).map((bird) => ({
+      id: bird.id,
+      badge: 'Pet Birds',
+      badgeBg: '#1B3B22',
+      title: bird.name,
+      subtitle: bird.description || '',
+      priceLine: typeof bird.price === 'number' ? `₹${bird.price.toLocaleString('en-IN')}` : bird.price || 'View details',
+      to: `/breed/${bird.slug || bird.id}`,
+      image: bird.image,
+      bg: '#F5F7F2',
+      isPortrait: true,
+    })),
+  ];
 
   const rawTitle = (settings?.heroTitle || '').trim();
   const isLegacyTitle =
@@ -112,93 +70,46 @@ export default function ModernHero() {
 
   const slides = [
     {
-      id: 'mega-sale',
-      badge: 'MEGA PET SALE • CODE FEATHER10',
-      badgeTone: '#D9381E',
+      id: 'store',
+      badge: 'FEATHERTOWN PET SHOP',
+      badgeTone: '#1B3B22',
       title: slideOneTitle,
       subtitle: slideOneSub,
-      highlight: 'Extra 10% OFF sitewide + Free shipping over ₹999',
+      highlight: 'Explore our current collection',
       primaryCta: {
-        text: settings?.heroCtaText || 'Shop All Deals',
+        text: settings?.heroCtaText || 'Browse Pet Supplies',
         to: settings?.heroCtaLink || '/accessories',
       },
       secondaryCta: {
-        text: settings?.heroSecondaryCtaText || 'Shop Pet Birds',
-        to: settings?.heroSecondaryCtaLink || '/birds',
+        text: settings?.heroSecondaryCtaText || 'Find Your Bird',
+        to: settings?.heroSecondaryCtaLink || '/quiz',
       },
       image: slideOneImage,
-      imageAlt: 'Vibrant companion parrots perched in natural greenery',
+      imageAlt: 'Companion parrots perched in natural greenery',
       bg: '#F7F3EC',
       imgPos: 'center center',
     },
-    {
-      id: 'cages-deal',
-      badge: 'FLAT 30% OFF • LIMITED TIME OFFER',
-      badgeTone: '#D9381E',
-      title: 'Playtop Flight Cages & Habitat Kits',
-      subtitle:
-        'Wrought-iron bird homes with slide-out trays, steel bowls & playtops — save up to ₹1,500.',
-      highlight: 'Includes 2 wooden perches & 4 stainless bowls',
-      primaryCta: {
-        text: 'Shop Cages & Homes',
-        to: '/accessories?category=Cages',
-      },
-      secondaryCta: {
-        text: 'Shop Toys & Swings',
-        to: '/accessories?category=Toys',
-      },
-      image: slideOneImage,
-      imageAlt: 'Vibrant companion parrots perched in natural greenery',
-      bg: '#F5F2EB',
+    ...dealCards.slice(0, 3).map((card) => ({
+      id: card.id,
+      badge: card.badge,
+      badgeTone: card.badgeBg,
+      title: card.title,
+      subtitle: card.subtitle,
+      highlight: card.priceLine,
+      primaryCta: { text: 'View Details', to: card.to },
+      secondaryCta: { text: 'Browse Supplies', to: '/accessories' },
+      image: card.image,
+      imageAlt: card.title,
+      bg: card.bg,
       imgPos: 'center center',
-    },
-    {
-      id: 'nutrition-deals',
-      badge: 'FRESH HARVEST • FREE SHIPPING ₹999+',
-      badgeTone: '#D9381E',
-      title: 'Up to 28% Off Daily Seed Blends & Treats',
-      subtitle:
-        'Dust-free millet sprays, sprouted seeds, fortified pellets & mineral blocks sealed fresh.',
-      highlight: 'Bundle 2+ nutrition packs for extra savings',
-      primaryCta: {
-        text: 'Shop Food & Treats',
-        to: '/accessories?category=Food',
-      },
-      secondaryCta: {
-        text: 'Shop Waterers',
-        to: '/accessories?category=Waterers',
-      },
-      image: slideOneImage,
-      imageAlt: 'Vibrant companion parrots perched in natural greenery',
-      bg: '#F7F5F0',
-      imgPos: 'center center',
-    },
-    {
-      id: 'pet-birds',
-      badge: 'HAND-TAMED COMPANIONS',
-      badgeTone: '#1B3B22',
-      title: 'Hand-Tamed Pet Birds Starting ₹4,500',
-      subtitle:
-        'Socialized budgies, cockatiels & conures raised on organic pellets and fresh chop.',
-      highlight: '100% Vet-checked • 7-day post-arrival support',
-      primaryCta: {
-        text: 'Shop Pet Birds',
-        to: '/birds',
-      },
-      secondaryCta: {
-        text: 'Take 60s Bird Quiz',
-        to: '/quiz',
-      },
-      image: slideOneImage,
-      imageAlt: 'Vibrant companion parrots perched in natural greenery',
-      bg: '#F3EEE4',
-      imgPos: 'center center',
-    },
+    })),
   ];
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+  );
   const [navHeight, setNavHeight] = useState(118);
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
@@ -241,7 +152,6 @@ export default function ModernHero() {
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
     const onChange = (e) => setReducedMotion(e.matches);
     mq.addEventListener?.('change', onChange);
     return () => mq.removeEventListener?.('change', onChange);
@@ -263,7 +173,7 @@ export default function ModernHero() {
     img.src = slideOneImage;
   }, [slideOneImage]);
 
-  const activeSlide = slides[activeIndex];
+  const activeSlide = slides[activeIndex % slides.length];
 
   return (
     <section
@@ -773,7 +683,7 @@ export default function ModernHero() {
           {/* Centered Slide Pills + Pause */}
           <div className="ft-banner-dots">
             {slides.map((s, idx) => {
-              const isActive = idx === activeIndex;
+              const isActive = idx === activeIndex % slides.length;
               return (
                 <button
                   key={s.id}
@@ -817,8 +727,8 @@ export default function ModernHero() {
 
           {/* Floating Category Deal Tiles + Delivery / Trust / Promo Strip Over Video Bottom */}
           <div className="ft-store-dock">
-            <div className="ft-store-grid">
-              {STORE_DEAL_CARDS.map((card) => (
+            <div className="ft-store-grid" style={{ display: dealCards.length ? undefined : 'none' }}>
+              {dealCards.map((card) => (
                 <Link key={card.id} to={card.to} className="ft-store-card">
                   <div
                     className="ft-store-thumb"

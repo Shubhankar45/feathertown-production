@@ -10,100 +10,6 @@ from app.auth import get_optional_user
 
 router = APIRouter(prefix="/api/reviews", tags=["Reviews"])
 
-DEFAULT_SEED_REVIEWS = [
-  {
-    "name": "Ramesh K.",
-    "title": "Healthy, hand-tamed Sun Conure arrived safe and energetic!",
-    "comment": "Adopted our Sun Conure two months ago. The aviary provided complete DNA sexing papers and vaccination history. He loves shoulder perching and singing along to music every morning!",
-    "rating": 5,
-    "category": "birds",
-    "productOrBreed": "Sun Conure",
-    "location": "Bhubaneswar, Odisha",
-    "avatar": "/avatars/conure-sun.svg",
-    "isVerified": True,
-    "helpfulCount": 42,
-    "status": "approved",
-    "createdAt": datetime(2026, 9, 14, 10, 30, tzinfo=timezone.utc),
-    "updatedAt": datetime(2026, 9, 14, 10, 30, tzinfo=timezone.utc),
-  },
-  {
-    "name": "Priya Sharma",
-    "title": "Best spacious flight cage on the market",
-    "comment": "The Yaheetech open-top flight aviary is extremely sturdy and took less than 30 minutes to assemble. My two cockatiels have so much horizontal wing flight room. Dispatch was under 24 hours!",
-    "rating": 5,
-    "category": "cages",
-    "productOrBreed": "Yaheetech Rolling Aviary",
-    "location": "Bengaluru, Karnataka",
-    "avatar": "/avatars/cockatiel.svg",
-    "isVerified": True,
-    "helpfulCount": 38,
-    "createdAt": datetime(2026, 9, 28, 14, 15, tzinfo=timezone.utc),
-    "updatedAt": datetime(2026, 9, 28, 14, 15, tzinfo=timezone.utc),
-  },
-  {
-    "name": "Amit Roy",
-    "title": "Organic seed blend with zero dust and top nutrition",
-    "comment": "Switched from generic bird food to Versele-Laga Prestige blend from FeatherTown. Noticeable improvement in plumage shine, feather brightness, and overall flock stamina.",
-    "rating": 5,
-    "category": "food",
-    "productOrBreed": "Versele-Laga Prestige Blend",
-    "location": "Kolkata, West Bengal",
-    "avatar": "/avatars/green-cheek.svg",
-    "isVerified": True,
-    "helpfulCount": 31,
-    "createdAt": datetime(2026, 10, 5, 9, 0, tzinfo=timezone.utc),
-    "updatedAt": datetime(2026, 10, 5, 9, 0, tzinfo=timezone.utc),
-  },
-  {
-    "name": "Sunita M.",
-    "title": "Genius intelligence & lifelong companionship",
-    "comment": "Adopting an African Grey was a major family decision. FeatherTown's avian behaviorist guided us through diet, enrichment, and socialization. Couldn't ask for a more trustworthy aviary.",
-    "rating": 5,
-    "category": "birds",
-    "productOrBreed": "African Grey",
-    "location": "New Delhi",
-    "avatar": "/avatars/african-grey.svg",
-    "isVerified": True,
-    "helpfulCount": 27,
-    "createdAt": datetime(2026, 10, 12, 16, 45, tzinfo=timezone.utc),
-    "updatedAt": datetime(2026, 10, 12, 16, 45, tzinfo=timezone.utc),
-  },
-  {
-    "name": "Neha Gupta",
-    "title": "Sweet whistling companion for our apartment",
-    "comment": "Our baby cockatiel arrived healthy, bright-eyed, and completely comfortable with human hands from day one. Quiet enough for apartment living and full of cheerful personality.",
-    "rating": 5,
-    "category": "birds",
-    "productOrBreed": "Lutino Cockatiel",
-    "location": "Mumbai, Maharashtra",
-    "avatar": "/avatars/cockatiel-lutino.svg",
-    "isVerified": True,
-    "helpfulCount": 24,
-    "createdAt": datetime(2026, 10, 20, 11, 20, tzinfo=timezone.utc),
-    "updatedAt": datetime(2026, 10, 20, 11, 20, tzinfo=timezone.utc),
-  },
-  {
-    "name": "Vikram P.",
-    "title": "Foraging toys that kept our conure engaged for hours",
-    "comment": "Safe non-toxic wood, natural coconut fiber, and bell puzzles. Excellent enrichment products that prevent feather plucking and boredom. Fast doorstep delivery across India.",
-    "rating": 5,
-    "category": "toys",
-    "productOrBreed": "Wooden Foraging Puzzle",
-    "location": "Hyderabad, Telangana",
-    "avatar": "/avatars/conure-greencheek.svg",
-    "isVerified": True,
-    "helpfulCount": 19,
-    "createdAt": datetime(2026, 10, 29, 13, 10, tzinfo=timezone.utc),
-    "updatedAt": datetime(2026, 10, 29, 13, 10, tzinfo=timezone.utc),
-  },
-]
-
-async def ensure_seed_reviews():
-    """Auto-seeds rich authentic reviews if database collection is empty."""
-    count = await reviews_col.count_documents({})
-    if count == 0:
-        await reviews_col.insert_many(DEFAULT_SEED_REVIEWS)
-
 @router.get("")
 @router.get("/")
 async def get_reviews(
@@ -112,8 +18,6 @@ async def get_reviews(
     min_rating: Optional[int] = Query(None),
     limit: int = Query(50, ge=1, le=200),
 ):
-    await ensure_seed_reviews()
-
     filter_query: Dict[str, Any] = {"status": "approved"}
     if category and category.lower() != "all":
         filter_query["category"] = category.lower()
@@ -133,7 +37,6 @@ async def get_reviews(
 @router.get("/stats")
 async def get_review_stats():
     """Returns aggregated review statistics: total reviews, average score, star distribution."""
-    await ensure_seed_reviews()
 
     cursor = reviews_col.find({"status": "approved"})
     all_reviews = await cursor.to_list(length=1000)
@@ -250,7 +153,6 @@ async def mark_review_helpful(review_id: str):
 
 @router.get("/all")
 async def get_all_reviews():
-    await ensure_seed_reviews()
     cursor = reviews_col.find().sort("createdAt", DESCENDING).limit(200)
     reviews = await cursor.to_list(length=200)
     return serialize_doc(reviews)

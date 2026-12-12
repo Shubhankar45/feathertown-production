@@ -1,3 +1,4 @@
+import { AccessoriesProvider } from "./context/AccessoriesContext";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import Home from "./pages/Home";
@@ -110,6 +111,7 @@ function App() {
       <AdminAuthProvider>
         <SettingsProvider>
           <BirdsProvider>
+            <AccessoriesProvider>
             <UserAuthProvider>
               <CartProvider>
                 <Routes>
@@ -189,6 +191,7 @@ function App() {
                 </Routes>
               </CartProvider>
             </UserAuthProvider>
+            </AccessoriesProvider>
           </BirdsProvider>
         </SettingsProvider>
       </AdminAuthProvider>
